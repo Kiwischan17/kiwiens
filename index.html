@@ -2761,6 +2761,134 @@ button.hub-card:hover {
   }
 }
 
+.record-compare {
+  margin-top:16px;
+  padding:20px;
+  border:1px solid #e6e1dc;
+  border-radius:16px;
+  background:#fffdfa;
+}
+
+.record-compare-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:16px;
+}
+
+.record-compare-heading h3 {
+  margin:4px 0 0;
+  color:#192235;
+  font-family:Georgia, serif;
+  font-size:20px;
+}
+
+.record-label {
+  color:#d86f83;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+}
+
+#recordPrivacy {
+  color:#9297a3;
+  font-size:11px;
+}
+
+#recordIdle {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+
+#recordIdle p {
+  margin:0;
+  color:#777e8e;
+  font-size:13px;
+}
+
+#recordingState {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:14px;
+  border-radius:13px;
+  background:#fff0f2;
+}
+
+.recording-indicator {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#c65366;
+  font-weight:750;
+}
+
+.recording-dot {
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#dc6075;
+  animation:recordPulse 1s ease-in-out infinite;
+}
+
+.compare-audio-row {
+  display:grid;
+  grid-template-columns:minmax(130px, 1fr) minmax(180px, 2fr);
+  align-items:center;
+  gap:16px;
+  padding:13px 0;
+  border-top:1px solid #ebe6e1;
+}
+
+.compare-audio-row strong,
+.compare-audio-row span {
+  display:block;
+}
+
+.compare-audio-row span {
+  margin-top:3px;
+  color:#9297a3;
+  font-size:11px;
+}
+
+.compare-audio-row audio {
+  width:100%;
+  min-width:0;
+}
+
+.record-result-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:12px;
+}
+
+@keyframes recordPulse {
+  50% {
+    transform:scale(.75);
+    opacity:.55;
+  }
+}
+
+@media (max-width:650px) {
+  .record-compare-heading,
+  #recordIdle {
+    flex-direction:column;
+  }
+
+  .compare-audio-row {
+    grid-template-columns:1fr;
+  }
+
+  #startSentenceRecording {
+    width:100%;
+  }
+}
+
 </style>
 </head>
 
@@ -3578,6 +3706,96 @@ button.hub-card:hover {
     </span>
   </div>
 
+  <div id="recordCompare" class="record-compare hidden">
+  <div class="record-compare-heading">
+    <div>
+      <span class="record-label">RECORD & COMPARE</span>
+      <h3 id="recordSentenceTitle">Luyện đọc câu 1</h3>
+    </div>
+
+    <span id="recordPrivacy">
+      Bản thu chỉ lưu trên thiết bị
+    </span>
+  </div>
+
+  <div id="recordIdle">
+    <p>
+      Nghe câu mẫu, sau đó ghi âm giọng đọc của bạn để so sánh.
+    </p>
+
+    <button
+      class="btn accent"
+      id="startSentenceRecording"
+      type="button"
+    >
+      ● Bắt đầu ghi âm
+    </button>
+  </div>
+
+  <div id="recordingState" class="hidden">
+    <div class="recording-indicator">
+      <span class="recording-dot"></span>
+      Đang ghi âm…
+    </div>
+
+    <button
+      class="btn"
+      id="stopSentenceRecording"
+      type="button"
+    >
+      ■ Dừng ghi âm
+    </button>
+  </div>
+
+  <div id="recordResult" class="hidden">
+    <div class="compare-audio-row">
+      <div>
+        <strong>Audio mẫu</strong>
+        <span>Nghe lại câu đang chọn</span>
+      </div>
+
+      <button
+        class="btn"
+        id="playCompareSample"
+        type="button"
+      >
+        ▶ Nghe mẫu
+      </button>
+    </div>
+
+    <div class="compare-audio-row">
+      <div>
+        <strong>Bản thu của bạn</strong>
+        <span>So sánh nhịp và ngữ điệu</span>
+      </div>
+
+      <audio
+        id="userRecordingAudio"
+        controls
+        preload="metadata"
+      ></audio>
+    </div>
+
+    <div class="record-result-actions">
+      <button
+        class="btn accent"
+        id="recordAgain"
+        type="button"
+      >
+        Ghi lại
+      </button>
+
+      <button
+        class="btn"
+        id="deleteRecording"
+        type="button"
+      >
+        Xóa bản thu
+      </button>
+    </div>
+  </div>
+</div>
+
   <div class="legend">
 
   <span>
@@ -3711,6 +3929,12 @@ let voices = [];
 let sentences = [];
 let guides = [];
 let current = 0;
+const sentenceRecordings = new Map();
+
+let sentenceRecorder = null;
+let sentenceRecordStream = null;
+let sentenceRecordChunks = [];
+let sentenceRecordIndex = -1;
 let activeMode = "free";
 
 let originalAudioUrl = "";
@@ -4105,6 +4329,203 @@ function renderMarked(sentence, index) {
   }).join("");
 }
 
+function stopSentenceRecordStream() {
+  if (!sentenceRecordStream) return;
+
+  sentenceRecordStream
+    .getTracks()
+    .forEach(track => track.stop());
+
+  sentenceRecordStream = null;
+}
+
+function renderRecordCompare() {
+  const panel = $("#recordCompare");
+
+  if (!sentences.length) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+
+  $("#recordSentenceTitle").textContent =
+    `Luyện đọc câu ${current + 1}`;
+
+  const idle = $("#recordIdle");
+  const recordingState = $("#recordingState");
+  const result = $("#recordResult");
+  const startButton = $("#startSentenceRecording");
+
+  const isRecording =
+    sentenceRecorder?.state === "recording";
+
+  const isCurrentRecording =
+    isRecording &&
+    sentenceRecordIndex === current;
+
+  const savedRecording =
+    sentenceRecordings.get(current);
+
+  idle.classList.toggle(
+    "hidden",
+    isCurrentRecording || Boolean(savedRecording)
+  );
+
+  recordingState.classList.toggle(
+    "hidden",
+    !isCurrentRecording
+  );
+
+  result.classList.toggle(
+    "hidden",
+    !savedRecording
+  );
+
+  startButton.disabled =
+    isRecording && !isCurrentRecording;
+
+  if (savedRecording) {
+    $("#userRecordingAudio").src =
+      savedRecording.url;
+  } else {
+    $("#userRecordingAudio")
+      .removeAttribute("src");
+  }
+}
+
+async function startSentenceRecording() {
+  if (!sentences.length) return;
+
+  if (
+    !navigator.mediaDevices?.getUserMedia ||
+    !window.MediaRecorder
+  ) {
+    setStatus(
+      "Trình duyệt này chưa hỗ trợ ghi âm. Hãy mở web bằng Chrome hoặc Edge."
+    );
+
+    return;
+  }
+
+  if (sentenceRecorder?.state === "recording") {
+    setStatus(
+      "Một câu khác đang được ghi âm."
+    );
+
+    return;
+  }
+
+  try {
+    sentenceRecordStream =
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
+      });
+
+    sentenceRecordIndex = current;
+    sentenceRecordChunks = [];
+
+    sentenceRecorder =
+      new MediaRecorder(sentenceRecordStream);
+
+    sentenceRecorder.ondataavailable = event => {
+      if (event.data.size > 0) {
+        sentenceRecordChunks.push(event.data);
+      }
+    };
+
+    sentenceRecorder.onstop = () => {
+      const recordedIndex =
+        sentenceRecordIndex;
+
+      const mimeType =
+        sentenceRecorder.mimeType ||
+        "audio/webm";
+
+      const blob = new Blob(
+        sentenceRecordChunks,
+        { type:mimeType }
+      );
+
+      const oldRecording =
+        sentenceRecordings.get(recordedIndex);
+
+      if (oldRecording?.url) {
+        URL.revokeObjectURL(
+          oldRecording.url
+        );
+      }
+
+      const url =
+        URL.createObjectURL(blob);
+
+      sentenceRecordings.set(
+        recordedIndex,
+        { blob, url }
+      );
+
+      stopSentenceRecordStream();
+
+      sentenceRecorder = null;
+      sentenceRecordChunks = [];
+      sentenceRecordIndex = -1;
+
+      renderRecordCompare();
+
+      setStatus(
+        `Đã ghi âm câu ${recordedIndex + 1}.`,
+        true
+      );
+    };
+
+    sentenceRecorder.start();
+
+    renderRecordCompare();
+
+    setStatus(
+      `Đang ghi âm câu ${current + 1}…`
+    );
+  } catch (error) {
+    stopSentenceRecordStream();
+
+    setStatus(
+      error?.name === "NotAllowedError"
+        ? "Bạn chưa cho phép sử dụng microphone."
+        : "Không mở được microphone."
+    );
+  }
+}
+
+function stopSentenceRecording() {
+  if (
+    sentenceRecorder?.state === "recording"
+  ) {
+    sentenceRecorder.stop();
+  }
+}
+
+function deleteCurrentRecording() {
+  const recording =
+    sentenceRecordings.get(current);
+
+  if (recording?.url) {
+    URL.revokeObjectURL(recording.url);
+  }
+
+  sentenceRecordings.delete(current);
+
+  renderRecordCompare();
+
+  setStatus(
+    `Đã xóa bản thu câu ${current + 1}.`
+  );
+}
+
+function recordCurrentSentenceAgain() {
+  deleteCurrentRecording();
+  startSentenceRecording();
+}
+
 function renderGuide() {
   if (!sentences.length) {
     $("#guide").innerHTML =
@@ -4246,6 +4667,9 @@ function selectSentence(index) {
       behavior:"smooth",
       block:"nearest"
     });
+
+  renderRecordCompare();
+
 }
 
 function setStatus(message, good = false) {
@@ -5545,6 +5969,25 @@ $("#stop").onclick = () => {
 };
 
 $("#shadow").onclick = shadow;
+
+$("#startSentenceRecording").onclick =
+  startSentenceRecording;
+
+$("#stopSentenceRecording").onclick =
+  stopSentenceRecording;
+
+$("#playCompareSample").onclick = () => {
+  playSentence(
+    current,
+    $("#playCompareSample")
+  );
+};
+
+$("#recordAgain").onclick =
+  recordCurrentSentenceAgain;
+
+$("#deleteRecording").onclick =
+  deleteCurrentRecording;
 
 $("#prev").onclick =
   () => selectSentence(current - 1);
