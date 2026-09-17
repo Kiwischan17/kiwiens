@@ -3674,9 +3674,28 @@ button.hub-card:hover {
             <div class="space-list">
               <div class="space-row"><div><b>Saved lessons</b><span>Bài học đã lưu để luyện lại</span></div><i>0 bài</i></div>
               <div class="space-row"><div><b>My Vocabulary</b><span>Từ được lưu từ các bài học</span></div><i>0 từ</i></div>
-              <div class="space-row"><div><b>Recordings</b><span>Các bản thu luyện nói</span></div><i>0 bản</i></div>
+              
+              <div class="space-row">
+                <div>
+                  <b>Recordings</b>
+                  <span>Các bản thu luyện nói</span>
+                </div>
+
+                <i id="recordingCount">0 bản</i>
+              </div>
+
               <div class="space-row"><div><b>Learning history</b><span>Hoạt động học gần đây</span></div><i>Chưa có</i></div>
             </div>
+         
+            <div
+              id="myRecordingsList"
+              class="my-recordings-list"
+            >
+              <div class="my-recordings-empty">
+                Chưa có bản thu nào được lưu.
+              </div>
+            </div>
+
           </article>
 
           <article class="soft-panel">
@@ -4243,6 +4262,14 @@ button.hub-card:hover {
         type="button"
       >
         Ghi lại
+      </button>
+
+      <button
+        class="btn"
+        id="saveRecordingToSpace"
+        type="button"
+      >
+        Lưu vào My Space
       </button>
 
       <button
