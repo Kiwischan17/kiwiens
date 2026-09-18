@@ -3743,6 +3743,277 @@ button.hub-card:hover {
       grid-column: 1 / -1;
     }
   }
+/* ==================================================
+   MY SPACE · AUDIO LIBRARY + AUDIO EDITOR
+================================================== */
+
+.audio-library-list {
+  display:grid;
+  gap:13px;
+  margin-top:18px;
+}
+
+.audio-library-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:18px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(28,45,79,.08);
+}
+
+.audio-filter-group {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.audio-filter {
+  padding:8px 12px;
+  border:1px solid #ded8d2;
+  border-radius:999px;
+  background:#fff;
+  color:#747b89;
+  font-size:11px;
+  font-weight:800;
+}
+
+.audio-filter.active {
+  border-color:#1c2d4f;
+  background:#1c2d4f;
+  color:#fff;
+}
+
+.audio-library-card {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  gap:15px;
+  padding:17px;
+  border:1px solid rgba(28,45,79,.09);
+  border-radius:18px;
+  background:linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,248,247,.86));
+  box-shadow:0 8px 24px rgba(28,45,79,.045);
+}
+
+.audio-library-main {
+  min-width:0;
+}
+
+.audio-library-heading {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:11px;
+}
+
+.audio-library-heading strong {
+  display:block;
+  overflow:hidden;
+  color:#1c2d4f;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:17px;
+  line-height:1.38;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.audio-library-heading span,
+.audio-library-meta {
+  color:#8a909d;
+  font-size:11px;
+  line-height:1.5;
+}
+
+.audio-source-tag {
+  flex:0 0 auto;
+  padding:6px 9px;
+  border-radius:999px;
+  background:#fce8eb;
+  color:#ad5364 !important;
+  font-size:9px !important;
+  font-weight:900;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+
+.audio-library-card audio {
+  display:block;
+  width:100%;
+  height:40px;
+  margin:7px 0 8px;
+}
+
+.audio-library-actions {
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+  flex-direction:column;
+  gap:7px;
+}
+
+.audio-library-actions .btn {
+  min-width:118px;
+}
+
+.audio-library-use {
+  border-color:#1c2d4f !important;
+  background:#1c2d4f !important;
+  color:#fff !important;
+}
+
+.audio-editor-overlay {
+  position:fixed;
+  inset:0;
+  z-index:1200;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  background:rgba(20,31,52,.48);
+  backdrop-filter:blur(8px);
+}
+
+.audio-editor-dialog {
+  width:min(720px, 100%);
+  max-height:calc(100vh - 44px);
+  overflow:auto;
+  border:1px solid rgba(28,45,79,.09);
+  border-radius:24px;
+  background:#fffdfa;
+  box-shadow:0 30px 80px rgba(16,28,49,.24);
+}
+
+.audio-editor-head {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  padding:22px 24px 17px;
+  border-bottom:1px solid rgba(28,45,79,.08);
+}
+
+.audio-editor-head h2 {
+  margin:3px 0 4px;
+  font-size:24px;
+}
+
+.audio-editor-head p {
+  margin:0;
+  color:#858b98;
+  font-size:12px;
+}
+
+.audio-editor-close {
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid #e3ddd7;
+  border-radius:50%;
+  background:#fff;
+  color:#586172;
+  font-size:18px;
+}
+
+.audio-editor-body {
+  padding:22px 24px 25px;
+}
+
+.audio-editor-body audio {
+  width:100%;
+  margin-bottom:18px;
+}
+
+.audio-editor-fields {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:11px;
+}
+
+.audio-editor-field label {
+  display:block;
+  margin-bottom:7px;
+  color:#656e7f;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.audio-editor-field input,
+.audio-editor-field select {
+  width:100%;
+}
+
+.audio-editor-markers,
+.audio-editor-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
+}
+
+.audio-editor-actions {
+  justify-content:flex-end;
+  padding-top:17px;
+  border-top:1px solid rgba(28,45,79,.08);
+}
+
+.audio-editor-note {
+  min-height:20px;
+  margin-top:11px;
+  color:#777f8e;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.audio-save-confirmed {
+  border-color:#d5e5dc !important;
+  background:#edf6f1 !important;
+  color:#397460 !important;
+}
+
+@media (max-width:700px) {
+  .audio-library-card {
+    grid-template-columns:1fr;
+  }
+
+  .audio-library-actions {
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+  }
+
+  .audio-library-actions .btn {
+    min-width:0;
+    width:100%;
+  }
+
+  .audio-editor-fields {
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:520px) {
+  .audio-library-toolbar,
+  .audio-editor-actions {
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  .audio-library-actions {
+    grid-template-columns:1fr;
+  }
+
+  .audio-editor-overlay {
+    padding:10px;
+  }
+
+  .audio-editor-head,
+  .audio-editor-body {
+    padding-left:17px;
+    padding-right:17px;
+  }
+}
 </style>
 </head>
 
@@ -4082,6 +4353,19 @@ button.hub-card:hover {
                 <i id="recordingCount">0 bản</i>
               </button>
 
+              <button
+                class="space-row space-row-button"
+                id="openAudioLibrary"
+                type="button"
+              >
+                <div>
+                  <b>Audio Library</b>
+                  <span>AI Voice, audio gốc và các đoạn đã chỉnh sửa</span>
+                </div>
+
+                <i id="audioLibraryCount">0 audio</i>
+              </button>
+
               <div class="space-row"><div><b>Learning history</b><span>Hoạt động học gần đây</span></div><i>Chưa có</i></div>
             </div>
           </article>
@@ -4129,6 +4413,47 @@ button.hub-card:hover {
             >
               <div class="my-recordings-empty">
                 Chưa có bản thu nào được lưu.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div
+          class="my-space-detail-view hidden"
+          id="mySpaceAudioView"
+        >
+          <div class="my-space-detail-nav">
+            <button
+              class="back-button"
+              id="closeAudioLibrary"
+              type="button"
+            >
+              ← Quay lại My Space
+            </button>
+
+            <span class="hub-status neutral">
+              SAVED ON THIS DEVICE
+            </span>
+          </div>
+
+          <article class="soft-panel">
+            <h2>Audio Library</h2>
+            <p>Nghe lại, chỉnh sửa hoặc sử dụng ngay trong Read Aloud.</p>
+
+            <div class="audio-library-toolbar">
+              <div class="audio-filter-group" aria-label="Lọc audio">
+                <button class="audio-filter active" type="button" data-audio-filter="all">Tất cả</button>
+                <button class="audio-filter" type="button" data-audio-filter="ai">AI Voice</button>
+                <button class="audio-filter" type="button" data-audio-filter="original">Audio gốc</button>
+                <button class="audio-filter" type="button" data-audio-filter="edited">Đã chỉnh sửa</button>
+              </div>
+
+              <span class="note">Mới sử dụng gần đây được xếp trước</span>
+            </div>
+
+            <div id="myAudioLibraryList" class="audio-library-list">
+              <div class="my-recordings-empty">
+                Chưa có audio nào được lưu.
               </div>
             </div>
           </article>
@@ -4336,6 +4661,14 @@ button.hub-card:hover {
 
         <button class="btn danger hidden" id="removeOriginalAudio">
           Xóa audio
+        </button>
+
+        <button class="btn hidden" id="saveOriginalToSpace" type="button">
+          Lưu vào My Space
+        </button>
+
+        <button class="btn hidden" id="editOriginalAudio" type="button">
+          Chỉnh sửa
         </button>
       </div>
 
@@ -4585,6 +4918,22 @@ button.hub-card:hover {
           Sử dụng để luyện tập
         </button>
 
+        <button
+          class="btn hidden"
+          id="saveAiAudio"
+          type="button"
+        >
+          Lưu vào My Space
+        </button>
+
+        <button
+          class="btn hidden"
+          id="editAiAudio"
+          type="button"
+        >
+          Chỉnh sửa
+        </button>
+
         <a
           class="btn download"
           id="downloadAudio"
@@ -4602,8 +4951,7 @@ button.hub-card:hover {
       ></audio>
 
       <div class="status" id="aiStatus">
-        Audio đã tạo sẽ được lưu trên thiết bị và tự động dùng lại,
-        giúp tiết kiệm lượt AI.
+        Audio đã tạo được lưu trong My Space và không tính thêm lượt khi dùng lại.
       </div>
     </div>
 
@@ -4807,6 +5155,72 @@ button.hub-card:hover {
   </footer>
 </div>
 
+<div
+  class="audio-editor-overlay hidden"
+  id="audioEditorOverlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="audioEditorTitle"
+>
+  <div class="audio-editor-dialog">
+    <div class="audio-editor-head">
+      <div>
+        <div class="eyebrow">AUDIO TOOL</div>
+        <h2 id="audioEditorTitle">Chỉnh sửa audio</h2>
+        <p id="audioEditorSubtitle">Chọn đoạn cần giữ và tốc độ luyện tập.</p>
+      </div>
+
+      <button
+        class="audio-editor-close"
+        id="closeAudioEditor"
+        type="button"
+        aria-label="Đóng trình chỉnh sửa"
+      >×</button>
+    </div>
+
+    <div class="audio-editor-body">
+      <audio id="audioEditorPlayer" controls preload="metadata"></audio>
+
+      <div class="audio-editor-fields">
+        <div class="audio-editor-field">
+          <label for="audioEditorStart">Bắt đầu (giây)</label>
+          <input id="audioEditorStart" type="number" min="0" step="0.1" value="0">
+        </div>
+
+        <div class="audio-editor-field">
+          <label for="audioEditorEnd">Kết thúc (giây)</label>
+          <input id="audioEditorEnd" type="number" min="0" step="0.1" value="0">
+        </div>
+
+        <div class="audio-editor-field">
+          <label for="audioEditorRate">Tốc độ luyện</label>
+          <select id="audioEditorRate">
+            <option value="0.6">0.60× · rất chậm</option>
+            <option value="0.75">0.75× · chậm</option>
+            <option value="0.9">0.90×</option>
+            <option value="1" selected>1.00× · tự nhiên</option>
+            <option value="1.1">1.10×</option>
+            <option value="1.25">1.25× · nhanh</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="audio-editor-markers">
+        <button class="btn" id="editorSetStart" type="button">Đặt đầu tại vị trí phát</button>
+        <button class="btn" id="editorSetEnd" type="button">Đặt cuối tại vị trí phát</button>
+        <button class="btn" id="previewAudioSelection" type="button">▶ Nghe đoạn chọn</button>
+      </div>
+
+      <div class="audio-editor-note" id="audioEditorMessage"></div>
+
+      <div class="audio-editor-actions">
+        <button class="btn" id="useEditedAudio" type="button">Sử dụng ngay</button>
+        <button class="btn primary" id="saveEditedAudio" type="button">Lưu thành bản mới</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const $ = selector => document.querySelector(selector);
 
@@ -4846,19 +5260,36 @@ const routeGroups = {
 function showMySpaceOverview() {
   const overview = $("#mySpaceOverview");
   const recordingsView = $("#mySpaceRecordingsView");
+  const audioView = $("#mySpaceAudioView");
 
   overview?.classList.remove("hidden");
   recordingsView?.classList.add("hidden");
+  audioView?.classList.add("hidden");
 }
 
 async function showRecordingsLibrary() {
   const overview = $("#mySpaceOverview");
   const recordingsView = $("#mySpaceRecordingsView");
+  const audioView = $("#mySpaceAudioView");
 
   overview?.classList.add("hidden");
   recordingsView?.classList.remove("hidden");
+  audioView?.classList.add("hidden");
 
   await renderMySpaceRecordings();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+async function showAudioLibrary() {
+  const overview = $("#mySpaceOverview");
+  const recordingsView = $("#mySpaceRecordingsView");
+  const audioView = $("#mySpaceAudioView");
+
+  overview?.classList.add("hidden");
+  recordingsView?.classList.add("hidden");
+  audioView?.classList.remove("hidden");
+
+  await renderAudioLibrary();
   window.scrollTo({ top:0, behavior:"smooth" });
 }
 
@@ -4902,6 +5333,7 @@ function showScreen(route, updateHistory = true) {
   if (route === "mySpace") {
     showMySpaceOverview();
     renderMySpaceRecordings();
+    renderAudioLibrary();
   }
 
   if (
@@ -4947,9 +5379,15 @@ let activeMode = "free";
 
 let originalAudioUrl = "";
 let aiObjectUrl = "";
+let currentOriginalBlob = null;
+let currentOriginalName = "";
+let currentOriginalPlaybackRate = 1;
 
 let lastWholeAiBlob = null;
 let lastWholeAiText = "";
+let lastGeneratedAiBlob = null;
+let lastGeneratedAiText = "";
+let lastGeneratedAiLibraryId = "";
 let practiceAudioType = "";
 
 let segmentTimer = null;
@@ -4973,7 +5411,13 @@ const audioStoreName = "generatedAudio";
 const savedKeyName = "toeicCoachGeminiKeyV1";
 const recordingDatabaseName = "kiwiEnglishRecordingsV1";
 const recordingStoreName = "practiceRecordings";
+const audioLibraryDatabaseName = "kiwiEnglishAudioLibraryV1";
+const audioLibraryStoreName = "audioItems";
 let mySpaceRecordingUrls = [];
+let mySpaceLibraryUrls = [];
+let audioEditorItem = null;
+let audioEditorUrl = "";
+let audioEditorPreviewTimer = null;
 
 const stopWords = new Set(`
   a an the and or but so yet for nor of to in on at by from with
@@ -5083,6 +5527,570 @@ async function saveStoredAudio(cacheKey, audioBlob) {
   } catch {
     return false;
   }
+}
+
+function openAudioLibraryDatabase() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) {
+      reject(new Error("IndexedDB is unavailable"));
+      return;
+    }
+
+    const request = indexedDB.open(audioLibraryDatabaseName, 1);
+
+    request.onupgradeneeded = event => {
+      const database = event.target.result;
+
+      if (!database.objectStoreNames.contains(audioLibraryStoreName)) {
+        database.createObjectStore(audioLibraryStoreName, { keyPath:"id" });
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error("Audio library is blocked"));
+  });
+}
+
+async function putAudioLibraryItem(item) {
+  const database = await openAudioLibraryDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(audioLibraryStoreName, "readwrite");
+    transaction.objectStore(audioLibraryStoreName).put(item);
+
+    transaction.oncomplete = () => {
+      database.close();
+      resolve(item);
+    };
+
+    transaction.onerror = () => {
+      const error = transaction.error;
+      database.close();
+      reject(error);
+    };
+  });
+}
+
+async function getAudioLibraryItems() {
+  const database = await openAudioLibraryDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(audioLibraryStoreName, "readonly");
+    const request = transaction.objectStore(audioLibraryStoreName).getAll();
+
+    request.onsuccess = () => {
+      const items = request.result || [];
+      items.sort((first, second) =>
+        (second.lastUsedAt || second.createdAt || 0) -
+        (first.lastUsedAt || first.createdAt || 0)
+      );
+      resolve(items);
+    };
+
+    request.onerror = () => reject(request.error);
+    transaction.oncomplete = () => database.close();
+  });
+}
+
+async function getAudioLibraryItem(id) {
+  const database = await openAudioLibraryDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(audioLibraryStoreName, "readonly");
+    const request = transaction.objectStore(audioLibraryStoreName).get(id);
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error);
+    transaction.oncomplete = () => database.close();
+  });
+}
+
+async function deleteAudioLibraryItem(id) {
+  const database = await openAudioLibraryDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(audioLibraryStoreName, "readwrite");
+    transaction.objectStore(audioLibraryStoreName).delete(id);
+    transaction.oncomplete = () => {
+      database.close();
+      resolve(true);
+    };
+    transaction.onerror = () => {
+      const error = transaction.error;
+      database.close();
+      reject(error);
+    };
+  });
+}
+
+function createAudioLibraryId() {
+  if (window.crypto?.randomUUID) return crypto.randomUUID();
+  return `audio-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function formatAudioDuration(value) {
+  const total = Math.max(0, Math.round(Number(value) || 0));
+  const minutes = Math.floor(total / 60);
+  const seconds = String(total % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+function audioSourceLabel(type) {
+  return ({
+    ai:"AI Voice",
+    original:"Audio gốc",
+    edited:"Đã chỉnh sửa"
+  })[type] || "Audio";
+}
+
+async function saveAudioToLibrary(data) {
+  const items = await getAudioLibraryItems();
+  const duplicate = data.sourceKey
+    ? items.find(item => item.sourceKey === data.sourceKey)
+    : null;
+
+  const now = Date.now();
+  const item = {
+    id:duplicate?.id || data.id || createAudioLibraryId(),
+    name:data.name || duplicate?.name || "Untitled audio",
+    blob:data.blob || duplicate?.blob,
+    sourceType:data.sourceType || duplicate?.sourceType || "original",
+    sourceKey:data.sourceKey || duplicate?.sourceKey || "",
+    passage:data.passage ?? duplicate?.passage ?? "",
+    voice:data.voice ?? duplicate?.voice ?? "",
+    style:data.style ?? duplicate?.style ?? "",
+    playbackRate:Number(data.playbackRate || duplicate?.playbackRate || 1),
+    duration:Number(data.duration || duplicate?.duration || 0),
+    createdAt:duplicate?.createdAt || data.createdAt || now,
+    lastUsedAt:data.lastUsedAt || duplicate?.lastUsedAt || now,
+    useCount:Number(duplicate?.useCount || data.useCount || 0)
+  };
+
+  await putAudioLibraryItem(item);
+  await renderAudioLibrary();
+  return item;
+}
+
+function clearMySpaceLibraryUrls() {
+  mySpaceLibraryUrls.forEach(url => URL.revokeObjectURL(url));
+  mySpaceLibraryUrls = [];
+}
+
+let currentAudioLibraryFilter = "all";
+
+async function renderAudioLibrary(filter = currentAudioLibraryFilter) {
+  const list = $("#myAudioLibraryList");
+  const count = $("#audioLibraryCount");
+  if (!list || !count) return;
+
+  try {
+    clearMySpaceLibraryUrls();
+    const allItems = await getAudioLibraryItems();
+    count.textContent = `${allItems.length} audio`;
+
+    const items = filter === "all"
+      ? allItems
+      : allItems.filter(item => item.sourceType === filter);
+
+    if (!items.length) {
+      list.innerHTML = `
+        <div class="my-recordings-empty">
+          ${allItems.length
+            ? "Chưa có audio thuộc nhóm này."
+            : "Chưa có audio nào được lưu."}
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = items.map(item => {
+      const url = URL.createObjectURL(item.blob);
+      mySpaceLibraryUrls.push(url);
+
+      const timestamp = item.lastUsedAt || item.createdAt;
+      const dateText = new Intl.DateTimeFormat("vi-VN", {
+        dateStyle:"medium",
+        timeStyle:"short"
+      }).format(new Date(timestamp));
+
+      const activityText = item.useCount > 0
+        ? `Dùng gần nhất ${dateText} · ${item.useCount} lần`
+        : `Đã lưu ${dateText}`;
+
+      return `
+        <article class="audio-library-card">
+          <div class="audio-library-main">
+            <div class="audio-library-heading">
+              <div>
+                <strong>${escapeHtml(item.name)}</strong>
+                <span>${escapeHtml(activityText)}</span>
+              </div>
+              <span class="audio-source-tag">${escapeHtml(audioSourceLabel(item.sourceType))}</span>
+            </div>
+
+            <audio
+              controls
+              preload="metadata"
+              src="${url}"
+              data-library-rate="${Number(item.playbackRate || 1)}"
+            ></audio>
+
+            <div class="audio-library-meta">
+              ${formatAudioDuration(item.duration)}
+              ${item.playbackRate && item.playbackRate !== 1
+                ? ` · tốc độ luyện ${item.playbackRate.toFixed(2)}×`
+                : ""}
+              ${item.voice ? ` · ${escapeHtml(item.voice)}` : ""}
+            </div>
+          </div>
+
+          <div class="audio-library-actions">
+            <button class="btn audio-library-use" type="button" data-use-library-audio="${escapeHtml(item.id)}">Sử dụng</button>
+            <button class="btn" type="button" data-edit-library-audio="${escapeHtml(item.id)}">Chỉnh sửa</button>
+            <button class="btn danger" type="button" data-delete-library-audio="${escapeHtml(item.id)}">Xóa</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    list.querySelectorAll("audio[data-library-rate]").forEach(audio => {
+      audio.playbackRate = Number(audio.dataset.libraryRate || 1);
+    });
+  } catch (error) {
+    console.error("Could not load audio library:", error);
+    count.textContent = "0 audio";
+    list.innerHTML = `
+      <div class="my-recordings-empty">
+        Không thể mở Audio Library trên thiết bị này.
+      </div>
+    `;
+  }
+}
+
+async function recordAudioLibraryUse(item) {
+  if (!item?.id) return;
+  await putAudioLibraryItem({
+    ...item,
+    lastUsedAt:Date.now(),
+    useCount:Number(item.useCount || 0) + 1
+  });
+}
+
+async function useAudioLibraryItem(id) {
+  try {
+    const item = await getAudioLibraryItem(id);
+    if (!item) {
+      setStatus("Không tìm thấy audio này.");
+      return;
+    }
+
+    await applyAudioBlobToPractice(item);
+    await recordAudioLibraryUse(item);
+    renderAudioLibrary();
+  } catch (error) {
+    console.error("Could not use saved audio:", error);
+    setStatus("Không thể sử dụng audio này.");
+  }
+}
+
+async function saveCurrentOriginalToMySpace() {
+  if (!currentOriginalBlob) {
+    setStatus("Chưa có audio gốc để lưu.");
+    return;
+  }
+
+  const button = $("#saveOriginalToSpace");
+  button.disabled = true;
+  button.textContent = "Đang lưu…";
+
+  try {
+    await saveAudioToLibrary({
+      name:currentOriginalName || "Audio mẫu",
+      blob:currentOriginalBlob,
+      sourceType:practiceAudioType === "ai" ? "ai" : "original",
+      passage:$("#text").value.trim(),
+      playbackRate:currentOriginalPlaybackRate,
+      duration:$("#originalAudio").duration || 0
+    });
+
+    button.textContent = "✓ Đã lưu My Space";
+    button.classList.add("audio-save-confirmed");
+    setStatus("Đã lưu audio vào My Space.", true);
+  } catch (error) {
+    console.error("Could not save original audio:", error);
+    button.disabled = false;
+    button.textContent = "Lưu vào My Space";
+    setStatus("Không thể lưu audio trên thiết bị này.");
+  }
+}
+
+function encodeAudioBufferToWav(audioBuffer, startSeconds, endSeconds) {
+  const sampleRate = audioBuffer.sampleRate;
+  const channels = audioBuffer.numberOfChannels;
+  const startFrame = Math.max(0, Math.floor(startSeconds * sampleRate));
+  const endFrame = Math.min(audioBuffer.length, Math.ceil(endSeconds * sampleRate));
+  const frameCount = Math.max(1, endFrame - startFrame);
+  const bytesPerSample = 2;
+  const dataSize = frameCount * channels * bytesPerSample;
+  const buffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buffer);
+
+  const writeText = (offset, value) => {
+    for (let index = 0; index < value.length; index++) {
+      view.setUint8(offset + index, value.charCodeAt(index));
+    }
+  };
+
+  writeText(0, "RIFF");
+  view.setUint32(4, 36 + dataSize, true);
+  writeText(8, "WAVE");
+  writeText(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * channels * bytesPerSample, true);
+  view.setUint16(32, channels * bytesPerSample, true);
+  view.setUint16(34, 16, true);
+  writeText(36, "data");
+  view.setUint32(40, dataSize, true);
+
+  const channelData = Array.from(
+    { length:channels },
+    (_, channel) => audioBuffer.getChannelData(channel)
+  );
+  let offset = 44;
+
+  for (let frame = startFrame; frame < endFrame; frame++) {
+    for (let channel = 0; channel < channels; channel++) {
+      const sample = Math.max(-1, Math.min(1, channelData[channel][frame] || 0));
+      view.setInt16(
+        offset,
+        sample < 0 ? sample * 0x8000 : sample * 0x7fff,
+        true
+      );
+      offset += bytesPerSample;
+    }
+  }
+
+  return new Blob([buffer], { type:"audio/wav" });
+}
+
+async function buildEditedAudioBlob() {
+  if (!audioEditorItem?.blob) throw new Error("Không có audio để chỉnh sửa");
+
+  const player = $("#audioEditorPlayer");
+  const start = Number($("#audioEditorStart").value);
+  const end = Number($("#audioEditorEnd").value);
+  const duration = Number(player.duration || audioEditorItem.duration || 0);
+
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start) {
+    throw new Error("Mốc bắt đầu và kết thúc chưa hợp lệ.");
+  }
+
+  if (duration && end > duration + 0.05) {
+    throw new Error("Mốc kết thúc vượt quá thời lượng audio.");
+  }
+
+  if (start <= 0.01 && (!duration || end >= duration - 0.05)) {
+    return audioEditorItem.blob;
+  }
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) throw new Error("Trình duyệt chưa hỗ trợ cắt audio.");
+
+  const context = new AudioContextClass();
+  try {
+    const arrayBuffer = await audioEditorItem.blob.arrayBuffer();
+    const decoded = await context.decodeAudioData(arrayBuffer.slice(0));
+    return encodeAudioBufferToWav(decoded, start, end);
+  } finally {
+    await context.close();
+  }
+}
+
+function closeAudioEditor() {
+  const player = $("#audioEditorPlayer");
+  player.pause();
+
+  if (audioEditorPreviewTimer) {
+    clearInterval(audioEditorPreviewTimer);
+    audioEditorPreviewTimer = null;
+  }
+
+  player.removeAttribute("src");
+  player.load();
+
+  if (audioEditorUrl) URL.revokeObjectURL(audioEditorUrl);
+  audioEditorUrl = "";
+  audioEditorItem = null;
+  $("#audioEditorOverlay").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+function openAudioEditor(item) {
+  if (!item?.blob) {
+    setStatus("Không có audio để chỉnh sửa.");
+    return;
+  }
+
+  audioEditorItem = { ...item };
+  const player = $("#audioEditorPlayer");
+
+  if (audioEditorUrl) URL.revokeObjectURL(audioEditorUrl);
+  audioEditorUrl = URL.createObjectURL(item.blob);
+  player.src = audioEditorUrl;
+  player.playbackRate = Number(item.playbackRate || 1);
+  $("#audioEditorRate").value = String(item.playbackRate || 1);
+  $("#audioEditorStart").value = "0";
+  $("#audioEditorEnd").value = String(Number(item.duration || 0).toFixed(1));
+  $("#audioEditorTitle").textContent = item.name || "Chỉnh sửa audio";
+  $("#audioEditorMessage").textContent = "";
+  $("#saveEditedAudio").disabled = false;
+  $("#saveEditedAudio").textContent = "Lưu thành bản mới";
+  $("#useEditedAudio").disabled = false;
+  $("#useEditedAudio").textContent = "Sử dụng ngay";
+  $("#audioEditorOverlay").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+
+  player.onloadedmetadata = () => {
+    const duration = Number(player.duration || item.duration || 0);
+    $("#audioEditorEnd").value = duration.toFixed(1);
+    $("#audioEditorStart").max = duration.toFixed(1);
+    $("#audioEditorEnd").max = duration.toFixed(1);
+  };
+
+  player.load();
+}
+
+async function openSavedAudioEditor(id) {
+  try {
+    const item = await getAudioLibraryItem(id);
+    if (!item) throw new Error("Audio not found");
+    openAudioEditor(item);
+  } catch (error) {
+    console.error("Could not open audio editor:", error);
+    setStatus("Không thể mở audio này để chỉnh sửa.");
+  }
+}
+
+async function saveEditedAudioCopy() {
+  const button = $("#saveEditedAudio");
+  button.disabled = true;
+  button.textContent = "Đang xử lý…";
+
+  try {
+    const blob = await buildEditedAudioBlob();
+    const start = Number($("#audioEditorStart").value);
+    const end = Number($("#audioEditorEnd").value);
+    const rate = Number($("#audioEditorRate").value);
+
+    await saveAudioToLibrary({
+      name:`Clip · ${audioEditorItem.name || "Audio"}`,
+      blob,
+      sourceType:"edited",
+      passage:audioEditorItem.passage || $("#text").value.trim(),
+      playbackRate:rate,
+      duration:(end - start),
+      voice:audioEditorItem.voice || "",
+      style:audioEditorItem.style || ""
+    });
+
+    $("#audioEditorMessage").textContent =
+      "Đã lưu thành một bản mới trong My Space → Audio Library.";
+    button.textContent = "✓ Đã lưu";
+    setStatus("Đã lưu bản audio đã chỉnh sửa.", true);
+  } catch (error) {
+    $("#audioEditorMessage").textContent = error.message || "Không thể chỉnh sửa audio.";
+    button.disabled = false;
+    button.textContent = "Lưu thành bản mới";
+  }
+}
+
+async function useEditedAudioNow() {
+  const button = $("#useEditedAudio");
+  button.disabled = true;
+  button.textContent = "Đang xử lý…";
+
+  try {
+    const blob = await buildEditedAudioBlob();
+    const start = Number($("#audioEditorStart").value);
+    const end = Number($("#audioEditorEnd").value);
+
+    const item = {
+      ...audioEditorItem,
+      id:"",
+      blob,
+      name:`Clip · ${audioEditorItem.name || "Audio"}`,
+      sourceType:"edited",
+      playbackRate:Number($("#audioEditorRate").value),
+      duration:end - start
+    };
+
+    closeAudioEditor();
+    await applyAudioBlobToPractice(item);
+  } catch (error) {
+    $("#audioEditorMessage").textContent = error.message || "Không thể sử dụng đoạn audio.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sử dụng ngay";
+  }
+}
+
+async function applyAudioBlobToPractice(item) {
+  if (!item?.blob) return;
+
+  if (item.passage) $("#text").value = item.passage;
+  showScreen("practice");
+
+  if ($("#text").value.trim()) analyze();
+
+  stopPlayback();
+  if (originalAudioUrl) URL.revokeObjectURL(originalAudioUrl);
+
+  currentOriginalBlob = item.blob;
+  currentOriginalName = item.name || "Audio Library";
+  currentOriginalPlaybackRate = Number(item.playbackRate || 1);
+  practiceAudioType = item.sourceType === "ai" ? "ai" : "uploaded";
+  originalAudioUrl = URL.createObjectURL(item.blob);
+
+  const audio = $("#originalAudio");
+  audio.src = originalAudioUrl;
+  audio.playbackRate = currentOriginalPlaybackRate;
+  audio.classList.remove("hidden");
+  audio.load();
+
+  $("#originalAudioFile").value = "";
+  $("#originalAudioName").textContent = currentOriginalName;
+  $("#originalBadge").textContent = item.sourceType === "ai"
+    ? "Đang sử dụng AI"
+    : item.sourceType === "edited"
+      ? "Đang dùng bản chỉnh sửa"
+      : "Đang ưu tiên";
+  $("#originalBadge").classList.remove("hidden");
+  $("#removeOriginalAudio").classList.remove("hidden");
+  $("#saveOriginalToSpace").classList.remove("hidden");
+  $("#editOriginalAudio").classList.remove("hidden");
+
+  if (item.id) {
+    $("#saveOriginalToSpace").disabled = true;
+    $("#saveOriginalToSpace").textContent = "✓ Đã lưu My Space";
+    $("#saveOriginalToSpace").classList.add("audio-save-confirmed");
+  } else {
+    $("#saveOriginalToSpace").disabled = false;
+    $("#saveOriginalToSpace").textContent = "Lưu vào My Space";
+    $("#saveOriginalToSpace").classList.remove("audio-save-confirmed");
+  }
+  $("#segmentPanel").classList.remove("hidden");
+
+  audio.onloadedmetadata = () => {
+    audio.playbackRate = currentOriginalPlaybackRate;
+    estimateSegments();
+    setStatus(
+      `Đã sử dụng “${currentOriginalName}” trong Read Aloud.`,
+      true
+    );
+  };
 }
 
 function openRecordingDatabase() {
@@ -6198,6 +7206,9 @@ function loadOriginalAudio(file) {
   if (!file) return;
 
   practiceAudioType = "uploaded";
+  currentOriginalBlob = file;
+  currentOriginalName = file.name;
+  currentOriginalPlaybackRate = 1;
 
   const useButton =
     $("#useAiAudio");
@@ -6224,6 +7235,7 @@ function loadOriginalAudio(file) {
   const audio = $("#originalAudio");
 
   audio.src = originalAudioUrl;
+  audio.playbackRate = 1;
   audio.classList.remove("hidden");
   audio.load();
 
@@ -6232,6 +7244,11 @@ function loadOriginalAudio(file) {
 
   $("#originalBadge").classList.remove("hidden");
   $("#removeOriginalAudio").classList.remove("hidden");
+  $("#saveOriginalToSpace").classList.remove("hidden");
+  $("#saveOriginalToSpace").classList.remove("audio-save-confirmed");
+  $("#saveOriginalToSpace").disabled = false;
+  $("#saveOriginalToSpace").textContent = "Lưu vào My Space";
+  $("#editOriginalAudio").classList.remove("hidden");
 
   audio.onloadedmetadata = () => {
     if (!sentences.length) {
@@ -6264,6 +7281,9 @@ function removeOriginalAudio() {
   }
 
   originalAudioUrl = "";
+  currentOriginalBlob = null;
+  currentOriginalName = "";
+  currentOriginalPlaybackRate = 1;
   segments = [];
   practiceAudioType = "";
 
@@ -6286,6 +7306,11 @@ function removeOriginalAudio() {
 
   $("#originalBadge").classList.add("hidden");
   $("#removeOriginalAudio").classList.add("hidden");
+  $("#saveOriginalToSpace").classList.add("hidden");
+  $("#saveOriginalToSpace").classList.remove("audio-save-confirmed");
+  $("#saveOriginalToSpace").disabled = false;
+  $("#saveOriginalToSpace").textContent = "Lưu vào My Space";
+  $("#editOriginalAudio").classList.add("hidden");
   $("#segmentPanel").classList.add("hidden");
 
   setStatus("Đã xóa audio mẫu.");
@@ -6421,7 +7446,7 @@ function renderSegments() {
     });
 }
 
-function playOriginalSegment(index, rate = 1) {
+function playOriginalSegment(index, rate = currentOriginalPlaybackRate) {
   return new Promise(async resolve => {
     const audio = $("#originalAudio");
     const segment = segments[index];
@@ -6480,7 +7505,7 @@ function playOriginalWhole() {
 
   const audio = $("#originalAudio");
 
-  audio.playbackRate = 1;
+  audio.playbackRate = currentOriginalPlaybackRate;
   audio.currentTime = 0;
 
   audio.play()
@@ -7290,6 +8315,16 @@ ${text}
         "Sử dụng để luyện tập";
     }
 
+    lastGeneratedAiBlob = audioBlob;
+    lastGeneratedAiText = text;
+    lastGeneratedAiLibraryId = "";
+
+    $("#saveAiAudio").classList.remove("hidden");
+    $("#saveAiAudio").disabled = true;
+    $("#saveAiAudio").classList.remove("audio-save-confirmed");
+    $("#saveAiAudio").textContent = "Đang lưu My Space…";
+    $("#editAiAudio").classList.remove("hidden");
+
     stopMedia();
 
     if (aiObjectUrl) {
@@ -7311,6 +8346,31 @@ ${text}
       .classList.add("ready");
 
     await waitMetadata(player);
+
+    try {
+      const savedItem = await saveAudioToLibrary({
+        name:isWholePassage
+          ? "AI Voice · Audio toàn bài"
+          : `AI Voice · ${text.slice(0, 54)}${text.length > 54 ? "…" : ""}`,
+        blob:audioBlob,
+        sourceType:"ai",
+        sourceKey:`ai:${cacheKey}`,
+        passage:isWholePassage ? currentPassage : text,
+        voice,
+        style,
+        playbackRate:1,
+        duration:player.duration || 0
+      });
+
+      lastGeneratedAiLibraryId = savedItem.id;
+      $("#saveAiAudio").textContent = "✓ Đã lưu My Space";
+      $("#saveAiAudio").classList.add("audio-save-confirmed");
+    } catch (libraryError) {
+      console.error("Could not save generated audio:", libraryError);
+      $("#saveAiAudio").disabled = false;
+      $("#saveAiAudio").textContent = "Lưu vào My Space";
+    }
+
     await player.play();
 
     setAiStatus(
@@ -7359,6 +8419,44 @@ ${text}
     }
   }
 }
+
+async function saveLastAiAudioToMySpace() {
+  if (!lastGeneratedAiBlob) {
+    setAiStatus("Chưa có audio AI để lưu.");
+    return;
+  }
+
+  const player = $("#aiAudio");
+  const button = $("#saveAiAudio");
+  button.disabled = true;
+  button.textContent = "Đang lưu…";
+
+  try {
+    const item = await saveAudioToLibrary({
+      id:lastGeneratedAiLibraryId || undefined,
+      name:lastGeneratedAiText === $("#text").value.trim()
+        ? "AI Voice · Audio toàn bài"
+        : `AI Voice · ${lastGeneratedAiText.slice(0, 54)}${lastGeneratedAiText.length > 54 ? "…" : ""}`,
+      blob:lastGeneratedAiBlob,
+      sourceType:"ai",
+      passage:lastGeneratedAiText,
+      voice:$("#aiVoice").value,
+      style:$("#aiStyle").value,
+      duration:player.duration || 0
+    });
+
+    lastGeneratedAiLibraryId = item.id;
+    button.textContent = "✓ Đã lưu My Space";
+    button.classList.add("audio-save-confirmed");
+    setAiStatus("Đã lưu audio vào My Space.", true);
+  } catch (error) {
+    console.error("Could not save AI audio:", error);
+    button.disabled = false;
+    button.textContent = "Lưu vào My Space";
+    setAiStatus("Không thể lưu audio trên thiết bị này.");
+  }
+}
+
 function useAiAudioForPractice() {
   if (!lastWholeAiBlob) {
     setStatus(
@@ -7385,6 +8483,9 @@ function useAiAudioForPractice() {
   stopPlayback();
 
   practiceAudioType = "ai";
+  currentOriginalBlob = lastWholeAiBlob;
+  currentOriginalName = "AI Voice · Audio toàn bài";
+  currentOriginalPlaybackRate = 1;
 
   // Xóa nguồn luyện tập cũ nếu đang có
   if (originalAudioUrl) {
@@ -7405,6 +8506,8 @@ function useAiAudioForPractice() {
   practiceAudio.src =
     originalAudioUrl;
 
+  practiceAudio.playbackRate = 1;
+
   practiceAudio.classList.remove(
     "hidden"
   );
@@ -7423,6 +8526,22 @@ function useAiAudioForPractice() {
     .classList.remove("hidden");
 
   $("#removeOriginalAudio")
+    .classList.remove("hidden");
+
+  $("#saveOriginalToSpace")
+    .classList.remove("hidden");
+
+  if (lastGeneratedAiLibraryId) {
+    $("#saveOriginalToSpace").disabled = true;
+    $("#saveOriginalToSpace").textContent = "✓ Đã lưu My Space";
+    $("#saveOriginalToSpace").classList.add("audio-save-confirmed");
+  } else {
+    $("#saveOriginalToSpace").disabled = false;
+    $("#saveOriginalToSpace").textContent = "Lưu vào My Space";
+    $("#saveOriginalToSpace").classList.remove("audio-save-confirmed");
+  }
+
+  $("#editOriginalAudio")
     .classList.remove("hidden");
 
   $("#segmentPanel")
@@ -7545,6 +8664,25 @@ $("#originalAudioFile").onchange =
 $("#removeOriginalAudio").onclick =
   removeOriginalAudio;
 
+$("#saveOriginalToSpace").onclick =
+  saveCurrentOriginalToMySpace;
+
+$("#editOriginalAudio").onclick = () => {
+  if (!currentOriginalBlob) {
+    setStatus("Chưa có audio gốc để chỉnh sửa.");
+    return;
+  }
+
+  openAudioEditor({
+    blob:currentOriginalBlob,
+    name:currentOriginalName || "Audio mẫu",
+    sourceType:practiceAudioType === "ai" ? "ai" : "original",
+    passage:$("#text").value.trim(),
+    playbackRate:currentOriginalPlaybackRate,
+    duration:$("#originalAudio").duration || 0
+  });
+};
+
 $("#estimateSegments").onclick =
   estimateSegments;
 
@@ -7597,6 +8735,12 @@ $("#openRecordingsLibrary").onclick =
 $("#closeRecordingsLibrary").onclick =
   showMySpaceOverview;
 
+$("#openAudioLibrary").onclick =
+  showAudioLibrary;
+
+$("#closeAudioLibrary").onclick =
+  showMySpaceOverview;
+
 $("#startSentenceRecording").onclick =
   startSentenceRecording;
 
@@ -7631,6 +8775,56 @@ document.addEventListener("click", async event => {
     openCambridgeDictionary(
       dictionaryWord.dataset.dictionaryWord
     );
+    return;
+  }
+
+  const audioFilter = event.target.closest(
+    "[data-audio-filter]"
+  );
+
+  if (audioFilter) {
+    currentAudioLibraryFilter = audioFilter.dataset.audioFilter || "all";
+    document.querySelectorAll("[data-audio-filter]").forEach(button => {
+      button.classList.toggle("active", button === audioFilter);
+    });
+    await renderAudioLibrary(currentAudioLibraryFilter);
+    return;
+  }
+
+  const useLibraryAudio = event.target.closest(
+    "[data-use-library-audio]"
+  );
+
+  if (useLibraryAudio) {
+    await useAudioLibraryItem(useLibraryAudio.dataset.useLibraryAudio);
+    return;
+  }
+
+  const editLibraryAudio = event.target.closest(
+    "[data-edit-library-audio]"
+  );
+
+  if (editLibraryAudio) {
+    await openSavedAudioEditor(editLibraryAudio.dataset.editLibraryAudio);
+    return;
+  }
+
+  const deleteLibraryAudio = event.target.closest(
+    "[data-delete-library-audio]"
+  );
+
+  if (deleteLibraryAudio) {
+    const confirmed = window.confirm("Xóa audio này khỏi My Space?");
+    if (!confirmed) return;
+
+    try {
+      await deleteAudioLibraryItem(deleteLibraryAudio.dataset.deleteLibraryAudio);
+      await renderAudioLibrary();
+      setStatus("Đã xóa audio khỏi My Space.", true);
+    } catch (error) {
+      console.error("Could not delete library audio:", error);
+      setStatus("Không thể xóa audio này.");
+    }
     return;
   }
 
@@ -7678,6 +8872,81 @@ $("#next").onclick =
 
   $("#useAiAudio").onclick =
   useAiAudioForPractice;
+
+$("#saveAiAudio").onclick =
+  saveLastAiAudioToMySpace;
+
+$("#editAiAudio").onclick = () => {
+  if (!lastGeneratedAiBlob) {
+    setAiStatus("Chưa có audio AI để chỉnh sửa.");
+    return;
+  }
+
+  openAudioEditor({
+    id:lastGeneratedAiLibraryId,
+    blob:lastGeneratedAiBlob,
+    name:lastGeneratedAiText === $("#text").value.trim()
+      ? "AI Voice · Audio toàn bài"
+      : "AI Voice · Câu đang chọn",
+    sourceType:"ai",
+    passage:lastGeneratedAiText,
+    voice:$("#aiVoice").value,
+    style:$("#aiStyle").value,
+    playbackRate:1,
+    duration:$("#aiAudio").duration || 0
+  });
+};
+
+$("#closeAudioEditor").onclick = closeAudioEditor;
+
+$("#audioEditorOverlay").addEventListener("click", event => {
+  if (event.target === $("#audioEditorOverlay")) closeAudioEditor();
+});
+
+$("#audioEditorRate").onchange = event => {
+  $("#audioEditorPlayer").playbackRate = Number(event.target.value || 1);
+};
+
+$("#editorSetStart").onclick = () => {
+  $("#audioEditorStart").value = $("#audioEditorPlayer").currentTime.toFixed(1);
+};
+
+$("#editorSetEnd").onclick = () => {
+  $("#audioEditorEnd").value = $("#audioEditorPlayer").currentTime.toFixed(1);
+};
+
+$("#previewAudioSelection").onclick = async () => {
+  const player = $("#audioEditorPlayer");
+  const start = Number($("#audioEditorStart").value);
+  const end = Number($("#audioEditorEnd").value);
+
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+    $("#audioEditorMessage").textContent = "Mốc bắt đầu và kết thúc chưa hợp lệ.";
+    return;
+  }
+
+  if (audioEditorPreviewTimer) clearInterval(audioEditorPreviewTimer);
+  player.currentTime = start;
+  player.playbackRate = Number($("#audioEditorRate").value || 1);
+  await player.play();
+
+  audioEditorPreviewTimer = setInterval(() => {
+    if (player.currentTime >= end || player.paused) {
+      player.pause();
+      clearInterval(audioEditorPreviewTimer);
+      audioEditorPreviewTimer = null;
+    }
+  }, 40);
+};
+
+$("#saveEditedAudio").onclick = saveEditedAudioCopy;
+$("#useEditedAudio").onclick = useEditedAudioNow;
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !$("#audioEditorOverlay").classList.contains("hidden")) {
+    closeAudioEditor();
+  }
+});
 
 $("#cancelAi").onclick = () => {
   if (!aiAbortController) return;
@@ -7781,6 +9050,11 @@ window.addEventListener(
     }
 
     clearMySpaceAudioUrls();
+    clearMySpaceLibraryUrls();
+
+    if (audioEditorUrl) {
+      URL.revokeObjectURL(audioEditorUrl);
+    }
 
     sentenceRecordings.forEach(recording => {
       if (recording?.url) {
