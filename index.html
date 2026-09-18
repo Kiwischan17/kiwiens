@@ -6773,7 +6773,7 @@ function setAiAccessDisplay({ used = 0, limit = 2, unlimited = false } = {}) {
     safeLimit
   );
 
-  $("#aiAccessTitle").textContent = "AI Voice miễn phí";
+  $("#aiAccessTitle").textContent = "AI Voice Không giới hạn";
   $("#aiUsageText").textContent =
     `Còn ${Math.max(safeLimit - safeUsed, 0)}/${safeLimit} lượt tạo trên trình duyệt này.`;
   $("#openAiPassword").textContent = "Mở không giới hạn";
@@ -6878,7 +6878,7 @@ function showFriendlyAiError(
   if (isFreeLimit) {
     title = "Đã dùng hết lượt AI Voice miễn phí";
     description =
-      "Nhập password quản trị để tiếp tục, hoặc dùng giọng miễn phí.";
+      "Nhập password để tiếp tục, hoặc dùng giọng miễn phí.";
     kind = "free-limit";
   } else if (isQuotaError) {
     title = "AI Voice tạm đạt giới hạn";
