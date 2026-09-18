@@ -271,9 +271,13 @@ export default {
           );
         }
 
-        return json({
-          unlimited: true
-        });
+        return json(
+          {
+            unlimited: true
+          },
+          200,
+          usageHeaders(usedCount, true)
+        );
       }
 
       /*

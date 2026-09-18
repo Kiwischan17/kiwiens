@@ -2574,19 +2574,43 @@ function setAiAccessDisplay({ used = 0, limit = 2, unlimited = false } = {}) {
     safeLimit
   );
 
-  $("#aiAccessTitle").textContent = "AI Voice không giới hạn";
+  $("#aiAccessTitle").textContent = "Free AI Voice";
   $("#aiUsageText").textContent =
     `Còn ${Math.max(safeLimit - safeUsed, 0)}/${safeLimit} lượt tạo trên trình duyệt này.`;
   $("#openAiPassword").textContent = "Mở không giới hạn";
 }
 
 function updateAiUsageFromHeaders(response) {
-  const used = Number(response.headers.get("X-AI-Free-Used"));
-  const limit = Number(response.headers.get("X-AI-Free-Limit"));
-  const unlimited = response.headers.get("X-AI-Unlimited") === "true";
+  const usedHeader =
+    response.headers.get("X-AI-Free-Used");
 
-  if (Number.isFinite(used) && Number.isFinite(limit)) {
-    setAiAccessDisplay({ used, limit, unlimited });
+  const limitHeader =
+    response.headers.get("X-AI-Free-Limit");
+
+  const unlimitedHeader =
+    response.headers.get("X-AI-Unlimited");
+
+  if (
+    usedHeader === null ||
+    limitHeader === null
+  ) {
+    return;
+  }
+
+  const used = Number(usedHeader);
+  const limit = Number(limitHeader);
+  const unlimited =
+    unlimitedHeader === "true";
+
+  if (
+    Number.isFinite(used) &&
+    Number.isFinite(limit)
+  ) {
+    setAiAccessDisplay({
+      used,
+      limit,
+      unlimited
+    });
   }
 }
 
