@@ -3760,7 +3760,7 @@ $("#openAiPassword").onclick = () => {
     rememberAiPassword("");
     setAiAccessDisplay();
     refreshAiUsage();
-    setAiStatus("Đã khóa chế độ quản trị.", true);
+    setAiStatus("Đã khóa chế độ vô hạn.", true);
     return;
   }
 
