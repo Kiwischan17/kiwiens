@@ -273,47 +273,62 @@
     </section>
 
     <section class="app-screen" id="screenVocabulary">
-      <div class="platform-hub">
-        <button class="back-button" type="button" data-route="practiceLab">
-          ← Quay lại Practice Lab
-        </button>
-        <div class="hub-head">
+      <div class="vocabulary-lab-shell">
+        <button class="back-button" type="button" data-route="practiceLab">← Quay lại Practice Lab</button>
+        <div class="vocabulary-lab-head">
           <div>
             <div class="hub-kicker">BUILD YOUR WORD BANK</div>
             <h1>Vocabulary Lab</h1>
-            <p class="sub">
-              Cấu trúc nền cho khu vực học từ vựng và ôn tập cá nhân sau này.
-            </p>
+            <p class="sub">Lưu những từ quan trọng và ôn lại bằng flashcards theo nhịp của riêng bạn.</p>
           </div>
-          <span class="hub-status">Preview</span>
+          <div class="vocabulary-stats" aria-label="Thống kê từ vựng">
+            <div class="vocabulary-stat"><strong id="vocabularyWordCount">0</strong><span>Words</span></div>
+            <div class="vocabulary-stat"><strong id="vocabularyTopicCount">0</strong><span>Topics</span></div>
+          </div>
         </div>
-
-        <div class="vocabulary-layout">
-          <article class="soft-panel">
-            <h2>Explore topics</h2>
-            <p>Các bộ từ sẽ được mở rộng độc lập mà không ảnh hưởng phần TOEIC.</p>
-            <div class="topic-list">
-              <div class="topic-row"><div><b>Business & Office</b><span>Giao tiếp và công việc</span></div><i>Coming soon</i></div>
-              <div class="topic-row"><div><b>Travel & Transport</b><span>Du lịch và di chuyển</span></div><i>Coming soon</i></div>
-              <div class="topic-row"><div><b>Daily Conversation</b><span>Từ vựng giao tiếp hằng ngày</span></div><i>Coming soon</i></div>
-              <div class="topic-row"><div><b>TOEIC Essentials</b><span>Từ khóa thường gặp trong bài thi</span></div><i>Coming soon</i></div>
-            </div>
-          </article>
-
-          <article class="soft-panel">
-            <h2>Review workspace</h2>
-            <p>Flashcards, spelling và quiz sẽ dùng chung bộ từ đã lưu.</p>
-            <div class="empty-study-state">
-              <div>
-                <strong>Word bank is ready to grow</strong>
-                <p>Sau này, từ được lưu trong các bài học sẽ tự xuất hiện tại My Vocabulary.</p>
-                <button class="btn primary" type="button" data-route="practice">
-                  Luyện Read Aloud trước
-                </button>
+        <div class="vocabulary-tabs" role="tablist" aria-label="Vocabulary views">
+          <button class="vocabulary-tab active" type="button" role="tab" aria-selected="true" data-vocabulary-view="word-bank">Word Bank</button>
+          <button class="vocabulary-tab" type="button" role="tab" aria-selected="false" data-vocabulary-view="flashcards">Flashcards</button>
+        </div>
+        <section id="vocabularyWordBankView" class="vocabulary-word-bank">
+          <article class="vocabulary-panel vocabulary-form-panel">
+            <div class="vocabulary-panel-heading"><h2>Thêm từ mới</h2><p>Từ và nghĩa là hai thông tin bắt buộc.</p></div>
+            <form class="vocabulary-form" id="vocabularyForm">
+              <label class="vocabulary-field"><span>English word *</span><input id="vocabularyWord" type="text" autocomplete="off" placeholder="e.g. accomplish" required></label>
+              <label class="vocabulary-field"><span>Nghĩa tiếng Việt *</span><input id="vocabularyMeaning" type="text" autocomplete="off" placeholder="e.g. hoàn thành" required></label>
+              <label class="vocabulary-field"><span>Example sentence</span><input id="vocabularyExample" type="text" autocomplete="off" placeholder="e.g. We accomplished our goal."></label>
+              <label class="vocabulary-field"><span>Topic</span><input id="vocabularyTopic" type="text" autocomplete="off" placeholder="e.g. Business"></label>
+              <div class="vocabulary-form-actions">
+                <button class="btn accent" id="vocabularySubmit" type="submit">Thêm vào Word Bank</button>
+                <button class="btn hidden" id="vocabularyCancelEdit" type="button">Hủy chỉnh sửa</button>
               </div>
+              <p class="vocabulary-message" id="vocabularyMessage" aria-live="polite"></p>
+            </form>
+          </article>
+          <article class="vocabulary-panel vocabulary-list-panel">
+            <div class="vocabulary-toolbar">
+              <input id="vocabularySearch" type="search" placeholder="Tìm từ, nghĩa hoặc ví dụ…" aria-label="Tìm trong Word Bank">
+              <select id="vocabularyTopicFilter" aria-label="Lọc theo chủ đề"><option value="all">Tất cả chủ đề</option></select>
+            </div>
+            <div class="vocabulary-word-list" id="vocabularyWordList"></div>
+          </article>
+        </section>
+        <section id="vocabularyFlashcardsView" class="vocabulary-flashcard-view hidden">
+          <article class="vocabulary-panel vocabulary-flashcard-panel">
+            <div class="vocabulary-flashcard-top"><h2>Flashcards</h2><span id="vocabularyCardCounter">0 / 0</span></div>
+            <div class="vocabulary-flashcard-stage" id="vocabularyFlashcardStage"></div>
+            <div class="vocabulary-flashcard-actions">
+              <button class="btn" type="button" data-vocabulary-card-action="previous">← Thẻ trước</button>
+              <button class="btn accent" type="button" data-vocabulary-card-action="speak">▶ Nghe từ</button>
+              <button class="btn" type="button" data-vocabulary-card-action="next">Thẻ tiếp →</button>
             </div>
           </article>
-        </div>
+          <aside class="vocabulary-panel vocabulary-flashcard-tools">
+            <h3>Review deck</h3><p id="flashcardCount">Chưa có thẻ</p>
+            <button class="btn" type="button" data-vocabulary-card-action="shuffle">Trộn thứ tự thẻ</button>
+            <button class="btn" type="button" data-vocabulary-view="word-bank">Quay lại Word Bank</button>
+          </aside>
+        </section>
       </div>
     </section>
 
@@ -1259,6 +1274,8 @@
 <script src="/js/services/speech.js"></script>
 <script src="/js/services/ai-voice.js"></script>
 <script src="/js/features/read-aloud/shadowing.js"></script>
+<script src="/js/features/vocabulary/storage.js"></script>
+<script src="/js/features/vocabulary/index.js"></script>
 <script src="/js/main.js"></script>
 
 </body>
