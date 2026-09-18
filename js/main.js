@@ -424,6 +424,8 @@ refreshAiUsage();
 
 $("#text").value = sample;
 analyze();
+initVocabulary();
+
 showScreen(
   window.location.hash.slice(1) || "home",
   false
