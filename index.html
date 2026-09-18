@@ -3349,6 +3349,400 @@ button.hub-card:hover {
   }
 }
 
+/* ==================================================
+   FOCUSED PRACTICE + SAVED RECORDINGS
+================================================== */
+
+.practice-focus-layout {
+  display:grid;
+  grid-template-columns:minmax(0, 1.08fr) minmax(390px, .92fr);
+  align-items:start;
+  gap:22px;
+  margin-top:20px;
+}
+
+.practice-reading-pane,
+.practice-record-pane {
+  min-width:0;
+}
+
+.practice-reading-pane .guide {
+  margin:0;
+}
+
+.practice-record-pane {
+  position:sticky;
+  top:92px;
+}
+
+.practice-record-pane .record-compare {
+  margin-top:0;
+}
+
+.record-current-sentence {
+  margin:20px 28px 0;
+  padding:18px 19px;
+  border:1px solid rgba(28,45,79,.09);
+  border-left:4px solid #e7798c;
+  border-radius:16px;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 8px 22px rgba(28,45,79,.045);
+}
+
+.record-current-sentence > span {
+  display:block;
+  margin-bottom:8px;
+  color:#a45b69;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+#recordSentenceText {
+  margin:0;
+  color:#1c2d4f;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:clamp(17px, 1.5vw, 21px);
+  line-height:1.62;
+}
+
+.practice-record-pane #recordIdle,
+.practice-record-pane #recordingState {
+  align-items:stretch;
+  flex-direction:column;
+}
+
+.practice-record-pane #startSentenceRecording,
+.practice-record-pane #stopSentenceRecording {
+  width:100%;
+}
+
+.practice-record-pane .compare-audio-row {
+  grid-template-columns:1fr;
+  gap:10px;
+}
+
+.practice-record-pane .record-result-actions {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+
+.practice-record-pane #saveRecordingToSpace {
+  grid-column:1 / -1;
+  order:-1;
+  min-height:46px;
+  border-color:#1c2d4f;
+  background:#1c2d4f;
+  color:#fff;
+  font-weight:800;
+}
+
+.practice-record-pane #saveRecordingToSpace:disabled {
+  border-color:#d8d4d0;
+  background:#ece9e6;
+  color:#8c9098;
+  cursor:default;
+}
+
+.my-recordings-list {
+  display:grid;
+  gap:12px;
+  margin-top:20px;
+}
+
+.my-recordings-empty {
+  padding:22px 18px;
+  border:1px dashed #dcd5cf;
+  border-radius:16px;
+  background:rgba(255,255,255,.48);
+  color:#8a8f9b;
+  font-size:13px;
+  line-height:1.6;
+  text-align:center;
+}
+
+.my-recording-card {
+  padding:16px;
+  border:1px solid rgba(28,45,79,.09);
+  border-radius:17px;
+  background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,247,248,.82));
+  box-shadow:0 8px 22px rgba(28,45,79,.045);
+}
+
+.my-recording-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:12px;
+}
+
+.my-recording-info {
+  min-width:0;
+}
+
+.my-recording-info strong {
+  display:-webkit-box;
+  overflow:hidden;
+  color:#1c2d4f;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:16px;
+  line-height:1.4;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+
+.my-recording-info span {
+  display:block;
+  margin-top:5px;
+  color:#9095a1;
+  font-size:11px;
+}
+
+.my-recording-number {
+  flex:0 0 auto;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#fce8eb;
+  color:#b95669;
+  font-size:10px;
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+.my-recording-card audio {
+  display:block;
+  width:100%;
+  height:40px;
+  margin:4px 0 13px;
+}
+
+.my-recording-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+.my-recording-open {
+  border-color:#1c2d4f !important;
+  background:#1c2d4f !important;
+  color:#fff !important;
+}
+
+@media (max-width:1050px) {
+  .practice-focus-layout {
+    grid-template-columns:1fr;
+  }
+
+  .practice-record-pane {
+    position:static;
+  }
+}
+
+@media (max-width:620px) {
+  .record-current-sentence {
+    margin:16px 20px 0;
+  }
+
+  .practice-record-pane .record-result-actions,
+  .my-recording-actions {
+    grid-template-columns:1fr;
+  }
+
+  .my-recording-actions {
+    display:grid;
+  }
+
+  .my-recording-actions .btn {
+    width:100%;
+  }
+}
+
+.practice-tool-strip {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 0 18px;
+  padding:14px 16px;
+  border:1px solid rgba(28,45,79,.08);
+  border-radius:16px;
+  background:#fbf8f5;
+}
+
+.practice-tool-strip p {
+  margin:0;
+  color:#767e8e;
+  font-size:12px;
+  line-height:1.55;
+}
+
+#toggleRecordPanel {
+  flex:0 0 auto;
+  border-color:#1c2d4f;
+  background:#1c2d4f;
+  color:#fff;
+}
+
+#toggleRecordPanel[aria-expanded="true"] {
+  border-color:#e4ddd7;
+  background:#fff;
+  color:#1c2d4f;
+}
+
+.practice-focus-layout.record-closed {
+  grid-template-columns:minmax(0, 1fr);
+}
+
+.space-row-button {
+  width:100%;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.space-row-button:hover {
+  transform:translateY(-1px);
+  border-color:rgba(231,121,140,.34);
+  box-shadow:0 8px 20px rgba(28,45,79,.055);
+}
+
+.space-row-button:focus-visible {
+  outline:3px solid rgba(231,121,140,.22);
+  outline-offset:3px;
+}
+
+.my-space-detail-view {
+  margin-top:0;
+}
+
+.my-space-detail-nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px;
+}
+
+.my-space-detail-nav .back-button {
+  margin:0;
+}
+
+.my-space-detail-view .soft-panel {
+  max-width:920px;
+  margin:auto;
+}
+
+.dictionary-word {
+  display:inline;
+  margin:0;
+  padding:0 1px;
+  border:0;
+  border-radius:4px;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  line-height:inherit;
+  text-align:inherit;
+  cursor:pointer;
+  transition:background-color .15s ease, box-shadow .15s ease;
+}
+
+.dictionary-word:hover {
+  background:#fff0f3;
+  box-shadow:0 1px 0 #df7185;
+}
+
+.dictionary-word:focus-visible {
+  outline:2px solid rgba(231,121,140,.5);
+  outline-offset:2px;
+}
+
+@media (max-width:620px) {
+  .practice-tool-strip,
+  .my-space-detail-nav {
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  #toggleRecordPanel {
+    width:100%;
+  }
+}
+
+  .ai-access-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border: 1px solid rgba(27, 57, 88, .12);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .64);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .ai-access-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+  }
+
+  .ai-access-copy strong {
+    color: #183555;
+    font-size: 14px;
+  }
+
+  .ai-access-copy span {
+    color: #718093;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .ai-password-panel {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(246, 240, 236, .86);
+  }
+
+  .ai-password-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) auto auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .ai-password-message {
+    min-height: 18px;
+    margin-top: 7px;
+    color: #8a6670;
+    font-size: 12px;
+  }
+
+  .ai-password-message.good {
+    color: #397460;
+  }
+
+  @media (max-width: 640px) {
+    .ai-access-box {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .ai-password-row {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ai-password-row input {
+      grid-column: 1 / -1;
+    }
+  }
 </style>
 </head>
 
@@ -3667,7 +4061,7 @@ button.hub-card:hover {
           </div>
         </div>
 
-        <div class="my-space-layout">
+        <div class="my-space-layout" id="mySpaceOverview">
           <article class="soft-panel">
             <h2>Learning library</h2>
             <p>Các nội dung cá nhân được chia rõ ràng để dễ mở rộng về sau.</p>
@@ -3675,27 +4069,21 @@ button.hub-card:hover {
               <div class="space-row"><div><b>Saved lessons</b><span>Bài học đã lưu để luyện lại</span></div><i>0 bài</i></div>
               <div class="space-row"><div><b>My Vocabulary</b><span>Từ được lưu từ các bài học</span></div><i>0 từ</i></div>
               
-              <div class="space-row">
+              <button
+                class="space-row space-row-button"
+                id="openRecordingsLibrary"
+                type="button"
+              >
                 <div>
                   <b>Recordings</b>
                   <span>Các bản thu luyện nói</span>
                 </div>
 
                 <i id="recordingCount">0 bản</i>
-              </div>
+              </button>
 
               <div class="space-row"><div><b>Learning history</b><span>Hoạt động học gần đây</span></div><i>Chưa có</i></div>
             </div>
-         
-            <div
-              id="myRecordingsList"
-              class="my-recordings-list"
-            >
-              <div class="my-recordings-empty">
-                Chưa có bản thu nào được lưu.
-              </div>
-            </div>
-
           </article>
 
           <article class="soft-panel">
@@ -3708,6 +4096,39 @@ button.hub-card:hover {
                 <button class="btn primary" type="button" data-route="practice">
                   Bắt đầu luyện
                 </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div
+          class="my-space-detail-view hidden"
+          id="mySpaceRecordingsView"
+        >
+          <div class="my-space-detail-nav">
+            <button
+              class="back-button"
+              id="closeRecordingsLibrary"
+              type="button"
+            >
+              ← Quay lại My Space
+            </button>
+
+            <span class="hub-status neutral">
+              SAVED ON THIS DEVICE
+            </span>
+          </div>
+
+          <article class="soft-panel">
+            <h2>Recordings</h2>
+            <p>Nghe lại, tiếp tục luyện hoặc xóa các bản thu đã lưu.</p>
+
+            <div
+              id="myRecordingsList"
+              class="my-recordings-list"
+            >
+              <div class="my-recordings-empty">
+                Chưa có bản thu nào được lưu.
               </div>
             </div>
           </article>
@@ -4107,6 +4528,38 @@ button.hub-card:hover {
         </div>
       </div>
 
+      <div class="ai-access-box">
+        <div class="ai-access-copy">
+          <strong id="aiAccessTitle">AI Voice miễn phí</strong>
+          <span id="aiUsageText">Đang kiểm tra số lượt còn lại…</span>
+        </div>
+
+        <button class="btn" id="openAiPassword" type="button">
+          Mở không giới hạn
+        </button>
+      </div>
+
+      <div class="ai-password-panel hidden" id="aiPasswordPanel">
+        <div class="ai-password-row">
+          <input
+            id="aiAdminPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Nhập password quản trị"
+          >
+
+          <button class="btn primary" id="verifyAiPassword" type="button">
+            Xác nhận
+          </button>
+
+          <button class="btn" id="cancelAiPassword" type="button">
+            Hủy
+          </button>
+        </div>
+
+        <div class="ai-password-message" id="aiPasswordMessage"></div>
+      </div>
+
       <div class="row" style="margin-top:13px">
         <button class="btn accent" id="aiWhole">
           Tạo audio toàn bài
@@ -4179,13 +4632,39 @@ button.hub-card:hover {
     </div>
   </div>
 
-  <div id="guide" class="guide">
-    <span class="empty">
-      Phần hướng dẫn sẽ xuất hiện ở đây.
-    </span>
+  <div class="practice-tool-strip">
+    <p>
+      Record & Compare là công cụ tùy chọn. Mở khi cần thu âm và so sánh giọng đọc.
+    </p>
+
+    <button
+      class="btn"
+      id="toggleRecordPanel"
+      type="button"
+      aria-expanded="false"
+      aria-controls="recordPanel"
+    >
+      Mở Record & Compare
+    </button>
   </div>
 
-  <div id="recordCompare" class="record-compare hidden">
+  <div
+    class="practice-focus-layout record-closed"
+    id="practiceFocusLayout"
+  >
+    <div class="practice-reading-pane">
+      <div id="guide" class="guide">
+        <span class="empty">
+          Phần hướng dẫn sẽ xuất hiện ở đây.
+        </span>
+      </div>
+    </div>
+
+    <aside
+      class="practice-record-pane hidden"
+      id="recordPanel"
+    >
+      <div id="recordCompare" class="record-compare hidden">
   <div class="record-compare-heading">
     <div>
       <span class="record-label">RECORD & COMPARE</span>
@@ -4195,6 +4674,13 @@ button.hub-card:hover {
     <span id="recordPrivacy">
       Bản thu chỉ lưu trên thiết bị
     </span>
+  </div>
+
+  <div class="record-current-sentence">
+    <span>Câu đang luyện</span>
+    <p id="recordSentenceText">
+      Chọn một câu để bắt đầu luyện đọc.
+    </p>
   </div>
 
   <div id="recordIdle">
@@ -4282,6 +4768,8 @@ button.hub-card:hover {
     </div>
   </div>
 </div>
+    </aside>
+  </div>
 
   <div class="legend">
 
@@ -4355,6 +4843,25 @@ const routeGroups = {
   mySpace:"mySpace"
 };
 
+function showMySpaceOverview() {
+  const overview = $("#mySpaceOverview");
+  const recordingsView = $("#mySpaceRecordingsView");
+
+  overview?.classList.remove("hidden");
+  recordingsView?.classList.add("hidden");
+}
+
+async function showRecordingsLibrary() {
+  const overview = $("#mySpaceOverview");
+  const recordingsView = $("#mySpaceRecordingsView");
+
+  overview?.classList.add("hidden");
+  recordingsView?.classList.remove("hidden");
+
+  await renderMySpaceRecordings();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
 function showScreen(route, updateHistory = true) {
   if (!appRoutes[route]) route = "home";
 
@@ -4362,7 +4869,15 @@ function showScreen(route, updateHistory = true) {
     $("#screenPractice").classList.contains("active") &&
     route !== "practice";
 
-  if (leavingPractice) stopPlayback();
+  if (leavingPractice) {
+    stopPlayback();
+
+    if (sentenceRecorder?.state === "recording") {
+      sentenceRecorder.stop();
+    }
+
+    setRecordPanelOpen(false);
+  }
 
   document
     .querySelectorAll(".app-screen")
@@ -4383,6 +4898,11 @@ function showScreen(route, updateHistory = true) {
     });
 
   document.title = routeTitles[route];
+
+  if (route === "mySpace") {
+    showMySpaceOverview();
+    renderMySpaceRecordings();
+  }
 
   if (
     updateHistory &&
@@ -4417,6 +4937,7 @@ let sentences = [];
 let guides = [];
 let current = 0;
 const sentenceRecordings = new Map();
+let recordPanelOpen = false;
 
 let sentenceRecorder = null;
 let sentenceRecordStream = null;
@@ -4436,12 +4957,23 @@ let shadowToken = 0;
 let aiRetryTimer = null;
 let aiCooldownUntil = 0;
 let aiAbortController = null;
+let aiAdminPassword = (() => {
+  try {
+    return sessionStorage.getItem("kiwiAiAdminPassword") || "";
+  } catch {
+    return "";
+  }
+})();
+let aiUnlimitedMode = Boolean(aiAdminPassword);
 let segments = [];
 
 const aiCache = new Map();
 const audioDatabaseName = "kiwiEnglishAudioV1";
 const audioStoreName = "generatedAudio";
 const savedKeyName = "toeicCoachGeminiKeyV1";
+const recordingDatabaseName = "kiwiEnglishRecordingsV1";
+const recordingStoreName = "practiceRecordings";
+let mySpaceRecordingUrls = [];
 
 const stopWords = new Set(`
   a an the and or but so yet for nor of to in on at by from with
@@ -4550,6 +5082,358 @@ async function saveStoredAudio(cacheKey, audioBlob) {
     return true;
   } catch {
     return false;
+  }
+}
+
+function openRecordingDatabase() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) {
+      reject(new Error("IndexedDB is unavailable"));
+      return;
+    }
+
+    const request = indexedDB.open(
+      recordingDatabaseName,
+      1
+    );
+
+    request.onupgradeneeded = event => {
+      const database = event.target.result;
+
+      if (
+        !database.objectStoreNames.contains(
+          recordingStoreName
+        )
+      ) {
+        database.createObjectStore(
+          recordingStoreName,
+          { keyPath:"id" }
+        );
+      }
+    };
+
+    request.onsuccess = () =>
+      resolve(request.result);
+
+    request.onerror = () =>
+      reject(request.error);
+
+    request.onblocked = () =>
+      reject(new Error("Recording database is blocked"));
+  });
+}
+
+async function savePracticeRecording(recording) {
+  const database = await openRecordingDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(
+      recordingStoreName,
+      "readwrite"
+    );
+
+    transaction
+      .objectStore(recordingStoreName)
+      .put(recording);
+
+    transaction.oncomplete = () => {
+      database.close();
+      resolve(true);
+    };
+
+    transaction.onerror = () => {
+      const error = transaction.error;
+      database.close();
+      reject(error);
+    };
+
+    transaction.onabort = () => {
+      const error = transaction.error;
+      database.close();
+      reject(error);
+    };
+  });
+}
+
+async function getPracticeRecordings() {
+  const database = await openRecordingDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(
+      recordingStoreName,
+      "readonly"
+    );
+
+    const request = transaction
+      .objectStore(recordingStoreName)
+      .getAll();
+
+    request.onsuccess = () => {
+      const recordings = request.result || [];
+
+      recordings.sort(
+        (first, second) =>
+          second.createdAt - first.createdAt
+      );
+
+      resolve(recordings);
+    };
+
+    request.onerror = () =>
+      reject(request.error);
+
+    transaction.oncomplete = () =>
+      database.close();
+  });
+}
+
+async function getPracticeRecording(id) {
+  const database = await openRecordingDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(
+      recordingStoreName,
+      "readonly"
+    );
+
+    const request = transaction
+      .objectStore(recordingStoreName)
+      .get(id);
+
+    request.onsuccess = () =>
+      resolve(request.result || null);
+
+    request.onerror = () =>
+      reject(request.error);
+
+    transaction.oncomplete = () =>
+      database.close();
+  });
+}
+
+async function deletePracticeRecording(id) {
+  const database = await openRecordingDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(
+      recordingStoreName,
+      "readwrite"
+    );
+
+    transaction
+      .objectStore(recordingStoreName)
+      .delete(id);
+
+    transaction.oncomplete = () => {
+      database.close();
+      resolve(true);
+    };
+
+    transaction.onerror = () => {
+      const error = transaction.error;
+      database.close();
+      reject(error);
+    };
+  });
+}
+
+function createRecordingId() {
+  if (window.crypto?.randomUUID) {
+    return crypto.randomUUID();
+  }
+
+  return `recording-${Date.now()}-${Math.random()
+    .toString(16)
+    .slice(2)}`;
+}
+
+async function saveCurrentRecordingToMySpace() {
+  const recording = sentenceRecordings.get(current);
+
+  if (!recording?.blob) {
+    setStatus("Chưa có bản thu để lưu.");
+    return;
+  }
+
+  if (recording.savedId) {
+    setStatus("Bản thu này đã có trong My Space.", true);
+    return;
+  }
+
+  const recordingData = {
+    id:createRecordingId(),
+    blob:recording.blob,
+    sentence:sentences[current] || "",
+    passage:$("#text").value.trim(),
+    sentenceNumber:current + 1,
+    mimeType:recording.blob.type || "audio/webm",
+    createdAt:Date.now()
+  };
+
+  const saveButton = $("#saveRecordingToSpace");
+
+  if (saveButton) {
+    saveButton.disabled = true;
+    saveButton.textContent = "Đang lưu…";
+  }
+
+  try {
+    await savePracticeRecording(recordingData);
+
+    sentenceRecordings.set(current, {
+      ...recording,
+      savedId:recordingData.id
+    });
+
+    renderRecordCompare();
+    await renderMySpaceRecordings();
+    setStatus("Đã lưu bản thu vào My Space.", true);
+  } catch (error) {
+    console.error("Could not save recording:", error);
+    renderRecordCompare();
+    setStatus("Không thể lưu bản thu trên thiết bị này.");
+  }
+}
+
+function clearMySpaceAudioUrls() {
+  mySpaceRecordingUrls.forEach(url => {
+    URL.revokeObjectURL(url);
+  });
+
+  mySpaceRecordingUrls = [];
+}
+
+async function renderMySpaceRecordings() {
+  const list = $("#myRecordingsList");
+  const count = $("#recordingCount");
+
+  if (!list || !count) return;
+
+  try {
+    clearMySpaceAudioUrls();
+
+    const recordings = await getPracticeRecordings();
+    count.textContent = `${recordings.length} bản`;
+
+    if (!recordings.length) {
+      list.innerHTML = `
+        <div class="my-recordings-empty">
+          Chưa có bản thu nào được lưu.
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = recordings.map(recording => {
+      const audioUrl = URL.createObjectURL(recording.blob);
+      mySpaceRecordingUrls.push(audioUrl);
+
+      const dateText = new Intl.DateTimeFormat(
+        "vi-VN",
+        {
+          dateStyle:"medium",
+          timeStyle:"short"
+        }
+      ).format(new Date(recording.createdAt));
+
+      return `
+        <article class="my-recording-card">
+          <div class="my-recording-top">
+            <div class="my-recording-info">
+              <strong>${escapeHtml(recording.sentence)}</strong>
+              <span>Đã lưu lúc ${escapeHtml(dateText)}</span>
+            </div>
+
+            <i class="my-recording-number">
+              Câu ${recording.sentenceNumber}
+            </i>
+          </div>
+
+          <audio
+            controls
+            preload="metadata"
+            src="${audioUrl}"
+          ></audio>
+
+          <div class="my-recording-actions">
+            <button
+              class="btn my-recording-open"
+              type="button"
+              data-open-recording="${escapeHtml(recording.id)}"
+            >
+              Luyện lại
+            </button>
+
+            <button
+              class="btn my-recording-delete"
+              type="button"
+              data-delete-recording="${escapeHtml(recording.id)}"
+            >
+              Xóa
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+  } catch (error) {
+    console.error("Could not load recordings:", error);
+    count.textContent = "0 bản";
+    list.innerHTML = `
+      <div class="my-recordings-empty">
+        Không thể mở danh sách bản thu trên thiết bị này.
+      </div>
+    `;
+  }
+}
+
+async function openSavedRecording(id) {
+  try {
+    const savedRecording = await getPracticeRecording(id);
+
+    if (!savedRecording) {
+      setStatus("Không tìm thấy bản thu này.");
+      return;
+    }
+
+    $("#text").value =
+      savedRecording.passage || savedRecording.sentence;
+
+    showScreen("practice");
+    analyze();
+    setRecordPanelOpen(true);
+
+    let targetIndex = sentences.findIndex(
+      sentence =>
+        sentence.trim() === savedRecording.sentence.trim()
+    );
+
+    if (targetIndex < 0) {
+      targetIndex = Math.max(
+        0,
+        Math.min(
+          savedRecording.sentenceNumber - 1,
+          sentences.length - 1
+        )
+      );
+    }
+
+    const oldRecording = sentenceRecordings.get(targetIndex);
+
+    if (oldRecording?.url) {
+      URL.revokeObjectURL(oldRecording.url);
+    }
+
+    sentenceRecordings.set(targetIndex, {
+      blob:savedRecording.blob,
+      url:URL.createObjectURL(savedRecording.blob),
+      savedId:savedRecording.id
+    });
+
+    selectSentence(targetIndex);
+    setStatus("Đã mở bản thu từ My Space.", true);
+  } catch (error) {
+    console.error("Could not open recording:", error);
+    setStatus("Không thể mở bản thu này.");
   }
 }
 
@@ -4744,11 +5628,26 @@ function renderMarked(sentence, index) {
             ? "weak"
             : "";
 
-      html += `
-        <span class="${className}">
-          ${escapeHtml(token)}
-        </span>
-      `;
+      const canLookUp = /[A-Za-z]/.test(token);
+
+      if (canLookUp) {
+        const dictionaryWord = lower.replace(/’/g, "'");
+
+        html += `
+          <button
+            class="dictionary-word ${className}"
+            type="button"
+            data-dictionary-word="${escapeHtml(dictionaryWord)}"
+            title="Tra ${escapeHtml(token)} trên Cambridge Dictionary"
+          >${escapeHtml(token)}</button>
+        `;
+      } else {
+        html += `
+          <span class="${className}">
+            ${escapeHtml(token)}
+          </span>
+        `;
+      }
 
       // Tìm từ tiếp theo
       let nextWord = "";
@@ -4816,6 +5715,47 @@ function renderMarked(sentence, index) {
   }).join("");
 }
 
+function openCambridgeDictionary(word) {
+  const cleanWord = String(word || "")
+    .trim()
+    .toLowerCase()
+    .replace(/’/g, "'");
+
+  if (!cleanWord) return;
+
+  const dictionaryUrl =
+    "https://dictionary.cambridge.org/dictionary/english/" +
+    encodeURIComponent(cleanWord);
+
+  const popupWidth = 940;
+  const popupHeight = 760;
+  const left = Math.max(
+    0,
+    Math.round((window.screen.width - popupWidth) / 2)
+  );
+  const top = Math.max(
+    0,
+    Math.round((window.screen.height - popupHeight) / 2)
+  );
+
+  const popup = window.open(
+    dictionaryUrl,
+    "kiwiCambridgeDictionary",
+    `popup=yes,width=${popupWidth},height=${popupHeight},left=${left},top=${top},resizable=yes,scrollbars=yes`
+  );
+
+  if (popup) {
+    popup.focus();
+    return;
+  }
+
+  window.open(
+    dictionaryUrl,
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
 function stopSentenceRecordStream() {
   if (!sentenceRecordStream) return;
 
@@ -4824,6 +5764,47 @@ function stopSentenceRecordStream() {
     .forEach(track => track.stop());
 
   sentenceRecordStream = null;
+}
+
+function setRecordPanelOpen(shouldOpen) {
+  if (
+    !shouldOpen &&
+    sentenceRecorder?.state === "recording"
+  ) {
+    setStatus("Hãy dừng ghi âm trước khi đóng Record & Compare.");
+    return;
+  }
+
+  recordPanelOpen = Boolean(shouldOpen);
+
+  const panel = $("#recordPanel");
+  const layout = $("#practiceFocusLayout");
+  const toggleButton = $("#toggleRecordPanel");
+
+  panel?.classList.toggle("hidden", !recordPanelOpen);
+  layout?.classList.toggle("record-closed", !recordPanelOpen);
+
+  if (toggleButton) {
+    toggleButton.setAttribute(
+      "aria-expanded",
+      String(recordPanelOpen)
+    );
+
+    toggleButton.textContent = recordPanelOpen
+      ? "Đóng Record & Compare"
+      : "Mở Record & Compare";
+  }
+
+  if (recordPanelOpen) {
+    renderRecordCompare();
+
+    if (window.innerWidth <= 1050) {
+      panel?.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    }
+  }
 }
 
 function renderRecordCompare() {
@@ -4839,10 +5820,19 @@ function renderRecordCompare() {
   $("#recordSentenceTitle").textContent =
     `Luyện đọc câu ${current + 1}`;
 
+  const sentenceText = $("#recordSentenceText");
+
+  if (sentenceText) {
+    sentenceText.innerHTML = guides[current]
+      ? renderMarked(sentences[current], current)
+      : escapeHtml(sentences[current] || "");
+  }
+
   const idle = $("#recordIdle");
   const recordingState = $("#recordingState");
   const result = $("#recordResult");
   const startButton = $("#startSentenceRecording");
+  const saveButton = $("#saveRecordingToSpace");
 
   const isRecording =
     sentenceRecorder?.state === "recording";
@@ -4878,6 +5868,15 @@ function renderRecordCompare() {
   } else {
     $("#userRecordingAudio")
       .removeAttribute("src");
+  }
+
+  if (saveButton) {
+    const isSaved = Boolean(savedRecording?.savedId);
+
+    saveButton.disabled = !savedRecording || isSaved;
+    saveButton.textContent = isSaved
+      ? "Đã lưu vào My Space"
+      : "Lưu vào My Space";
   }
 }
 
@@ -5048,6 +6047,12 @@ function renderGuide() {
     .querySelectorAll(".sentence")
     .forEach(element => {
       element.onclick = event => {
+        if (
+          event.target.closest("[data-dictionary-word]")
+        ) {
+          return;
+        }
+
         const playButton =
           event.target.closest("[data-play]");
 
@@ -5738,6 +6743,103 @@ function setAiStatus(message, good = false) {
     "status" + (good ? " good" : "");
 }
 
+function rememberAiPassword(password) {
+  aiAdminPassword = password;
+  aiUnlimitedMode = Boolean(password);
+
+  try {
+    if (password) {
+      sessionStorage.setItem("kiwiAiAdminPassword", password);
+    } else {
+      sessionStorage.removeItem("kiwiAiAdminPassword");
+    }
+  } catch {}
+}
+
+function setAiAccessDisplay({ used = 0, limit = 2, unlimited = false } = {}) {
+  aiUnlimitedMode = Boolean(unlimited && aiAdminPassword);
+
+  if (aiUnlimitedMode) {
+    $("#aiAccessTitle").textContent = "AI Voice không giới hạn";
+    $("#aiUsageText").textContent =
+      "Chế độ quản trị đang bật trong tab này.";
+    $("#openAiPassword").textContent = "Khóa lại";
+    return;
+  }
+
+  const safeLimit = Number.isFinite(Number(limit)) ? Number(limit) : 2;
+  const safeUsed = Math.min(
+    Number.isFinite(Number(used)) ? Number(used) : 0,
+    safeLimit
+  );
+
+  $("#aiAccessTitle").textContent = "AI Voice miễn phí";
+  $("#aiUsageText").textContent =
+    `Còn ${Math.max(safeLimit - safeUsed, 0)}/${safeLimit} lượt tạo trên trình duyệt này.`;
+  $("#openAiPassword").textContent = "Mở không giới hạn";
+}
+
+function updateAiUsageFromHeaders(response) {
+  const used = Number(response.headers.get("X-AI-Free-Used"));
+  const limit = Number(response.headers.get("X-AI-Free-Limit"));
+  const unlimited = response.headers.get("X-AI-Unlimited") === "true";
+
+  if (Number.isFinite(used) && Number.isFinite(limit)) {
+    setAiAccessDisplay({ used, limit, unlimited });
+  }
+}
+
+async function verifyAiAccess(password, quiet = false) {
+  const response = await fetch("/api/generate-audio", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "verify-password",
+      adminPassword: password
+    })
+  });
+
+  if (!response.ok) {
+    rememberAiPassword("");
+    setAiAccessDisplay();
+    if (!quiet) {
+      $("#aiPasswordMessage").textContent = "Password không đúng.";
+      $("#aiPasswordMessage").className = "ai-password-message";
+    }
+    return false;
+  }
+
+  rememberAiPassword(password);
+  updateAiUsageFromHeaders(response);
+  $("#aiPasswordPanel").classList.add("hidden");
+  $("#aiAdminPassword").value = "";
+  $("#aiPasswordMessage").textContent = "";
+  setAiStatus("Đã mở chế độ tạo AI Voice không giới hạn.", true);
+  return true;
+}
+
+async function refreshAiUsage() {
+  try {
+    if (aiAdminPassword) {
+      const verified = await verifyAiAccess(aiAdminPassword, true);
+      if (verified) return;
+    }
+
+    const response = await fetch("/api/generate-audio", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "status" })
+    });
+
+    if (!response.ok) throw new Error("Không kiểm tra được lượt AI");
+    const data = await response.json();
+    setAiAccessDisplay(data);
+  } catch {
+    $("#aiUsageText").textContent =
+      "Chưa thể kiểm tra số lượt. Thử lại sau.";
+  }
+}
+
 function showFriendlyAiError(
   error,
   retryAction = null
@@ -5750,10 +6852,13 @@ function showFriendlyAiError(
   const rawMessage =
     String(error?.message || "");
 
+  const isFreeLimit =
+    error?.code === "AI_FREE_LIMIT";
+
   const isQuotaError =
-    error?.status === 429 ||
+    !isFreeLimit && (error?.status === 429 ||
     /quota|rate.?limit|resource_exhausted|too many requests/i
-      .test(rawMessage);
+      .test(rawMessage));
 
   const isKeyError =
     error?.status === 401 ||
@@ -5770,7 +6875,12 @@ function showFriendlyAiError(
     "Có một lỗi nhỏ khi tạo giọng đọc. Thử lại sau nhé.";
   let kind = "other";
 
-  if (isQuotaError) {
+  if (isFreeLimit) {
+    title = "Đã dùng hết lượt AI Voice miễn phí";
+    description =
+      "Nhập password quản trị để tiếp tục, hoặc dùng giọng miễn phí.";
+    kind = "free-limit";
+  } else if (isQuotaError) {
     title = "AI Voice tạm đạt giới hạn";
     description =
       "Lượt tạo giọng miễn phí sẽ sớm khả dụng trở lại. " +
@@ -5808,7 +6918,8 @@ function showFriendlyAiError(
 
   const canRetry =
     typeof retryAction === "function" &&
-    kind !== "key";
+    kind !== "key" &&
+    kind !== "free-limit";
 
   const status = $("#aiStatus");
 
@@ -6067,14 +7178,19 @@ ${text}
 
           body: JSON.stringify({
             instructions,
-            voice
+            voice,
+            adminPassword:
+              aiUnlimitedMode ? aiAdminPassword : ""
           })
         }   
       );
 
+      updateAiUsageFromHeaders(response);
+
       if (!response.ok) {
         let message =
           `Lỗi ${response.status}`;
+        let errorCode = "";
 
         try {
           const errorData =
@@ -6083,10 +7199,24 @@ ${text}
           message =
             errorData?.error?.message ||
             message;
+          errorCode =
+            errorData?.error?.code || "";
         } catch {}
 
         const apiError = new Error(message);
         apiError.status = response.status;
+        apiError.code = errorCode;
+
+        if (errorCode === "AI_FREE_LIMIT") {
+          $("#aiPasswordPanel").classList.remove("hidden");
+          $("#aiAdminPassword").focus();
+        }
+
+        if (errorCode === "INVALID_ADMIN_PASSWORD") {
+          rememberAiPassword("");
+          setAiAccessDisplay({ used: 2, limit: 2 });
+        }
+
         throw apiError;
       }
 
@@ -6457,6 +7587,16 @@ $("#stop").onclick = () => {
 
 $("#shadow").onclick = shadow;
 
+$("#toggleRecordPanel").onclick = () => {
+  setRecordPanelOpen(!recordPanelOpen);
+};
+
+$("#openRecordingsLibrary").onclick =
+  showRecordingsLibrary;
+
+$("#closeRecordingsLibrary").onclick =
+  showMySpaceOverview;
+
 $("#startSentenceRecording").onclick =
   startSentenceRecording;
 
@@ -6473,8 +7613,62 @@ $("#playCompareSample").onclick = () => {
 $("#recordAgain").onclick =
   recordCurrentSentenceAgain;
 
+$("#saveRecordingToSpace").onclick =
+  saveCurrentRecordingToMySpace;
+
 $("#deleteRecording").onclick =
   deleteCurrentRecording;
+
+document.addEventListener("click", async event => {
+  const dictionaryWord = event.target.closest(
+    "[data-dictionary-word]"
+  );
+
+  if (dictionaryWord) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    openCambridgeDictionary(
+      dictionaryWord.dataset.dictionaryWord
+    );
+    return;
+  }
+
+  const openButton = event.target.closest(
+    "[data-open-recording]"
+  );
+
+  if (openButton) {
+    await openSavedRecording(
+      openButton.dataset.openRecording
+    );
+    return;
+  }
+
+  const deleteButton = event.target.closest(
+    "[data-delete-recording]"
+  );
+
+  if (!deleteButton) return;
+
+  const confirmed = window.confirm(
+    "Xóa bản thu này khỏi My Space?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    await deletePracticeRecording(
+      deleteButton.dataset.deleteRecording
+    );
+
+    await renderMySpaceRecordings();
+    setStatus("Đã xóa bản thu khỏi My Space.", true);
+  } catch (error) {
+    console.error("Could not delete recording:", error);
+    setStatus("Không thể xóa bản thu.");
+  }
+});
 
 $("#prev").onclick =
   () => selectSentence(current - 1);
@@ -6491,6 +7685,53 @@ $("#cancelAi").onclick = () => {
   setAiStatus("Đang dừng quá trình tạo audio…");
   aiAbortController.abort();
 };
+
+$("#openAiPassword").onclick = () => {
+  if (aiUnlimitedMode) {
+    rememberAiPassword("");
+    setAiAccessDisplay();
+    refreshAiUsage();
+    setAiStatus("Đã khóa chế độ quản trị.", true);
+    return;
+  }
+
+  $("#aiPasswordPanel").classList.remove("hidden");
+  $("#aiPasswordMessage").textContent = "";
+  $("#aiAdminPassword").focus();
+};
+
+$("#cancelAiPassword").onclick = () => {
+  $("#aiPasswordPanel").classList.add("hidden");
+  $("#aiAdminPassword").value = "";
+  $("#aiPasswordMessage").textContent = "";
+};
+
+$("#verifyAiPassword").onclick = async () => {
+  const password = $("#aiAdminPassword").value;
+
+  if (!password) {
+    $("#aiPasswordMessage").textContent = "Vui lòng nhập password.";
+    return;
+  }
+
+  $("#verifyAiPassword").disabled = true;
+  $("#aiPasswordMessage").textContent = "Đang kiểm tra…";
+
+  try {
+    await verifyAiAccess(password);
+  } catch {
+    $("#aiPasswordMessage").textContent =
+      "Không kết nối được server. Vui lòng thử lại.";
+  } finally {
+    $("#verifyAiPassword").disabled = false;
+  }
+};
+
+$("#aiAdminPassword").addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  $("#verifyAiPassword").click();
+});
 
   $("#aiWhole").onclick = () => {
   stopPlayback();
@@ -6538,6 +7779,14 @@ window.addEventListener(
     if (originalAudioUrl) {
       URL.revokeObjectURL(originalAudioUrl);
     }
+
+    clearMySpaceAudioUrls();
+
+    sentenceRecordings.forEach(recording => {
+      if (recording?.url) {
+        URL.revokeObjectURL(recording.url);
+      }
+    });
   }
 );
 
@@ -6546,6 +7795,7 @@ speechSynthesis.onvoiceschanged =
 
 loadVoices();
 setTimeout(loadVoices, 500);
+refreshAiUsage();
 
 $("#text").value = sample;
 analyze();
