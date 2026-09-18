@@ -392,3 +392,234 @@
       grid-column: 1 / -1;
     }
   }
+/* =========================================
+   KIWI · RECORDING DOCK LITE
+========================================= */
+
+.card.practice.workspace-card {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  column-gap:24px;
+  align-items:start;
+}
+
+.card.practice.workspace-card > .workspace-heading {
+  grid-column:1;
+  margin-bottom:20px;
+}
+
+.card.practice.workspace-card > .practice-tool-strip {
+  grid-column:2;
+}
+
+.card.practice.workspace-card > .practice-focus-layout {
+  grid-column:1 / -1;
+  width:100%;
+}
+
+/* Recording dock */
+
+.practice-tool-strip {
+  display:grid;
+  grid-template-columns:auto minmax(145px, 1fr) auto auto;
+  gap:12px;
+  align-items:center;
+  width:min(420px, 100%);
+  min-height:66px;
+  margin:0;
+  padding:10px 12px;
+  border:1px solid #e8dfda;
+  border-radius:17px;
+  background:#fdfaf8;
+  color:#1c2d4f;
+  box-shadow:none;
+  text-align:left;
+}
+
+.practice-tool-strip:hover {
+  border-color:#dfc9cd;
+  background:#fff8f8;
+  box-shadow:none;
+  transform:none;
+}
+
+.practice-tool-strip:focus-visible {
+  outline:3px solid rgba(231,121,140,.18);
+  outline-offset:3px;
+}
+
+/* Micro */
+
+.recorder-icon {
+  display:grid;
+  width:43px;
+  height:43px;
+  place-items:center;
+  border:1px solid #efc9d0;
+  border-radius:14px;
+  background:#f9e5e9;
+  color:#c95f72;
+}
+
+.recorder-icon svg {
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+}
+
+/* Text */
+
+.recorder-copy {
+  display:grid;
+  gap:4px;
+  min-width:0;
+}
+
+.recorder-title {
+  overflow:hidden;
+  color:#24304a;
+  font-size:13px;
+  font-weight:850;
+  line-height:1.2;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.recorder-copy small {
+  color:#858b99;
+  font-size:10px;
+  font-weight:650;
+  line-height:1.2;
+}
+
+/* Waveform */
+
+.recorder-wave {
+  display:flex;
+  height:28px;
+  align-items:center;
+  gap:3px;
+  padding:0 12px;
+  border-left:1px solid #eee6e1;
+  border-right:1px solid #eee6e1;
+}
+
+.recorder-wave i {
+  display:block;
+  width:2px;
+  border-radius:999px;
+  background:#e48a99;
+}
+
+.recorder-wave i:nth-child(1),
+.recorder-wave i:nth-child(5) {
+  height:8px;
+  opacity:.5;
+}
+
+.recorder-wave i:nth-child(2),
+.recorder-wave i:nth-child(4) {
+  height:16px;
+  opacity:.75;
+}
+
+.recorder-wave i:nth-child(3) {
+  height:24px;
+}
+
+/* Arrow */
+
+.recorder-arrow {
+  position:relative;
+  display:block;
+  width:22px;
+  height:28px;
+  flex:0 0 22px;
+  background:transparent;
+  color:#8d8186;
+}
+
+.recorder-arrow::before {
+  content:"";
+  position:absolute;
+  top:9px;
+  left:7px;
+  width:7px;
+  height:7px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);
+  transition:
+    transform .2s ease,
+    top .2s ease,
+    color .2s ease;
+}
+
+.practice-tool-strip[aria-expanded="true"] {
+  border-color:#e3bdc5;
+  background:#fff7f8;
+}
+
+.practice-tool-strip[aria-expanded="true"] .recorder-arrow {
+  background:transparent;
+  color:#a45d6b;
+  transform:none;
+}
+
+.practice-tool-strip[aria-expanded="true"] .recorder-arrow::before {
+  top:12px;
+  transform:rotate(225deg);
+}
+
+/* Responsive */
+
+@media (max-width:850px) {
+  .card.practice.workspace-card {
+    grid-template-columns:1fr;
+  }
+
+  .card.practice.workspace-card > .workspace-heading,
+  .card.practice.workspace-card > .practice-tool-strip,
+  .card.practice.workspace-card > .practice-focus-layout {
+    grid-column:1;
+  }
+
+  .practice-tool-strip {
+    width:100%;
+    margin-bottom:18px;
+  }
+}
+
+@media (max-width:520px) {
+  .practice-tool-strip {
+    grid-template-columns:auto minmax(0, 1fr) auto;
+  }
+
+  .recorder-wave {
+    display:none;
+  }
+}
+
+/* Ghi đè màu xanh cũ của toggleRecordPanel */
+
+#toggleRecordPanel.practice-tool-strip[aria-expanded="false"] {
+  border-color:#e8dfda;
+  background:#fdfaf8;
+  color:#24304a;
+  box-shadow:none;
+}
+
+#toggleRecordPanel.practice-tool-strip[aria-expanded="false"]:hover {
+  border-color:#dfc9cd;
+  background:#fff7f7;
+  color:#24304a;
+  box-shadow:none;
+}
+
+#toggleRecordPanel.practice-tool-strip[aria-expanded="true"] {
+  border-color:#e3c3c9;
+  background:#fff3f5;
+  color:#24304a;
+  box-shadow:none;
+}

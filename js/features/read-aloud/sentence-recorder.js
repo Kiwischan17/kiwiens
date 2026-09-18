@@ -32,9 +32,14 @@ function setRecordPanelOpen(shouldOpen) {
       String(recordPanelOpen)
     );
 
-    toggleButton.textContent = recordPanelOpen
+    const recorderTitle =
+      toggleButton?.querySelector(".recorder-title");
+
+    if (recorderTitle) {
+      recorderTitle.textContent = shouldOpen
       ? "Đóng Record & Compare"
-      : "Mở Record & Compare";
+      : "Record & Compare";
+    }
   }
 
   if (recordPanelOpen) {

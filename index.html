@@ -977,21 +977,49 @@
     </div>
   </div>
 
-  <div class="practice-tool-strip">
-    <p>
-      Record & Compare là công cụ tùy chọn. Mở khi cần thu âm và so sánh giọng đọc.
-    </p>
-
-    <button
-      class="btn"
-      id="toggleRecordPanel"
-      type="button"
-      aria-expanded="false"
-      aria-controls="recordPanel"
+  <button
+  class="practice-tool-strip"
+  id="toggleRecordPanel"
+  type="button"
+  aria-expanded="false"
+  aria-controls="recordPanel"
+>
+  <span class="recorder-icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     >
-      Mở Record & Compare
-    </button>
-  </div>
+      <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+      <path d="M6.5 11a5.5 5.5 0 0 0 11 0"></path>
+      <path d="M12 16.5V20"></path>
+      <path d="M9.5 20h5"></path>
+    </svg>
+  </span>
+
+  <span class="recorder-copy">
+    <strong class="recorder-title">
+      Record & Compare
+    </strong>
+
+    <small>
+      Chỉ lưu trên thiết bị
+    </small>
+  </span>
+
+  <span class="recorder-wave" aria-hidden="true">
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </span>
+
+  <span class="recorder-arrow" aria-hidden="true"></span>
+</button>
 
   <div
     class="practice-focus-layout record-closed"
