@@ -1,0 +1,394 @@
+/* ==================================================
+   FOCUSED PRACTICE + SAVED RECORDINGS
+================================================== */
+
+.practice-focus-layout {
+  display:grid;
+  grid-template-columns:minmax(0, 1.08fr) minmax(390px, .92fr);
+  align-items:start;
+  gap:22px;
+  margin-top:20px;
+}
+
+.practice-reading-pane,
+.practice-record-pane {
+  min-width:0;
+}
+
+.practice-reading-pane .guide {
+  margin:0;
+}
+
+.practice-record-pane {
+  position:sticky;
+  top:92px;
+}
+
+.practice-record-pane .record-compare {
+  margin-top:0;
+}
+
+.record-current-sentence {
+  margin:20px 28px 0;
+  padding:18px 19px;
+  border:1px solid rgba(28,45,79,.09);
+  border-left:4px solid #e7798c;
+  border-radius:16px;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 8px 22px rgba(28,45,79,.045);
+}
+
+.record-current-sentence > span {
+  display:block;
+  margin-bottom:8px;
+  color:#a45b69;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+#recordSentenceText {
+  margin:0;
+  color:#1c2d4f;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:clamp(17px, 1.5vw, 21px);
+  line-height:1.62;
+}
+
+.practice-record-pane #recordIdle,
+.practice-record-pane #recordingState {
+  align-items:stretch;
+  flex-direction:column;
+}
+
+.practice-record-pane #startSentenceRecording,
+.practice-record-pane #stopSentenceRecording {
+  width:100%;
+}
+
+.practice-record-pane .compare-audio-row {
+  grid-template-columns:1fr;
+  gap:10px;
+}
+
+.practice-record-pane .record-result-actions {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+
+.practice-record-pane #saveRecordingToSpace {
+  grid-column:1 / -1;
+  order:-1;
+  min-height:46px;
+  border-color:#1c2d4f;
+  background:#1c2d4f;
+  color:#fff;
+  font-weight:800;
+}
+
+.practice-record-pane #saveRecordingToSpace:disabled {
+  border-color:#d8d4d0;
+  background:#ece9e6;
+  color:#8c9098;
+  cursor:default;
+}
+
+.my-recordings-list {
+  display:grid;
+  gap:12px;
+  margin-top:20px;
+}
+
+.my-recordings-empty {
+  padding:22px 18px;
+  border:1px dashed #dcd5cf;
+  border-radius:16px;
+  background:rgba(255,255,255,.48);
+  color:#8a8f9b;
+  font-size:13px;
+  line-height:1.6;
+  text-align:center;
+}
+
+.my-recording-card {
+  padding:16px;
+  border:1px solid rgba(28,45,79,.09);
+  border-radius:17px;
+  background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,247,248,.82));
+  box-shadow:0 8px 22px rgba(28,45,79,.045);
+}
+
+.my-recording-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:12px;
+}
+
+.my-recording-info {
+  min-width:0;
+}
+
+.my-recording-info strong {
+  display:-webkit-box;
+  overflow:hidden;
+  color:#1c2d4f;
+  font-family:Georgia, "Times New Roman", serif;
+  font-size:16px;
+  line-height:1.4;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+
+.my-recording-info span {
+  display:block;
+  margin-top:5px;
+  color:#9095a1;
+  font-size:11px;
+}
+
+.my-recording-number {
+  flex:0 0 auto;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#fce8eb;
+  color:#b95669;
+  font-size:10px;
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+.my-recording-card audio {
+  display:block;
+  width:100%;
+  height:40px;
+  margin:4px 0 13px;
+}
+
+.my-recording-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+.my-recording-open {
+  border-color:#1c2d4f !important;
+  background:#1c2d4f !important;
+  color:#fff !important;
+}
+
+@media (max-width:1050px) {
+  .practice-focus-layout {
+    grid-template-columns:1fr;
+  }
+
+  .practice-record-pane {
+    position:static;
+  }
+}
+
+@media (max-width:620px) {
+  .record-current-sentence {
+    margin:16px 20px 0;
+  }
+
+  .practice-record-pane .record-result-actions,
+  .my-recording-actions {
+    grid-template-columns:1fr;
+  }
+
+  .my-recording-actions {
+    display:grid;
+  }
+
+  .my-recording-actions .btn {
+    width:100%;
+  }
+}
+
+.practice-tool-strip {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 0 18px;
+  padding:14px 16px;
+  border:1px solid rgba(28,45,79,.08);
+  border-radius:16px;
+  background:#fbf8f5;
+}
+
+.practice-tool-strip p {
+  margin:0;
+  color:#767e8e;
+  font-size:12px;
+  line-height:1.55;
+}
+
+#toggleRecordPanel {
+  flex:0 0 auto;
+  border-color:#1c2d4f;
+  background:#1c2d4f;
+  color:#fff;
+}
+
+#toggleRecordPanel[aria-expanded="true"] {
+  border-color:#e4ddd7;
+  background:#fff;
+  color:#1c2d4f;
+}
+
+.practice-focus-layout.record-closed {
+  grid-template-columns:minmax(0, 1fr);
+}
+
+.space-row-button {
+  width:100%;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.space-row-button:hover {
+  transform:translateY(-1px);
+  border-color:rgba(231,121,140,.34);
+  box-shadow:0 8px 20px rgba(28,45,79,.055);
+}
+
+.space-row-button:focus-visible {
+  outline:3px solid rgba(231,121,140,.22);
+  outline-offset:3px;
+}
+
+.my-space-detail-view {
+  margin-top:0;
+}
+
+.my-space-detail-nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px;
+}
+
+.my-space-detail-nav .back-button {
+  margin:0;
+}
+
+.my-space-detail-view .soft-panel {
+  max-width:920px;
+  margin:auto;
+}
+
+.dictionary-word {
+  display:inline;
+  margin:0;
+  padding:0 1px;
+  border:0;
+  border-radius:4px;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  line-height:inherit;
+  text-align:inherit;
+  cursor:pointer;
+  transition:background-color .15s ease, box-shadow .15s ease;
+}
+
+.dictionary-word:hover {
+  background:#fff0f3;
+  box-shadow:0 1px 0 #df7185;
+}
+
+.dictionary-word:focus-visible {
+  outline:2px solid rgba(231,121,140,.5);
+  outline-offset:2px;
+}
+
+@media (max-width:620px) {
+  .practice-tool-strip,
+  .my-space-detail-nav {
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  #toggleRecordPanel {
+    width:100%;
+  }
+}
+
+  .ai-access-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border: 1px solid rgba(27, 57, 88, .12);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .64);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .ai-access-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+  }
+
+  .ai-access-copy strong {
+    color: #183555;
+    font-size: 14px;
+  }
+
+  .ai-access-copy span {
+    color: #718093;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .ai-password-panel {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(246, 240, 236, .86);
+  }
+
+  .ai-password-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) auto auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .ai-password-message {
+    min-height: 18px;
+    margin-top: 7px;
+    color: #8a6670;
+    font-size: 12px;
+  }
+
+  .ai-password-message.good {
+    color: #397460;
+  }
+
+  @media (max-width: 640px) {
+    .ai-access-box {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .ai-password-row {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ai-password-row input {
+      grid-column: 1 / -1;
+    }
+  }
