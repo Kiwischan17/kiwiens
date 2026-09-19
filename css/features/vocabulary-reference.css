@@ -2387,19 +2387,6 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 }
 
 
-/* V5.5 — lasso selection opens the same compact vertical context menu */
-.vocabulary-context-menu-summary{
-  padding:8px 10px 7px;
-  margin-bottom:4px;
-  border-bottom:1px solid rgba(22,43,75,.07);
-  color:#17355e;
-  font-size:10px;
-  font-weight:800;
-}
-
-.vocabulary-context-menu-summary.hidden{
-  display:none!important;
-}
 
 
 /* Lasso selection: one lightweight overlay shared by all Word Set selection flows. */
