@@ -135,10 +135,9 @@ async function vocabularyCycleSetColor(ids){const names=Object.keys(vocabularyPa
 
 function vocabularyRenameSet(id){vocabularyOpenSetModal(id)}
 
-function vocabularyOpenAddWords(){vocabularyElement("#vocabularyAddWordsModal")?.classList.remove("hidden");vocabularyElement("#vocabularyBankPicker")?.classList.add("hidden");vocabularyElement("#vocabularyManualWordForm")?.classList.add("hidden")}
 function vocabularyToggleAddFab(force){const menu=vocabularyElement("#vocabularyAddFabMenu");const button=vocabularyElement("#openAddWordsMenu");if(!menu||!button)return;const open=typeof force==="boolean"?force:menu.classList.contains("hidden");menu.classList.toggle("hidden",!open);button.classList.toggle("active",open);button.setAttribute("aria-expanded",String(open))}
-function vocabularyHandleFabAction(action){vocabularyToggleAddFab(false);if(action==="csv"){const input=vocabularyElement("#vocabularyCsvInput");if(input){input.value="";input.click()}return}vocabularyOpenAddWords();vocabularyShowAddMode(action==="bank"?"bank":"manual")}
-function vocabularyShowAddMode(mode){vocabularyElement("#vocabularyBankPicker")?.classList.toggle("hidden",mode!=="bank");vocabularyElement("#vocabularyManualWordForm")?.classList.toggle("hidden",mode!=="manual");if(mode==="bank")vocabularyRenderBankPicker();if(mode==="manual"){const set=vocabularyGetSet(vocabularyOpenSetId);const topic=vocabularyElement("#vocabularyManualTopic");if(topic)topic.value=set?.name||"";vocabularyElement("#vocabularyManualWord")?.focus()}}
+function vocabularyHandleFabAction(action){vocabularyToggleAddFab(false);if(action==="csv"){const input=vocabularyElement("#vocabularyCsvInput");if(input){input.value="";input.click()}return}vocabularyShowAddMode(action==="bank"?"bank":"manual")}
+function vocabularyShowAddMode(mode){vocabularyElement("#vocabularyAddWordsModal")?.classList.remove("hidden");vocabularyElement("#vocabularyBankPicker")?.classList.toggle("hidden",mode!=="bank");vocabularyElement("#vocabularyManualWordForm")?.classList.toggle("hidden",mode!=="manual");if(mode==="bank")vocabularyRenderBankPicker();if(mode==="manual"){const set=vocabularyGetSet(vocabularyOpenSetId);const topic=vocabularyElement("#vocabularyManualTopic");if(topic)topic.value=set?.name||"";vocabularyElement("#vocabularyManualWord")?.focus()}}
 
 function vocabularyRenderBankPicker(){const query=vocabularyNormalize(vocabularyElement("#vocabularyBankPickerSearch")?.value);const set=vocabularyGetSet(vocabularyOpenSetId);const existing=new Set(set?.wordIds||[]);const words=vocabularyWords.filter(word=>!existing.has(word.id)&&(!query||vocabularyNormalize(word.word+" "+word.meaning).includes(query)));const list=vocabularyElement("#vocabularyBankPickerList");list.innerHTML=words.length?words.map(word=>`<label><input type="checkbox" value="${word.id}"><span><strong>${vocabularyEscape(word.word)}</strong>${vocabularyEscape(word.meaning)}</span></label>`).join(""):'<p class="vocabulary-picker-empty">Không có từ phù hợp để thêm.</p>'}
 
@@ -173,7 +172,6 @@ function vocabularyBindSetEvents(){
     const fabAction=event.target.closest("[data-vocabulary-fab-action]");if(fabAction){event.stopPropagation();vocabularyHandleFabAction(fabAction.dataset.vocabularyFabAction);return}
     if(!event.target.closest("#vocabularyAddFab"))vocabularyToggleAddFab(false);
     const close=event.target.closest("[data-close-vocabulary-modal]");if(close){vocabularyCloseModal(close.dataset.closeVocabularyModal);return}
-    const mode=event.target.closest("[data-add-words-mode]");if(mode){vocabularyShowAddMode(mode.dataset.addWordsMode);return}
     const emptyCreate=event.target.closest("#vocabularyEmptyCreateSet");if(emptyCreate){vocabularyOpenSetModal();return}
     const more=event.target.closest("[data-set-more]");if(more){event.stopPropagation();vocabularyOpenContextMenu(more.dataset.setMore,event.clientX,event.clientY);return}
     const select=event.target.closest("[data-set-select]");if(select){event.stopPropagation();const id=select.dataset.setSelect;vocabularySelectedSetIds.has(id)?vocabularySelectedSetIds.delete(id):vocabularySelectedSetIds.add(id);vocabularyRenderFolders();return}
