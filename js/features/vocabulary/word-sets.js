@@ -47,8 +47,8 @@ vocabularyRenderSelectedDay=function(){
     html.push(`<section class="vocabulary-agenda-group"><header><i style="background:${vocabularyPastels[group.set.color]||vocabularyPastels.strawberry}"></i><b>${vocabularyEscape(group.set.name)}</b></header>${tasks.join("")}</section>`);
   });
   vocabularyElement("#vocabularyTotalTime").textContent=total+" phút";
-  list.innerHTML=html.length?html.join(""):'<div class="vocabulary-session-empty">Chưa có nội dung được lên lịch cho ngày này.<br>Thiết lập kế hoạch trong một Word Set để bắt đầu.</div>';
-  const start=vocabularyElement("#vocabularyStartSession");if(start){start.disabled=!groups.length;start.innerHTML=groups.length?'▶ Bắt đầu buổi học <span>→</span>':"Chưa có nhiệm vụ"}
+  list.innerHTML=html.length?html.join(""):'<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>Chưa có lịch ôn tập hôm nay.</strong><span>Hãy thêm từ mới hoặc ôn lại các từ trong Word Set để duy trì tiến độ học tập.</span></div></div>';
+  const start=vocabularyElement("#vocabularyStartSession");if(start){start.disabled=!groups.length;start.innerHTML='<span aria-hidden="true">▶</span> Start review'}
   const summary=vocabularyElement("#vocabularyCalendarPlanSummary");if(summary){const plans=vocabularyActivePlans();summary.querySelector("strong").textContent=plans.length?"Kế hoạch đang hoạt động":"Chưa có kế hoạch học";vocabularyElement("#vocabularyCalendarPlanCount").textContent=plans.length+" kế hoạch"}
 };
 
