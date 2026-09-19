@@ -541,8 +541,6 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 }
 
 /* Slightly stronger default copy across the lab; previous 7–9px utility type was too small. */
-.vocabulary-sidebar-summary span,
-.vocabulary-sidebar-summary p,
 .vocabulary-folder-index,
 .vocabulary-folder-status,
 .vocabulary-folder-next {
