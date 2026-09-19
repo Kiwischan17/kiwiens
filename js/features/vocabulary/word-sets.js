@@ -119,13 +119,14 @@ function vocabularyCloseModal(id){vocabularyElement("#"+id)?.classList.add("hidd
 
 async function vocabularyCreateSet(event){event.preventDefault();const name=vocabularyElement("#vocabularySetName").value.trim();if(!name)return;const color=document.querySelector('input[name="setColor"]:checked')?.value||"strawberry";const now=Date.now();const existing=vocabularyGetSet(vocabularyEditingSetId);await saveVocabularySet(existing?{...existing,name,color,updatedAt:now}:{id:createVocabularySetId(),name,color,wordIds:[],createdAt:now,updatedAt:now});vocabularyEditingSetId="";vocabularyCloseModal("vocabularySetModal");await vocabularyRefresh()}
 
-function vocabularyOpenContextMenu(id,x,y){
+function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   vocabularyContextSetId=id;vocabularyCloseWordContextMenu();
-  if(!vocabularySelectedSetIds.has(id)){vocabularySelectedSetIds.clear();vocabularySelectedSetIds.add(id);vocabularyRenderFolders()}
+  if(!preserveSelection&&!vocabularySelectedSetIds.has(id)){vocabularySelectedSetIds.clear();vocabularySelectedSetIds.add(id);vocabularyRenderFolders()}
   const multiple=vocabularySelectedSetIds.size>1;
   document.querySelectorAll("#vocabularySetContextMenu [data-single-set-action]").forEach(button=>button.classList.toggle("hidden",multiple));
+  const summary=vocabularyElement("#vocabularySetContextSummary");if(summary){summary.textContent=multiple?vocabularySelectedSetIds.size+" mục đã chọn":"";summary.classList.toggle("hidden",!multiple)}
   const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+vocabularySelectedSetIds.size+" Word Sets":"Xóa Word Set";
-  const menu=vocabularyElement("#vocabularySetContextMenu");menu.style.left=Math.min(x,window.innerWidth-210)+"px";menu.style.top=Math.min(y,window.innerHeight-250)+"px";menu.classList.remove("hidden")
+  const menu=vocabularyElement("#vocabularySetContextMenu");menu.style.left=Math.min(x,window.innerWidth-210)+"px";menu.style.top=Math.min(y,window.innerHeight-(multiple?190:250))+"px";menu.classList.remove("hidden")
 }
 function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden")}
 
@@ -221,7 +222,18 @@ function vocabularyBindSetEvents(){
   const folderGrid=vocabularyElement("#vocabularyFolderGrid");let lassoState=null;
   folderGrid?.addEventListener("pointerdown",event=>{if(event.button!==0||event.target.closest("[data-set-id]"))return;const rect=folderGrid.getBoundingClientRect();lassoState={startX:event.clientX-rect.left,startY:event.clientY-rect.top,rect};const lasso=vocabularyElement("#vocabularySetLasso");if(lasso){lasso.style.cssText=`display:block;left:${lassoState.startX}px;top:${lassoState.startY}px;width:0;height:0`};folderGrid.setPointerCapture(event.pointerId)});
   folderGrid?.addEventListener("pointermove",event=>{if(!lassoState)return;const x=event.clientX-lassoState.rect.left;const y=event.clientY-lassoState.rect.top;const left=Math.min(x,lassoState.startX);const top=Math.min(y,lassoState.startY);const width=Math.abs(x-lassoState.startX);const height=Math.abs(y-lassoState.startY);const lasso=vocabularyElement("#vocabularySetLasso");if(lasso)Object.assign(lasso.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});vocabularySelectedSetIds.clear();folderGrid.querySelectorAll("[data-set-id]").forEach(folder=>{const box=folder.getBoundingClientRect();const local={left:box.left-lassoState.rect.left,top:box.top-lassoState.rect.top,right:box.right-lassoState.rect.left,bottom:box.bottom-lassoState.rect.top};const hit=local.left<left+width&&local.right>left&&local.top<top+height&&local.bottom>top;if(hit)vocabularySelectedSetIds.add(folder.dataset.setId);folder.classList.toggle("selected",hit)})});
-  folderGrid?.addEventListener("pointerup",event=>{if(!lassoState)return;folderGrid.releasePointerCapture(event.pointerId);lassoState=null;const lasso=vocabularyElement("#vocabularySetLasso");if(lasso)lasso.style.display="none"});
+  folderGrid?.addEventListener("pointerup",event=>{
+    if(!lassoState)return;
+    folderGrid.releasePointerCapture(event.pointerId);
+    lassoState=null;
+    const lasso=vocabularyElement("#vocabularySetLasso");if(lasso)lasso.style.display="none";
+    if(vocabularySelectedSetIds.size){
+      const first=[...vocabularySelectedSetIds][0];
+      vocabularyOpenContextMenu(first,event.clientX+8,event.clientY+8,true);
+    }else{
+      vocabularyCloseContextMenu();
+    }
+  });
   document.addEventListener("click",event=>{
     const fabAction=event.target.closest("[data-vocabulary-fab-action]");if(fabAction){event.stopPropagation();vocabularyHandleFabAction(fabAction.dataset.vocabularyFabAction);return}
     if(!event.target.closest("#vocabularyAddFab"))vocabularyToggleAddFab(false);
@@ -240,7 +252,7 @@ function vocabularyBindSetEvents(){
   });
   document.addEventListener("contextmenu",event=>{
     const word=event.target.closest("[data-word-id]");if(word){event.preventDefault();vocabularyOpenWordContextMenu(word.dataset.wordId,event.clientX,event.clientY);return}
-    const folder=event.target.closest("[data-set-id]");if(!folder)return;event.preventDefault();vocabularyOpenContextMenu(folder.dataset.setId,event.clientX,event.clientY)
+    const folder=event.target.closest("[data-set-id]");if(!folder)return;event.preventDefault();vocabularyOpenContextMenu(folder.dataset.setId,event.clientX,event.clientY,false)
   });
   document.addEventListener("dragstart",event=>{const word=event.target.closest("[data-word-id]");if(!word)return;vocabularySelectedWordIds.clear();vocabularySelectedWordIds.add(word.dataset.wordId);event.dataTransfer.setData("text/vocabulary-words",JSON.stringify([word.dataset.wordId]));event.dataTransfer.effectAllowed="move"});
   document.addEventListener("dragover",event=>{const target=event.target.closest("[data-word-drop-set]");if(!target)return;event.preventDefault();target.classList.add("drag-over")});
