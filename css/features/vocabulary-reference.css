@@ -2362,3 +2362,44 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
     max-height:min(55vh,470px);
   }
 }
+
+
+/* V5.2 — word right-click menu mirrors folder menu */
+#vocabularyWordContextMenu{
+  min-width:205px;
+}
+
+.vocabulary-word-context-targets{
+  display:grid;
+  gap:3px;
+  margin:3px 0;
+  padding:5px;
+  border:1px solid rgba(214,201,194,.5);
+  border-radius:10px;
+  background:rgba(248,244,241,.72);
+}
+
+.vocabulary-word-context-targets.hidden{
+  display:none!important;
+}
+
+.vocabulary-word-context-targets button{
+  min-height:34px!important;
+  padding:0 10px!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#425975!important;
+  text-align:left;
+  font-size:10px!important;
+}
+
+.vocabulary-word-context-targets button:hover{
+  background:#fff!important;
+}
+
+.vocabulary-word-context-targets span{
+  padding:8px 10px;
+  color:#8a95a5;
+  font-size:9px;
+}
