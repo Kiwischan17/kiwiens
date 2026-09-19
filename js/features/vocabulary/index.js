@@ -109,15 +109,24 @@ function vocabularyRenderSelectedDay(){
   const isToday=vocabularySameDate(vocabularySelectedDate,new Date());dayLabel.textContent=isToday?"TODAY":"DAILY PLAN";dateLabel.textContent=vocabularyFormatDate(vocabularySelectedDate);todayBadge.classList.toggle("hidden",!isToday);
   const tasks=[];if(schedule.newWords)tasks.push({type:"new",title:`Học ${schedule.newWords} từ mới`,copy:"Học nghĩa, cách dùng và phát âm trong ngữ cảnh.",time:Math.max(5,schedule.newWords)+" phút"});if(schedule.reviews)tasks.push({type:"review",title:`Ôn lại ${schedule.reviews} từ đến hạn`,copy:"Củng cố trí nhớ theo lịch lặp lại ngắt quãng.",time:Math.max(4,Math.ceil(schedule.reviews*.7))+" phút"});if(schedule.practice)tasks.push({type:"practice",title:"Luyện dùng từ",copy:"Vận dụng từ vựng trong câu và ngữ cảnh thực tế.",time:"3 phút"});
   const total=tasks.reduce((sum,item)=>sum+Number.parseInt(item.time,10),0);vocabularyElement("#vocabularyTotalTime").textContent=total+" phút";
-  if(!tasks.length){list.innerHTML='<div class="vocabulary-session-empty">Chưa có nội dung được lên lịch cho ngày này.<br>Tạo kế hoạch để phân bổ từ mới theo nhịp học phù hợp.</div>'}else{list.innerHTML=tasks.map((item,index)=>`<div class="vocabulary-session-item ${item.type}"><span class="vocabulary-session-step">${index+1}</span><div class="vocabulary-session-copy"><strong>${item.title}</strong><span>${item.copy}</span></div><span class="vocabulary-session-time">~ ${item.time}</span></div>`).join("")}
-  const start=vocabularyElement("#vocabularyStartSession");if(start){start.disabled=!tasks.length;start.innerHTML=tasks.length?'▶ Bắt đầu buổi học <span>→</span>':"Chưa có nhiệm vụ"}
+  if(!tasks.length){list.innerHTML='<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true">▤</span><div><strong>Chưa có lịch ôn tập hôm nay.</strong><span>Hãy thêm từ mới hoặc ôn lại các từ trong Word Set để duy trì tiến độ học tập.</span></div></div>'}else{list.innerHTML=tasks.map((item,index)=>`<div class="vocabulary-session-item ${item.type}"><span class="vocabulary-session-step">${index+1}</span><div class="vocabulary-session-copy"><strong>${item.title}</strong><span>${item.copy}</span></div><span class="vocabulary-session-time">~ ${item.time}</span></div>`).join("")}
+  const start=vocabularyElement("#vocabularyStartSession");if(start){start.disabled=!tasks.length;start.innerHTML='▶ Start review'}
 }
 
 function vocabularyRenderWeekOverview(){
   const bars=vocabularyElement("#vocabularyWeekBars");const title=vocabularyElement("#vocabularyWeekTitle");if(!bars||!title)return;
-  const start=new Date(vocabularySelectedDate);start.setDate(start.getDate()-((start.getDay()+6)%7));const end=new Date(start);end.setDate(start.getDate()+6);title.textContent=`Week of ${start.getDate()}/${start.getMonth()+1} – ${end.getDate()}/${end.getMonth()+1}`;
-  const short=["T2","T3","T4","T5","T6","T7","CN"];bars.innerHTML=short.map((label,index)=>{const date=new Date(start);date.setDate(start.getDate()+index);const schedule=vocabularyScheduleFor(date);const total=Math.max(1,schedule.newWords+schedule.reviews);return `<div class="vocabulary-week-day"><span>${label}<br>${date.getDate()}/${date.getMonth()+1}</span><div class="vocabulary-week-track"><i style="width:${schedule.newWords/total*100}%"></i><i style="width:${schedule.reviews/total*100}%"></i></div><b>${schedule.newWords} mới · ${schedule.reviews} ôn</b></div>`}).join("");
+  const start=new Date(vocabularySelectedDate);start.setDate(start.getDate()-((start.getDay()+6)%7));
+  const days=[];for(let index=0;index<7;index++){const date=new Date(start);date.setDate(start.getDate()+index);const schedule=vocabularyScheduleFor(date);days.push({date,schedule,active:(schedule.newWords+schedule.reviews+Number(Boolean(schedule.practice)))>0})}
+  const completed=days.filter(day=>day.active&&day.date<=new Date()).length;
+  const ring=vocabularyElement("#vocabularyWeekRingProgress");const count=vocabularyElement("#vocabularyWeekProgressCount");const message=vocabularyElement("#vocabularyWeekProgressMessage");
+  if(count)count.textContent=`${completed}/7`;
+  if(message)message.textContent=completed>0?"Bạn đang đi đúng hướng!":"Bắt đầu nhịp học tuần này";
+  if(ring){const circumference=138.23;ring.style.strokeDasharray=String(circumference);ring.style.strokeDashoffset=String(circumference*(1-completed/7))}
+  title.textContent="Weekly Progress";
+  const labels=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  bars.innerHTML=days.map((day,index)=>`<div class="vocabulary-week-day ${day.active?"active":""}"><span class="vocabulary-week-dot">${day.active?"✓":""}</span><b>${labels[index]}</b></div>`).join("");
 }
+
 
 function vocabularyOpenPlan(){
   const overlay=vocabularyElement("#vocabularyPlanOverlay");const start=vocabularyElement("#vocabularyPlanStart");const deadline=vocabularyElement("#vocabularyPlanDeadline");const today=new Date();if(start)start.value=vocabularyDateKey(today);const target=new Date(today);target.setDate(today.getDate()+10);if(deadline)deadline.value=vocabularyDateKey(target);overlay?.classList.remove("hidden");vocabularyUpdatePlanSummary();start?.focus();
