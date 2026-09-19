@@ -2402,3 +2402,14 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   position:fixed;
   z-index:260;
 }
+
+
+/* V5.4 — multi Word Set selection uses context menu only */
+#vocabularySetSelectionToolbar,
+.vocabulary-selection-toolbar{
+  display:none!important;
+}
+
+#vocabularySetContextMenu [data-single-set-action].hidden{
+  display:none!important;
+}
