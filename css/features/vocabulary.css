@@ -1243,3 +1243,155 @@
   .vocabulary-folder-grid{grid-template-columns:1fr}
   .vocabulary-folder{aspect-ratio:1.9/1}
 }
+
+
+/* Word Set detail — polished empty and import states */
+.vocabulary-set-word-grid:has(.vocabulary-set-empty){
+  display:grid;
+  min-height:430px;
+  place-items:center;
+}
+.vocabulary-set-empty{
+  display:grid;
+  width:min(100%,560px);
+  justify-items:center;
+  padding:58px 36px;
+  border:1px dashed rgba(205,153,164,.48);
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(246,205,214,.2),transparent 34%),
+    linear-gradient(145deg,rgba(255,253,250,.86),rgba(252,244,242,.72));
+  color:var(--vl-ink);
+  text-align:center;
+}
+.vocabulary-set-empty-mark{
+  position:relative;
+  display:grid;
+  width:68px;
+  height:58px;
+  place-items:center;
+  margin-bottom:18px;
+  border:1px solid rgba(224,169,180,.55);
+  border-radius:10px 16px 16px 16px;
+  background:linear-gradient(145deg,#fbe8ec,#f6d9e0);
+  box-shadow:0 10px 22px rgba(92,61,68,.07);
+}
+.vocabulary-set-empty-mark::before{
+  position:absolute;
+  top:-10px;
+  left:-1px;
+  width:30px;
+  height:12px;
+  border:1px solid rgba(224,169,180,.55);
+  border-bottom:0;
+  border-radius:8px 9px 0 0;
+  background:#f9e2e7;
+  content:"";
+}
+.vocabulary-set-empty-mark span{
+  color:#bd5970;
+  font:600 20px var(--vl-display);
+}
+.vocabulary-set-empty-label{
+  color:#bd5970;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.2em;
+}
+.vocabulary-set-empty h2{
+  margin:9px 0 7px;
+  font:600 29px/1.1 var(--vl-display);
+  letter-spacing:-.025em;
+}
+.vocabulary-set-empty p{
+  max-width:390px;
+  margin:0;
+  color:#718098;
+  font-size:11px;
+  line-height:1.65;
+}
+.vocabulary-set-empty button{
+  display:inline-flex;
+  min-height:42px;
+  align-items:center;
+  gap:7px;
+  margin-top:22px;
+  padding:0 15px;
+  border:0;
+  border-radius:11px;
+  background:#203656;
+  color:#fff;
+  box-shadow:0 9px 18px rgba(32,54,86,.12);
+  font-size:10px;
+  font-weight:800;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.vocabulary-set-empty button span{font-size:17px;font-weight:400}
+.vocabulary-set-empty button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 13px 24px rgba(32,54,86,.17);
+}
+.vocabulary-add-dialog{width:min(720px,calc(100vw - 30px))}
+.vocabulary-add-options{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.vocabulary-add-options>button,
+.vocabulary-add-options>.vocabulary-add-option{
+  position:relative;
+  min-height:154px;
+  align-content:start;
+  overflow:hidden;
+  padding:20px;
+  border:1px solid rgba(224,211,204,.78);
+  border-radius:16px;
+  background:linear-gradient(145deg,#fffdfa,#fbf6f2);
+  text-align:left;
+  box-shadow:0 8px 20px rgba(46,40,43,.045);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.vocabulary-add-options>button:nth-child(2){
+  background:linear-gradient(145deg,#fbfdf9,#eff5ec);
+}
+.vocabulary-add-options>button:nth-child(3){
+  background:linear-gradient(145deg,#fffdf8,#fbf0df);
+}
+.vocabulary-add-options>button:hover,
+.vocabulary-add-options>.vocabulary-add-option:hover{
+  border-color:rgba(213,124,143,.48);
+  box-shadow:0 13px 27px rgba(46,40,43,.075);
+  transform:translateY(-3px);
+}
+.vocabulary-add-options>button>span,
+.vocabulary-add-options>.vocabulary-add-option>span{
+  display:grid;
+  width:36px;
+  height:36px;
+  place-items:center;
+  margin-bottom:18px;
+  border-radius:11px;
+  background:#f8dfe5;
+  color:#b94f67;
+  font-size:16px;
+}
+.vocabulary-add-options>button:nth-child(2)>span{background:#e4eee0;color:#667f61}
+.vocabulary-add-options>button:nth-child(3)>span{background:#f8ead3;color:#9b7338}
+.vocabulary-add-options strong{
+  display:block;
+  color:var(--vl-ink);
+  font:600 17px/1.2 var(--vl-display);
+}
+.vocabulary-add-options small{
+  display:block;
+  margin-top:7px;
+  color:#748095;
+  font-size:9px;
+  line-height:1.55;
+}
+@media (max-width:680px){
+  .vocabulary-set-word-grid:has(.vocabulary-set-empty){min-height:360px}
+  .vocabulary-set-empty{padding:42px 22px}
+  .vocabulary-add-options{grid-template-columns:1fr}
+  .vocabulary-add-options>button,
+  .vocabulary-add-options>.vocabulary-add-option{min-height:116px}
+}
