@@ -897,3 +897,62 @@
   .vocabulary-day-card::before{right:15px;left:15px}
   .vocabulary-day-card::after{top:-95px;right:-95px}
 }
+
+
+/* V4.4 — subtle sizing balance for review empty state */
+.vocabulary-streak-badge {
+  gap:10px;
+  padding:10px 13px !important;
+  border-radius:13px !important;
+}
+.vocabulary-streak-badge>i {
+  font-size:23px;
+}
+.vocabulary-streak-badge b {
+  font-size:11px;
+}
+.vocabulary-streak-badge small {
+  font-size:9px;
+}
+
+.vocabulary-empty-icon {
+  width:54px;
+  height:54px;
+  border-radius:14px;
+  font-size:27px;
+}
+.vocabulary-session-empty {
+  grid-template-columns:54px minmax(0,1fr);
+  gap:16px;
+}
+.vocabulary-session-empty strong {
+  font-size:12px;
+}
+.vocabulary-session-empty span {
+  font-size:11px;
+  line-height:1.5;
+}
+
+@media(max-width:620px){
+  .vocabulary-streak-badge {
+    padding:8px 10px !important;
+  }
+  .vocabulary-streak-badge>i {
+    font-size:20px;
+  }
+  .vocabulary-empty-icon {
+    width:48px;
+    height:48px;
+    font-size:24px;
+  }
+  .vocabulary-session-empty {
+    grid-template-columns:48px minmax(0,1fr);
+    gap:13px;
+  }
+  .vocabulary-session-empty strong {
+    font-size:11px;
+  }
+  .vocabulary-session-empty span {
+    font-size:10px;
+  }
+}
