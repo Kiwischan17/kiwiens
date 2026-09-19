@@ -76,7 +76,7 @@ function vocabularySpeak(word){if(!("speechSynthesis" in window)){vocabularyShow
 function vocabularyShowMessage(message,good=false){const element=vocabularyElement("#vocabularyMessage");if(!element)return;element.textContent=message;element.className="vocabulary-message"+(good?" good":"");window.clearTimeout(vocabularyShowMessage.timer);vocabularyShowMessage.timer=window.setTimeout(()=>{element.textContent="";element.className="vocabulary-message"},2800)}
 
 function vocabularySwitchView(view){
-  const labels={calendar:"Lịch học","word-bank":"Word Bank","word-sets":"Word Sets",flashcards:"Flashcards",practice:"Luyện tập",progress:"Tiến độ"};
+  const labels={calendar:"Calendar","word-bank":"Word Bank","word-sets":"Word Sets",flashcards:"Flashcards",practice:"Practice",progress:"Progress"};
   document.querySelectorAll("[data-vocabulary-panel]").forEach(panel=>panel.classList.toggle("active",panel.dataset.vocabularyPanel===view));
   document.querySelectorAll(".vocabulary-nav-item").forEach(button=>{const active=button.dataset.vocabularyView===view;button.classList.toggle("active",active);button.setAttribute("aria-current",active?"page":"false")});
   const label=vocabularyElement("#vocabularyCurrentViewLabel");if(label)label.textContent=labels[view]||"Vocabulary Lab";
@@ -115,7 +115,7 @@ function vocabularyRenderSelectedDay(){
 
 function vocabularyRenderWeekOverview(){
   const bars=vocabularyElement("#vocabularyWeekBars");const title=vocabularyElement("#vocabularyWeekTitle");if(!bars||!title)return;
-  const start=new Date(vocabularySelectedDate);start.setDate(start.getDate()-((start.getDay()+6)%7));const end=new Date(start);end.setDate(start.getDate()+6);title.textContent=`Tổng quan tuần ${start.getDate()} – ${end.getDate()} tháng ${end.getMonth()+1}`;
+  const start=new Date(vocabularySelectedDate);start.setDate(start.getDate()-((start.getDay()+6)%7));const end=new Date(start);end.setDate(start.getDate()+6);title.textContent=`Week of ${start.getDate()}/${start.getMonth()+1} – ${end.getDate()}/${end.getMonth()+1}`;
   const short=["T2","T3","T4","T5","T6","T7","CN"];bars.innerHTML=short.map((label,index)=>{const date=new Date(start);date.setDate(start.getDate()+index);const schedule=vocabularyScheduleFor(date);const total=Math.max(1,schedule.newWords+schedule.reviews);return `<div class="vocabulary-week-day"><span>${label}<br>${date.getDate()}/${date.getMonth()+1}</span><div class="vocabulary-week-track"><i style="width:${schedule.newWords/total*100}%"></i><i style="width:${schedule.reviews/total*100}%"></i></div><b>${schedule.newWords} mới · ${schedule.reviews} ôn</b></div>`}).join("");
 }
 
