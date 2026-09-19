@@ -323,36 +323,43 @@
                 <div class="vocabulary-calendar-grid" id="vocabularyCalendarGrid"></div>
               </section>
     
-              <aside class="vocabulary-day-card">
-                <div class="vocabulary-day-heading">
-                  <div><span id="vocabularySelectedDayLabel">Hôm nay</span><h2 id="vocabularySelectedDate"></h2></div>
-                  <span class="vocabulary-today-badge vocabulary-streak-badge" id="vocabularyTodayBadge"><i>🔥</i><span><b>Keep it up!</b><small>1 ngày liên tiếp</small></span></span>
-                </div>
-                <div class="vocabulary-session-meta"><h3>Today’s Review</h3><span>Tổng thời gian: <b id="vocabularyTotalTime">0 phút</b></span></div>
-                <div class="vocabulary-session-list" id="vocabularySessionList"></div>
-                <div class="vocabulary-set-progress" id="vocabularyCalendarPlanSummary"><div><strong>Kế hoạch đang hoạt động</strong><span id="vocabularyCalendarPlanCount">0 kế hoạch</span></div><p>Lịch học sẽ xuất hiện sau khi thiết lập kế hoạch trong Word Set.</p></div>
-                <button class="vocabulary-start-session" id="vocabularyStartSession" type="button">▶ Start review</button>
-              </aside>
-            </div>
-    
-            <section class="vocabulary-week-overview vocabulary-weekly-progress">
-              <div class="vocabulary-weekly-head">
-                <h2 id="vocabularyWeekTitle">Weekly Progress</h2>
-                <button class="vocabulary-weekly-detail" type="button" data-vocabulary-view="progress">Xem chi tiết <span>→</span></button>
+              <div class="vocabulary-calendar-rail">
+                <aside class="vocabulary-day-card">
+                  <div class="vocabulary-day-heading">
+                    <div>
+                      <span class="hidden" id="vocabularySelectedDayLabel">Hôm nay</span>
+                      <h2>Today’s Review</h2>
+                      <p id="vocabularySelectedDate"></p>
+                    </div>
+                    <span class="vocabulary-today-badge vocabulary-streak-badge" id="vocabularyTodayBadge"><i>🔥</i><span><b>Keep it up!</b><small>1 ngày liên tiếp</small></span></span>
+                  </div>
+                  <div class="vocabulary-review-body">
+                    <div class="vocabulary-session-meta"><span>Tổng thời gian: <b id="vocabularyTotalTime">0 phút</b></span></div>
+                    <div class="vocabulary-session-list" id="vocabularySessionList"></div>
+                    <button class="vocabulary-start-session" id="vocabularyStartSession" type="button"><span aria-hidden="true">▶</span> Start review</button>
+                  </div>
+                  <div class="vocabulary-set-progress" id="vocabularyCalendarPlanSummary"><div><strong>Kế hoạch đang hoạt động</strong><span id="vocabularyCalendarPlanCount">0 kế hoạch</span></div><p>Lịch học sẽ xuất hiện sau khi thiết lập kế hoạch trong Word Set.</p></div>
+                </aside>
+
+                <section class="vocabulary-week-overview vocabulary-weekly-progress">
+                  <div class="vocabulary-weekly-head">
+                    <h2 id="vocabularyWeekTitle">Weekly Progress</h2>
+                    <button class="vocabulary-weekly-detail" type="button" data-vocabulary-view="progress">Xem chi tiết <span>→</span></button>
+                  </div>
+                  <div class="vocabulary-weekly-body">
+                    <div class="vocabulary-week-ring" aria-label="Tiến độ tuần">
+                      <svg viewBox="0 0 54 54" aria-hidden="true"><circle class="ring-bg" cx="27" cy="27" r="22"></circle><circle class="ring-progress" id="vocabularyWeekRingProgress" cx="27" cy="27" r="22"></circle></svg>
+                      <strong id="vocabularyWeekProgressCount">0/7</strong>
+                      <span>ngày</span>
+                    </div>
+                    <div class="vocabulary-weekly-copy">
+                      <strong id="vocabularyWeekProgressMessage">Bắt đầu nhịp học tuần này</strong>
+                      <p id="vocabularyWeekProgressCaption">Hãy duy trì thói quen ôn tập mỗi ngày để ghi nhớ từ vựng lâu hơn.</p>
+                    </div>
+                  </div>
+                  <div class="vocabulary-week-bars" id="vocabularyWeekBars"></div>
+                </section>
               </div>
-              <div class="vocabulary-weekly-body">
-                <div class="vocabulary-week-ring" aria-label="Tiến độ tuần">
-                  <svg viewBox="0 0 54 54" aria-hidden="true"><circle class="ring-bg" cx="27" cy="27" r="22"></circle><circle class="ring-progress" id="vocabularyWeekRingProgress" cx="27" cy="27" r="22"></circle></svg>
-                  <strong id="vocabularyWeekProgressCount">0/7</strong>
-                  <span>ngày</span>
-                </div>
-                <div class="vocabulary-weekly-copy">
-                  <strong id="vocabularyWeekProgressMessage">Bắt đầu nhịp học tuần này</strong>
-                  <p id="vocabularyWeekProgressCaption">Duy trì thói quen ôn tập mỗi ngày để ghi nhớ từ vựng lâu hơn.</p>
-                </div>
-              </div>
-              <div class="vocabulary-week-bars" id="vocabularyWeekBars"></div>
-            </section>
           </div>
     
           <div class="vocabulary-view" id="vocabularyWordBankView" data-vocabulary-panel="word-bank">
