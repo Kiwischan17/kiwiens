@@ -1573,3 +1573,226 @@
 .vocabulary-folder-more {
   display:grid !important;
 }
+
+
+/* V4.13 — polished direct add dialogs */
+.vocabulary-add-direct-dialog{
+  position:relative;
+  width:min(780px,calc(100vw - 56px));
+  max-height:min(84vh,760px);
+  overflow:auto;
+  padding:26px 28px 28px;
+  border:1px solid rgba(219,207,201,.72);
+  border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,253,250,.98),rgba(252,247,243,.96));
+  box-shadow:0 28px 70px rgba(44,36,40,.14),0 10px 24px rgba(44,36,40,.06),inset 0 1px 0 rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+}
+
+.vocabulary-add-direct-close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  z-index:3;
+  display:grid;
+  width:42px;
+  height:42px;
+  place-items:center;
+  padding:0;
+  border:1px solid rgba(210,199,194,.8);
+  border-radius:14px;
+  background:rgba(255,255,255,.78);
+  color:#6f7888;
+  box-shadow:0 8px 20px rgba(36,35,39,.06),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease;
+}
+.vocabulary-add-direct-close svg{
+  width:16px;
+  height:16px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+}
+.vocabulary-add-direct-close:hover{
+  background:#fff6f8;
+  color:#c75a73;
+  transform:translateY(-1px);
+  box-shadow:0 12px 26px rgba(36,35,39,.08),inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+#vocabularyBankPicker,
+.vocabulary-manual-form{
+  width:100%;
+  margin:8px 0 0;
+  padding:18px;
+  border:1px solid rgba(223,212,206,.76);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(252,247,244,.72));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px rgba(45,37,41,.04);
+}
+
+#vocabularyBankPicker{
+  gap:14px;
+}
+#vocabularyBankPickerSearch{
+  width:100%;
+  min-height:52px;
+  padding:0 18px;
+  border:1px solid rgba(213,203,197,.9);
+  border-radius:16px;
+  background:rgba(255,255,255,.92);
+  color:#17355e;
+  font-size:15px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92);
+}
+#vocabularyBankPickerSearch::placeholder{color:#8c95a3}
+#vocabularyBankPickerList{
+  min-height:220px;
+  max-height:320px;
+  overflow:auto;
+  border:1px solid rgba(221,212,206,.76);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(251,247,243,.76));
+}
+#vocabularyBankPickerList label{
+  display:grid;
+  grid-template-columns:18px 1fr;
+  gap:12px;
+  align-items:start;
+  padding:14px 16px;
+  border-bottom:1px solid rgba(227,217,212,.7);
+}
+#vocabularyBankPickerList label:last-child{border-bottom:0}
+#vocabularyBankPickerList label span{
+  display:grid;
+  gap:3px;
+  color:#6e7d94;
+  font-size:12px;
+  line-height:1.45;
+}
+#vocabularyBankPickerList label span strong{
+  color:#18365f;
+  font-size:14px;
+  font-weight:700;
+}
+.vocabulary-picker-empty{
+  padding:34px 20px;
+  color:#8a95a6;
+  font-size:12px;
+  text-align:center;
+  line-height:1.55;
+}
+#vocabularyAddSelectedWords{
+  min-height:50px;
+  border-radius:16px;
+  font-size:14px;
+  font-weight:750;
+}
+
+.vocabulary-manual-form{
+  max-height:none;
+  overflow:visible;
+  padding:18px;
+}
+.vocabulary-manual-form .vocabulary-panel-heading{
+  margin:0 0 16px;
+  padding:0 54px 0 2px;
+}
+.vocabulary-manual-form .vocabulary-panel-heading .vocabulary-eyebrow{margin-bottom:8px}
+.vocabulary-manual-form .vocabulary-panel-heading h2{
+  margin:0 0 6px;
+  color:#17355e;
+  font:600 clamp(36px,4.2vw,54px)/1.02 var(--vl-display);
+  letter-spacing:-.03em;
+}
+.vocabulary-manual-form .vocabulary-panel-heading p{
+  margin:0;
+  color:#78859b;
+  font-size:13px;
+  line-height:1.55;
+}
+.vocabulary-manual-form .vocabulary-form{
+  display:grid;
+  gap:0;
+  max-height:none;
+  overflow:visible;
+  border:1px solid rgba(224,214,209,.78);
+  border-radius:22px;
+  background:rgba(255,255,255,.8);
+}
+.vocabulary-manual-form .vocabulary-field{
+  display:grid;
+  grid-template-columns:140px minmax(0,1fr);
+  align-items:center;
+  gap:16px;
+  padding:16px 18px;
+  border-bottom:1px solid rgba(228,218,213,.72);
+}
+.vocabulary-manual-form .vocabulary-field:last-of-type{border-bottom:0}
+.vocabulary-manual-form .vocabulary-field span{
+  color:#6c7990;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.35;
+}
+.vocabulary-manual-form .vocabulary-field input{
+  min-height:52px;
+  padding:0 16px;
+  border:1px solid rgba(215,204,199,.9);
+  border-radius:15px;
+  background:rgba(255,255,255,.96);
+  color:#17355e;
+  font-size:15px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92);
+}
+.vocabulary-manual-form .vocabulary-field input::placeholder{color:#8d95a2}
+.vocabulary-manual-form .vocabulary-auto-topic input{
+  background:linear-gradient(145deg,#f8edef,#f4e7ea);
+  border-color:rgba(224,195,202,.9);
+  color:#a24b60;
+  font-weight:700;
+}
+.vocabulary-manual-form .vocabulary-start-session{
+  width:100%;
+  min-height:50px;
+  margin-top:16px;
+  border-radius:16px;
+  font-size:14px;
+  font-weight:750;
+}
+
+@media(max-width:720px){
+  .vocabulary-add-direct-dialog{
+    width:calc(100vw - 24px);
+    max-height:88vh;
+    padding:20px 16px 18px;
+    border-radius:24px;
+  }
+  .vocabulary-add-direct-close{
+    top:14px;
+    right:14px;
+    width:38px;
+    height:38px;
+    border-radius:12px;
+  }
+  .vocabulary-manual-form .vocabulary-panel-heading h2{font-size:34px}
+  .vocabulary-manual-form .vocabulary-field{
+    grid-template-columns:1fr;
+    gap:8px;
+    padding:14px;
+  }
+  .vocabulary-manual-form .vocabulary-field input{
+    min-height:48px;
+    font-size:14px;
+  }
+  #vocabularyBankPickerSearch{
+    min-height:48px;
+    font-size:14px;
+  }
+  #vocabularyAddSelectedWords,
+  .vocabulary-manual-form .vocabulary-start-session{
+    min-height:48px;
+    font-size:13px;
+  }
+}
