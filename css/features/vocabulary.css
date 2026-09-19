@@ -1026,3 +1026,220 @@
   .vocabulary-day-card::after{top:-95px;right:-95px}
   .vocabulary-week-overview.vocabulary-weekly-progress::after{display:none}
 }
+
+
+/* Word Sets — compact reference folders */
+.vocabulary-folder-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:26px 20px;
+  min-height:260px;
+  padding:16px 2px 44px;
+}
+.vocabulary-folder{
+  min-height:0;
+  aspect-ratio:1.84/1;
+  cursor:pointer;
+  filter:drop-shadow(0 13px 14px rgba(48,43,49,.075));
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease;
+}
+.vocabulary-folder::before,
+.vocabulary-folder::after{
+  position:absolute;
+  right:13px;
+  bottom:3px;
+  left:14px;
+  height:calc(100% - 30px);
+  border:1px solid rgba(214,207,202,.75);
+  border-radius:8px 13px 13px 13px;
+  background:#fffdfa;
+  content:"";
+  pointer-events:none;
+}
+.vocabulary-folder::before{
+  z-index:-3;
+  transform:translate(5px,-7px) rotate(1deg);
+}
+.vocabulary-folder::after{
+  z-index:-2;
+  transform:translate(2px,-3px) rotate(-.45deg);
+}
+.vocabulary-folder:hover{
+  transform:translateY(-5px);
+  filter:drop-shadow(0 18px 18px rgba(48,43,49,.11));
+}
+.vocabulary-folder:hover::before{
+  transform:translate(7px,-8px) rotate(1.3deg);
+  box-shadow:none;
+}
+.vocabulary-folder:active{transform:translateY(-2px) scale(.992)}
+.vocabulary-folder-shape{
+  z-index:-1;
+  inset:25px 0 0;
+  overflow:visible;
+  border:1px solid color-mix(in srgb,var(--folder-color) 48%,#cfc2bd);
+  border-radius:8px 15px 15px 15px;
+  background:
+    radial-gradient(circle at 88% 14%,rgba(255,255,255,.34),transparent 28%),
+    linear-gradient(145deg,color-mix(in srgb,var(--folder-color) 62%,#fff),color-mix(in srgb,var(--folder-color) 79%,#fff));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.68),
+    0 7px 15px rgba(56,48,52,.045);
+}
+.vocabulary-folder-shape::before{
+  top:-20px;
+  left:-1px;
+  width:42%;
+  height:24px;
+  border:1px solid color-mix(in srgb,var(--folder-color) 48%,#cfc2bd);
+  border-bottom:0;
+  border-radius:11px 14px 0 0;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--folder-color) 68%,#fff),color-mix(in srgb,var(--folder-color) 78%,#fff));
+}
+.vocabulary-folder-shape::after{
+  inset:11px 14px auto;
+  background:rgba(255,255,255,.52);
+}
+.vocabulary-folder-copy{
+  inset:36px 17px 13px;
+  color:#203455;
+}
+.vocabulary-folder-tools{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.vocabulary-folder-select,
+.vocabulary-folder-more{
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.vocabulary-folder-select{
+  width:20px;
+  height:20px;
+  border:1px solid color-mix(in srgb,var(--folder-color) 72%,#9299a4);
+  border-radius:50%;
+  background:rgba(255,255,255,.8);
+  color:transparent;
+  opacity:1;
+  transition:background-color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.vocabulary-folder-select svg{
+  width:12px;
+  height:12px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.vocabulary-folder-select:hover{transform:scale(1.08)}
+.vocabulary-folder-more{
+  width:26px;
+  height:26px;
+  margin-right:-4px;
+  border-radius:8px;
+  color:#29405f;
+  opacity:.82;
+}
+.vocabulary-folder-more svg{width:15px;height:15px;fill:currentColor}
+.vocabulary-folder-more:hover{background:rgba(255,255,255,.4);opacity:1}
+.vocabulary-folder-copy h2{
+  margin:10px 0 0;
+  font:600 clamp(15px,1.18vw,19px)/1.08 var(--vl-display);
+  letter-spacing:-.025em;
+  -webkit-line-clamp:1;
+}
+.vocabulary-folder-count{
+  margin:5px 0 0!important;
+  color:#52637c!important;
+  font-size:9px!important;
+  line-height:1.2!important;
+}
+.vocabulary-folder-progress{
+  height:4px;
+  margin-top:7px;
+  background:rgba(69,75,83,.11);
+}
+.vocabulary-folder-progress i{
+  background:color-mix(in srgb,var(--folder-color) 45%,#b55469);
+}
+.vocabulary-folder-next{
+  margin-top:6px;
+  color:#64738a;
+  font-size:8px;
+  line-height:1.25;
+}
+.vocabulary-folder.selected .vocabulary-folder-shape{
+  border-color:#df6d86;
+  box-shadow:
+    0 0 0 2px rgba(223,109,134,.12),
+    inset 0 1px 0 rgba(255,255,255,.72),
+    0 9px 18px rgba(56,48,52,.06);
+}
+.vocabulary-folder.selected .vocabulary-folder-shape::before{border-color:#df6d86}
+.vocabulary-folder.selected::after{
+  display:none;
+  content:none;
+}
+.vocabulary-folder.selected .vocabulary-folder-select{
+  border-color:#d95f79;
+  background:#d95f79;
+  color:#fff;
+  box-shadow:0 4px 9px rgba(193,72,98,.18);
+}
+.vocabulary-folder.selected .vocabulary-folder-more{visibility:visible}
+.vocabulary-lasso{
+  border:1px dashed rgba(217,100,123,.7);
+  border-radius:8px;
+  background:rgba(234,145,163,.075);
+}
+.vocabulary-page-heading .vocabulary-folder-add{
+  display:inline-flex;
+  width:auto;
+  min-width:0;
+  height:41px;
+  min-height:41px;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:0 13px;
+  border:1px solid rgba(223,190,194,.72);
+  border-radius:12px;
+  background:linear-gradient(145deg,#fffaf8,#f9ecec);
+  color:#9f4357;
+  box-shadow:0 7px 17px rgba(88,63,69,.07);
+  font-size:10px;
+}
+.vocabulary-page-heading .vocabulary-folder-add span{
+  display:block;
+  font-size:19px;
+  font-weight:400;
+  line-height:1;
+}
+.vocabulary-page-heading .vocabulary-folder-add b{display:block}
+.vocabulary-page-heading .vocabulary-folder-add:hover{
+  background:linear-gradient(145deg,#fff,#f8e4e8);
+  box-shadow:0 10px 22px rgba(88,63,69,.1);
+}
+@media (max-width:1100px){
+  .vocabulary-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .vocabulary-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .vocabulary-folder-copy{inset:34px 13px 11px}
+  .vocabulary-folder-copy h2{font-size:15px}
+  .vocabulary-page-heading .vocabulary-folder-add{
+    position:static;
+    margin-top:18px;
+  }
+}
+@media (max-width:440px){
+  .vocabulary-folder-grid{grid-template-columns:1fr}
+  .vocabulary-folder{aspect-ratio:1.9/1}
+}
