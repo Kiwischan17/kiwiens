@@ -2304,3 +2304,61 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   #vocabularyWordBankView .vocabulary-toolbar{grid-template-columns:1fr}
   .vocabulary-review-topic{width:100%}
 }
+
+
+/* V5.1 — keep wheel scrolling inside Add Word content area */
+.vocabulary-add-direct-dialog{
+  overflow:hidden;
+}
+
+#vocabularyManualWordForm{
+  min-height:0;
+  max-height:min(78vh,720px);
+  overflow:hidden;
+}
+
+#vocabularyManualWordForm .vocabulary-form{
+  min-height:0;
+  max-height:min(52vh,460px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  padding-right:8px;
+  scroll-behavior:smooth;
+  touch-action:pan-y;
+}
+
+#vocabularyManualWordForm .vocabulary-form::-webkit-scrollbar{
+  width:9px;
+}
+
+#vocabularyManualWordForm .vocabulary-form::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+#vocabularyManualWordForm .vocabulary-form::-webkit-scrollbar-thumb{
+  border:2px solid transparent;
+  border-radius:999px;
+  background:rgba(82,91,104,.42);
+  background-clip:padding-box;
+}
+
+#vocabularyManualWordForm .vocabulary-form::-webkit-scrollbar-thumb:hover{
+  background:rgba(82,91,104,.58);
+  background-clip:padding-box;
+}
+
+/* Same wheel behavior for the Word Bank picker list. */
+#vocabularyBankPickerList{
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+}
+
+@media(max-width:720px){
+  #vocabularyManualWordForm{
+    max-height:min(84vh,720px);
+  }
+  #vocabularyManualWordForm .vocabulary-form{
+    max-height:min(55vh,470px);
+  }
+}
