@@ -1,0 +1,330 @@
+/* Vocabulary Lab V4 — reference-led cozy premium pass
+   Visual direction: warm ivory canvas, navy editorial type, blush accents,
+   airy cards, soft glass, tactile pastel folders and calm motion. */
+
+#screenVocabulary {
+  --vl-ink:#102b52;
+  --vl-text:#405775;
+  --vl-muted:#78879b;
+  --vl-bg:#fbf8f4;
+  --vl-paper:rgba(255,255,255,.86);
+  --vl-soft:#f6efeb;
+  --vl-line:rgba(36,59,88,.105);
+  --vl-rose:#df6682;
+  --vl-rose-strong:#c94b68;
+  --vl-rose-soft:#fbe8ed;
+  --vl-sage:#73a27f;
+  --vl-sage-soft:#e7f0e6;
+  --vl-butter:#eeb45f;
+  --vl-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Cambria,Georgia,serif;
+  --vl-sans:Inter,"Avenir Next","Segoe UI",Arial,sans-serif;
+  --vl-shadow-sm:0 8px 22px rgba(22,36,57,.045), inset 0 1px 0 rgba(255,255,255,.92);
+  --vl-shadow:0 16px 42px rgba(24,38,56,.065), inset 0 1px 0 rgba(255,255,255,.9);
+  --vl-shadow-float:0 24px 60px rgba(28,39,55,.11), inset 0 1px 0 rgba(255,255,255,.95);
+  background:
+    radial-gradient(620px 360px at 78% 2%,rgba(244,210,207,.28),transparent 72%),
+    radial-gradient(520px 340px at 98% 55%,rgba(247,225,204,.16),transparent 72%),
+    linear-gradient(120deg,#fcfaf7 0%,#faf6f1 48%,#fffaf7 100%);
+}
+
+/* shell */
+.vocabulary-lab-shell {grid-template-columns:188px minmax(0,1fr)}
+.vocabulary-sidebar {
+  padding:30px 18px 22px;
+  border-right:1px solid rgba(22,43,75,.075);
+  background:rgba(255,255,255,.72);
+  box-shadow:10px 0 36px rgba(29,39,52,.028);
+  backdrop-filter:blur(24px) saturate(120%);
+}
+.vocabulary-sidebar-head {
+  padding:0 4px 25px;
+  border-bottom:1px solid rgba(22,43,75,.09);
+}
+.vocabulary-home-link {
+  width:34px;height:34px;border-color:rgba(22,43,75,.1);
+  border-radius:11px;background:rgba(255,255,255,.75);
+  box-shadow:0 5px 16px rgba(26,41,64,.05);
+}
+.vocabulary-sidebar-head span {color:#c55771;font-size:8px;letter-spacing:.18em}
+.vocabulary-sidebar-head strong {color:var(--vl-ink);font-size:20px;font-weight:650}
+.vocabulary-navigation {gap:7px;margin-top:20px}
+.vocabulary-nav-item {
+  grid-template-columns:25px 1fr;gap:10px;min-height:48px;padding:0 12px;
+  border-radius:13px;color:#536987;
+}
+.vocabulary-nav-item span {display:grid;width:25px;height:25px;place-items:center;color:#5c7393}
+.vocabulary-nav-item span svg {width:19px;height:19px;stroke-width:1.7}
+.vocabulary-nav-item b {font-size:12px;font-weight:700}
+.vocabulary-nav-item:hover {background:rgba(250,233,237,.7);color:#a9435a;transform:translateX(2px)}
+.vocabulary-nav-item.active {
+  background:linear-gradient(100deg,rgba(249,221,228,.9),rgba(250,235,235,.86));
+  color:#aa3e58;
+  box-shadow:0 8px 18px rgba(201,75,104,.055),inset 0 1px 0 #fff;
+}
+.vocabulary-nav-item.active::before {top:11px;bottom:11px;width:3px;background:#dc6680}
+.vocabulary-sidebar-summary {
+  padding:17px 15px 16px;border:0;border-radius:17px;
+  background:linear-gradient(145deg,#fbf0ed 0%,#fff9f5 100%);
+  box-shadow:0 10px 28px rgba(34,45,62,.045),inset 0 0 0 1px rgba(213,183,181,.22);
+}
+.vocabulary-sidebar-summary strong {color:var(--vl-ink);font-size:24px}
+.vocabulary-sidebar-summary p {line-height:1.55}
+
+.vocabulary-content {padding:0 34px 72px}
+.vocabulary-topbar {top:25px;right:34px}
+.vocabulary-set-picker span {font-size:9px;color:#748197}
+.vocabulary-set-picker select {
+  min-height:39px;border:1px solid rgba(22,43,75,.09);border-radius:12px;
+  background:rgba(255,255,255,.72);box-shadow:0 7px 18px rgba(22,40,64,.04);
+}
+
+/* editorial page heading */
+.vocabulary-view {max-width:1400px}
+.vocabulary-page-heading {padding:38px 0 28px;align-items:flex-end}
+.vocabulary-page-heading.compact {padding-bottom:28px}
+.vocabulary-eyebrow {
+  color:#cd5571;font-size:9px;font-weight:850;letter-spacing:.21em;
+}
+.vocabulary-eyebrow::before {display:none}
+.vocabulary-page-heading h1 {
+  margin:8px 0 7px;color:#102d57;
+  font:600 clamp(46px,4.55vw,65px)/.96 var(--vl-display);
+  letter-spacing:-.043em;
+}
+.vocabulary-page-heading p {max-width:760px;color:#657893;font-size:13px;line-height:1.55}
+
+/* Calendar hero illustration */
+.vocabulary-calendar-heading {padding-bottom:24px}
+.vocabulary-heading-note {
+  position:relative;overflow:hidden;width:min(560px,42vw);min-height:138px;padding:31px 230px 28px 34px;
+  border:1px solid rgba(255,255,255,.76);border-radius:30px;
+  background:
+    radial-gradient(circle at 66% 112%,rgba(240,175,180,.32) 0 20%,transparent 20.5%),
+    radial-gradient(circle at 98% 92%,rgba(239,198,181,.25),transparent 32%),
+    linear-gradient(120deg,rgba(255,255,255,.72),rgba(250,228,228,.66));
+  box-shadow:0 14px 34px rgba(42,39,48,.045),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.vocabulary-heading-note p {
+  position:relative;z-index:2;margin:0;color:#334b6c;
+  font:italic 18px/1.45 var(--vl-display);
+}
+.vocabulary-heading-note p::after {
+  display:block;width:46px;height:1px;margin-top:17px;background:#de8d9d;content:"";
+}
+.vocabulary-heading-note em {font-weight:600}
+.vocabulary-book-stack {right:27px;bottom:23px;transform:rotate(2deg)}
+.vocabulary-book-stack i {
+  width:170px;height:31px;border-radius:6px 12px 12px 6px;
+  border:1px solid rgba(88,71,71,.09);
+  box-shadow:0 5px 13px rgba(61,47,47,.08),inset 0 1px rgba(255,255,255,.7);
+}
+.vocabulary-book-stack i:nth-child(1){background:linear-gradient(90deg,#f6d2c9,#f1c0b8)}
+.vocabulary-book-stack i:nth-child(2){background:linear-gradient(90deg,#e3dfd0,#cfd5c8)}
+.vocabulary-book-stack i:nth-child(3){background:linear-gradient(90deg,#f4d49f,#efbd78)}
+
+/* Surface language */
+.vocabulary-calendar-card,
+.vocabulary-day-card,
+.vocabulary-week-overview,
+.vocabulary-panel,
+.vocabulary-set-detail-head,
+.vocabulary-practice-grid>button,
+.vocabulary-progress-grid>article {
+  border:1px solid rgba(22,43,75,.055);
+  border-radius:21px;
+  background:rgba(255,255,255,.79);
+  box-shadow:var(--vl-shadow);
+  backdrop-filter:blur(12px);
+}
+
+/* calendar */
+.vocabulary-calendar-layout {
+  grid-template-columns:minmax(620px,1.72fr) minmax(330px,.82fr);
+  gap:18px;
+}
+.vocabulary-calendar-card {padding:21px 20px 19px;overflow:hidden}
+.vocabulary-calendar-card::before {display:none}
+.vocabulary-calendar-head {margin-bottom:16px}
+.vocabulary-month-controls {gap:13px}
+.vocabulary-month-controls button {
+  width:39px;height:39px;border:1px solid rgba(22,43,75,.1);border-radius:10px;
+  background:rgba(255,255,255,.92);color:#17345d;font-size:22px;
+  box-shadow:0 4px 12px rgba(23,42,67,.035);
+}
+.vocabulary-month-controls button:hover {border-color:rgba(201,75,104,.25);background:#fff6f8;color:#c44f69}
+.vocabulary-month-controls h2 {
+  min-width:182px;color:#17355f;font:600 27px var(--vl-display);letter-spacing:-.025em;
+}
+.vocabulary-calendar-legend {
+  gap:9px;padding:5px;border-radius:11px;background:#f8f5f2;color:#718096;font-size:9px;
+}
+.vocabulary-calendar-legend span {padding:5px 7px;border-radius:8px}
+.vocabulary-calendar-legend i {width:8px;height:8px}
+.vocabulary-calendar-weekdays {
+  border:1px solid rgba(22,43,75,.08);border-bottom:0;border-radius:13px 13px 0 0;
+  background:#f7f3ef;
+}
+.vocabulary-calendar-weekdays span {padding:10px 3px;color:#60728e;font-size:9px}
+.vocabulary-calendar-grid {
+  overflow:hidden;border-radius:0 0 13px 13px;
+  box-shadow:inset 0 0 0 1px rgba(22,43,75,.07);
+}
+.vocabulary-calendar-day {
+  min-height:88px;padding:10px;border-color:rgba(22,43,75,.075);
+  background:rgba(255,255,255,.56);color:#17355e;
+}
+.vocabulary-calendar-day.outside {background:rgba(247,244,241,.65);color:#aab2be}
+.vocabulary-calendar-day:not(.outside):hover {
+  background:linear-gradient(145deg,#fff,#fff5f7);
+  box-shadow:inset 0 0 0 1px rgba(218,100,124,.42);
+}
+.vocabulary-calendar-day.selected {
+  background:linear-gradient(145deg,#fffafa,#fcebed);
+  box-shadow:inset 0 0 0 1.5px #df6b84,0 5px 14px rgba(210,90,114,.06);
+}
+.vocabulary-calendar-day.today .vocabulary-day-number {
+  background:#df6982;box-shadow:0 5px 11px rgba(211,83,109,.18);
+}
+.vocabulary-day-number {font-size:11px}
+.vocabulary-calendar-tag {
+  padding:4px 6px;border-radius:7px;background:#f9e3e8;color:#a64b60;font-size:7px;
+}
+.vocabulary-calendar-tag.review {background:#e6efe4;color:#607965}
+
+.vocabulary-day-card {
+  padding:22px 22px 20px;
+  box-shadow:inset 0 3px 0 #df6982,var(--vl-shadow);
+}
+.vocabulary-day-heading {padding-bottom:17px;border-color:rgba(22,43,75,.08)}
+.vocabulary-day-heading>div>span {font-size:9px;color:#bd536b}
+.vocabulary-day-heading h2 {color:#16355e;font:600 25px var(--vl-display)}
+.vocabulary-today-badge {padding:7px 10px;background:#fbe8ec;color:#aa4359!important}
+.vocabulary-session-meta {margin-top:18px}
+.vocabulary-session-meta h3 {color:#17355e;font:600 19px var(--vl-display)}
+.vocabulary-session-empty {min-height:160px;border-radius:13px;background:linear-gradient(145deg,#fdf6f7,#fffafa)}
+.vocabulary-start-session {
+  min-height:46px;border-radius:11px;
+  background:linear-gradient(100deg,#df6781,#d95b77);
+  box-shadow:0 10px 22px rgba(202,77,104,.18);
+}
+.vocabulary-start-session:hover:not(:disabled) {box-shadow:0 14px 28px rgba(202,77,104,.22);transform:translateY(-2px)}
+.vocabulary-start-session:disabled {background:#ddd9d5;color:#918d8a}
+.vocabulary-week-overview {margin-top:18px;padding:17px 20px}
+.vocabulary-week-overview h2 {color:#17355e;font-size:19px}
+.vocabulary-week-track {height:7px;background:#eeece9}
+
+/* Word Sets */
+#vocabularyWordSetsView .vocabulary-page-heading {
+  position:relative;padding-right:84px;
+}
+.vocabulary-folder-add {
+  width:54px;min-width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;
+  background:linear-gradient(145deg,#e27089,#d94e6c);color:#fff;
+  box-shadow:0 12px 26px rgba(199,69,97,.22);
+}
+.vocabulary-folder-add span {display:block;font-size:29px;font-weight:300;line-height:1}
+.vocabulary-folder-add b {display:none}
+.vocabulary-folder-add:hover {background:linear-gradient(145deg,#e87890,#d64b68);transform:translateY(-3px) scale(1.02)}
+.vocabulary-folder-grid {
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:24px 28px;min-height:340px;padding:10px 2px 42px;
+}
+.vocabulary-folder {min-height:222px}
+.vocabulary-folder::before {
+  right:11px;bottom:-6px;left:13px;height:78%;border-radius:14px 14px 19px 19px;
+  background:color-mix(in srgb,var(--folder-color) 26%,#fff);
+  box-shadow:0 13px 26px rgba(24,38,56,.075);
+}
+.vocabulary-folder-shape {
+  inset:31px 0 0;border:1px solid color-mix(in srgb,var(--folder-color) 42%,#c8c0bd);
+  border-radius:6px 18px 18px 18px;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--folder-color) 58%,#fff),
+    color-mix(in srgb,var(--folder-color) 44%,#fff));
+  box-shadow:0 10px 23px rgba(28,40,57,.055),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.vocabulary-folder-shape::before {
+  top:-31px;width:45%;height:35px;
+  border-color:color-mix(in srgb,var(--folder-color) 42%,#c8c0bd);
+  border-radius:15px 17px 0 0;
+  background:color-mix(in srgb,var(--folder-color) 57%,#fff);
+}
+.vocabulary-folder-shape::after {
+  top:11px;right:13px;left:13px;
+  background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.28));
+}
+.vocabulary-folder-copy {inset:70px 21px 18px 22px}
+.vocabulary-folder-index {font-size:8px}
+.vocabulary-folder-copy h2 {
+  margin:13px 0 0;color:#16345c;font:600 22px/1.08 var(--vl-display);
+}
+.vocabulary-folder-copy p {color:#60718b;font-size:9px}
+.vocabulary-folder-footer {padding-top:11px}
+.vocabulary-folder-status {
+  padding:5px 8px;background:rgba(255,255,255,.48);color:#50627c;
+}
+.vocabulary-folder-next {color:#66768d}
+.vocabulary-folder-progress {height:5px;background:rgba(255,255,255,.48)}
+.vocabulary-folder:hover {transform:translateY(-5px)}
+.vocabulary-folder:hover::before {box-shadow:0 20px 36px rgba(29,39,53,.11)}
+
+.vocabulary-selection-toolbar,.vocabulary-word-selection-toolbar {
+  top:74px;min-height:48px;margin-bottom:17px;padding:8px 12px;border:1px solid rgba(22,43,75,.07);
+  border-radius:14px;background:rgba(255,255,255,.88);
+  box-shadow:0 14px 35px rgba(29,39,53,.09);backdrop-filter:blur(18px);
+}
+.vocabulary-selection-toolbar button,.vocabulary-word-selection-toolbar button,.vocabulary-word-selection-toolbar select {
+  min-height:33px;border-color:rgba(22,43,75,.09);border-radius:8px;
+}
+
+/* details and other utility surfaces */
+.vocabulary-panel {padding:21px}
+.vocabulary-toolbar input,.vocabulary-toolbar select,
+.vocabulary-field input,.vocabulary-dialog-field input,.vocabulary-plan-fields input,.vocabulary-add-panel>input {
+  border-color:rgba(22,43,75,.1);border-radius:11px;background:rgba(255,255,255,.86);
+}
+.vocabulary-context-menu {
+  width:205px;padding:7px;border-color:rgba(22,43,75,.08);border-radius:13px;
+  box-shadow:0 20px 46px rgba(26,38,54,.14);
+}
+.vocabulary-context-menu button {padding:10px 11px;border-radius:8px;font-size:9px}
+.vocabulary-modal-overlay,.vocabulary-plan-overlay {background:rgba(16,31,52,.26);backdrop-filter:blur(8px)}
+.vocabulary-plan-dialog,.vocabulary-compact-dialog {
+  border:1px solid rgba(255,255,255,.7);border-radius:24px;background:#fffcfa;
+  box-shadow:0 34px 90px rgba(24,33,49,.21);
+}
+
+/* tactile interactions */
+@media (hover:hover) {
+  .vocabulary-calendar-card,.vocabulary-day-card,.vocabulary-week-overview,
+  .vocabulary-panel,.vocabulary-progress-grid>article {
+    transition:transform .22s ease,box-shadow .22s ease;
+  }
+  .vocabulary-week-overview:hover,.vocabulary-progress-grid>article:hover {
+    transform:translateY(-2px);box-shadow:var(--vl-shadow-float);
+  }
+}
+
+/* responsive */
+@media(max-width:1180px){
+  .vocabulary-heading-note{width:44vw;padding-right:185px}
+  .vocabulary-book-stack i{width:140px}
+}
+@media(max-width:1060px){
+  .vocabulary-calendar-layout{grid-template-columns:1fr}
+  .vocabulary-heading-note{width:min(500px,48vw)}
+}
+@media(max-width:820px){
+  .vocabulary-content{padding:0 18px 56px}
+  .vocabulary-topbar{right:18px}
+  .vocabulary-calendar-heading{align-items:flex-start}
+  .vocabulary-heading-note{width:100%;max-width:none}
+}
+@media(max-width:620px){
+  .vocabulary-heading-note{min-height:120px;padding:25px 150px 24px 24px;border-radius:23px}
+  .vocabulary-heading-note p{font-size:15px}
+  .vocabulary-book-stack{right:14px}
+  .vocabulary-book-stack i{width:110px;height:26px}
+  .vocabulary-folder-grid{grid-template-columns:1fr}
+  .vocabulary-page-heading h1{font-size:42px}
+}
