@@ -2384,3 +2384,21 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   color:#8a95a5;
   font-size:9px;
 }
+
+
+/* V5.3 — hard-disable legacy word selection UI; word actions are right-click only */
+#vocabularyWordSelectionToolbar,
+.vocabulary-word-selection-toolbar{
+  display:none!important;
+}
+
+.vocabulary-set-word.selected{
+  border-color:rgba(22,43,75,.08)!important;
+  background:rgba(255,255,255,.72)!important;
+  box-shadow:none!important;
+}
+
+#vocabularyWordContextMenu{
+  position:fixed;
+  z-index:260;
+}
