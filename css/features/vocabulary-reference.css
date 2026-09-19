@@ -1052,3 +1052,171 @@
 .vocabulary-folder-copy h2 {
   color:#17365f;
 }
+
+
+/* V4.6 — scale Vocabulary Lab components to match the rest of the product
+   No layout/redesign changes: typography, controls and content density only. */
+
+/* Secondary labels / metadata */
+.vocabulary-set-title-row>div>span,
+.vocabulary-folder-index,
+.vocabulary-drop-targets>span,
+.vocabulary-panel-heading p,
+.vocabulary-flashcard-tools p,
+.vocabulary-progress-grid>article span,
+.vocabulary-progress-grid>article p,
+.vocabulary-form .vocabulary-message {
+  font-size:10px;
+}
+
+.vocabulary-set-title-row p,
+.vocabulary-folder-copy p,
+.vocabulary-folder-next,
+.vocabulary-word-card .vocabulary-example,
+.vocabulary-set-word>p,
+.vocabulary-flashcard-top span,
+.vocabulary-flashcard-side em {
+  font-size:11px;
+}
+
+/* Main content text */
+.vocabulary-detail-back,
+.vocabulary-selection-toolbar strong,
+.vocabulary-word-selection-toolbar strong,
+.vocabulary-field span,
+.vocabulary-dialog-field span,
+.vocabulary-word-heading span,
+.vocabulary-meaning,
+.vocabulary-set-word>strong,
+.vocabulary-practice-grid p,
+.vocabulary-practice-grid i {
+  font-size:11px;
+}
+
+/* Buttons / select controls */
+.vocabulary-set-detail-actions button,
+.vocabulary-selection-toolbar button,
+.vocabulary-word-selection-toolbar button,
+.vocabulary-word-selection-toolbar select,
+.vocabulary-drop-targets button,
+.vocabulary-icon-button,
+.vocabulary-text-button,
+.vocabulary-context-menu button {
+  font-size:11px;
+  min-height:36px;
+}
+
+.vocabulary-set-detail-actions button {
+  min-height:42px;
+  padding:0 15px;
+}
+
+.vocabulary-detail-menu {
+  width:40px;
+  height:40px;
+  font-size:19px;
+}
+
+/* Word Set detail title block */
+.vocabulary-set-detail-head {
+  padding:26px;
+}
+.vocabulary-set-title-row {
+  gap:16px;
+  margin-top:22px;
+}
+.vocabulary-folder-mark {
+  width:9px;
+  height:54px;
+}
+.vocabulary-set-title-row h2 {
+  font-size:40px;
+}
+.vocabulary-set-detail-actions {
+  gap:9px;
+  margin-top:22px;
+}
+
+/* Empty state */
+.vocabulary-folder-empty {
+  gap:11px;
+}
+.vocabulary-folder-empty h2 {
+  font-size:28px;
+}
+.vocabulary-folder-empty p {
+  font-size:12px;
+  line-height:1.6;
+}
+.vocabulary-folder-empty button {
+  min-height:42px;
+  padding:0 16px;
+  font-size:11px;
+}
+
+/* Word cards */
+.vocabulary-word-card {
+  padding:17px;
+}
+.vocabulary-word-heading h3 {
+  font-size:16px;
+}
+.vocabulary-set-word {
+  min-height:142px;
+  padding:18px;
+}
+.vocabulary-set-word>span {
+  font-size:21px;
+}
+
+/* Form / toolbar readability */
+.vocabulary-toolbar input,
+.vocabulary-toolbar select,
+.vocabulary-field input,
+.vocabulary-dialog-field input,
+.vocabulary-plan-fields input,
+.vocabulary-add-panel>input {
+  min-height:44px;
+  font-size:12px;
+}
+.vocabulary-panel-heading h2,
+.vocabulary-flashcard-top h2,
+.vocabulary-flashcard-tools h3 {
+  font-size:21px;
+}
+
+/* Flashcards / practice / progress */
+.vocabulary-flashcard-side small {
+  font-size:10px;
+}
+.vocabulary-flashcard-side p {
+  font-size:13px;
+}
+.vocabulary-practice-grid>button,
+.vocabulary-progress-grid>article {
+  padding:24px;
+}
+.vocabulary-practice-grid>button span {
+  font-size:11px;
+}
+.vocabulary-practice-grid h2 {
+  font-size:23px;
+}
+.vocabulary-progress-grid>article strong {
+  font-size:40px;
+}
+
+/* Dialog copy */
+.vocabulary-plan-head h2 {
+  font-size:28px;
+}
+.vocabulary-plan-head p {
+  font-size:11px;
+}
+
+@media(max-width:620px){
+  .vocabulary-set-title-row h2 {font-size:34px}
+  .vocabulary-set-detail-head {padding:21px}
+  .vocabulary-practice-grid>button,
+  .vocabulary-progress-grid>article {padding:20px}
+}
