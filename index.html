@@ -408,13 +408,115 @@
           </div>
 
           <div class="vocabulary-view" id="vocabularyFlashcardsView" data-vocabulary-panel="flashcards">
-            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">ACTIVE RECALL</span><h1>Flashcards</h1><p>Củng cố khả năng truy hồi chủ động theo cả hai chiều: từ và nghĩa.</p></div></div>
-            <div class="vocabulary-flashcard-view">
-              <article class="vocabulary-panel vocabulary-flashcard-panel"><div class="vocabulary-flashcard-top"><h2>Word Bank Review</h2><span id="vocabularyCardCounter">0 / 0</span></div><div class="vocabulary-flashcard-stage" id="vocabularyFlashcardStage"></div><div class="vocabulary-flashcard-actions"><button class="btn" type="button" data-vocabulary-card-action="previous">← Thẻ trước</button><button class="btn accent" type="button" data-vocabulary-card-action="speak">▶ Nghe từ</button><button class="btn" type="button" data-vocabulary-card-action="next">Thẻ tiếp →</button></div></article>
-              <aside class="vocabulary-panel vocabulary-flashcard-tools"><h3>Review Session</h3><p id="flashcardCount">Chưa có thẻ</p><button class="btn" type="button" data-vocabulary-card-action="shuffle">Trộn thứ tự thẻ</button><button class="btn" type="button" data-vocabulary-view="word-bank">Mở Word Bank</button></aside>
-            </div>
+            <div class="vocabulary-page-heading compact vocabulary-flashcards-heading"><div><span class="vocabulary-eyebrow">ACTIVE RECALL</span><h1>Flashcards</h1><p>Chọn nguồn từ, mục tiêu và cách luyện phù hợp cho từng phiên học.</p></div></div>
+
+            <section class="vocabulary-fc-shell" id="vocabularyFlashcardsHome">
+              <div class="vocabulary-fc-home-hero">
+                <div>
+                  <span class="vocabulary-fc-kicker">KIWI STUDY</span>
+                  <h2 id="vocabularyFlashcardsGreeting">Good evening 🌙</h2>
+                  <p>A little practice today?</p>
+                </div>
+                <span class="vocabulary-fc-doodle" aria-hidden="true">🌱</span>
+              </div>
+
+              <article class="vocabulary-fc-today">
+                <div class="vocabulary-fc-today-icon" aria-hidden="true">🗓️</div>
+                <div><span>TODAY'S REVIEW</span><h3><b id="vocabularyTodayReviewCount">0</b> words are ready</h3></div>
+                <button type="button" data-fc-start-today>Start Review <span>→</span></button>
+              </article>
+
+              <div class="vocabulary-fc-section-head"><div><h3>Study your way</h3><p>Choose how you want to practice.</p></div></div>
+              <div class="vocabulary-fc-source-grid">
+                <button type="button" data-fc-source="word-set"><span>📕</span><strong>Word Set</strong><small>Study from your own sets</small><i>›</i></button>
+                <button type="button" data-fc-source="topic"><span>🌿</span><strong>Topic</strong><small>Explore by topic</small><i>›</i></button>
+                <button type="button" data-fc-source="word-bank"><span>📘</span><strong>Word Bank</strong><small>Practice any saved words</small><i>›</i></button>
+              </div>
+
+              <div class="vocabulary-fc-section-head vocabulary-fc-recipe-head"><div><h3>Your practice recipes</h3><p>One tap to repeat a favorite routine.</p></div><button type="button" data-fc-open-setup>New recipe +</button></div>
+              <div class="vocabulary-fc-recipes" id="vocabularyFlashcardRecipes"></div>
+
+              <div class="vocabulary-fc-recent hidden" id="vocabularyFlashcardRecent"></div>
+            </section>
+
+            <section class="vocabulary-fc-shell hidden" id="vocabularyFlashcardsSetup">
+              <div class="vocabulary-fc-setup-head">
+                <button class="vocabulary-fc-back" type="button" data-fc-home aria-label="Quay lại">‹</button>
+                <div><span class="vocabulary-fc-kicker">SET UP SESSION</span><h2>Set Up Flashcards</h2></div>
+              </div>
+
+              <article class="vocabulary-fc-source-card">
+                <span id="vocabularyFlashcardSourceIcon">📘</span>
+                <div><strong id="vocabularyFlashcardSourceName">Word Bank</strong><small id="vocabularyFlashcardSourceCount">0 words</small></div>
+                <select id="vocabularyFlashcardSourceSelect" aria-label="Chọn nguồn từ"></select>
+              </article>
+
+              <div class="vocabulary-fc-config-block">
+                <div class="vocabulary-fc-config-title"><h3>Focus</h3><p>Which words do you want to practice?</p></div>
+                <div class="vocabulary-fc-choice-grid vocabulary-fc-focus-grid" id="vocabularyFlashcardFocusChoices"></div>
+              </div>
+
+              <div class="vocabulary-fc-config-block">
+                <div class="vocabulary-fc-config-title"><h3>Practice mode</h3><p>How do you want to practice?</p></div>
+                <div class="vocabulary-fc-choice-grid vocabulary-fc-mode-grid">
+                  <button type="button" data-fc-mode="flip"><span>▱</span><b>Flip</b></button>
+                  <button type="button" data-fc-mode="listen"><span>🔊</span><b>Listen</b></button>
+                  <button type="button" data-fc-mode="spell"><span>Aa</span><b>Spell</b></button>
+                  <button type="button" data-fc-mode="speak"><span>🎙</span><b>Speak</b></button>
+                  <button type="button" data-fc-mode="context"><span>✎</span><b>Context</b></button>
+                  <button type="button" data-fc-mode="mixed"><span>⤨</span><b>Mixed</b></button>
+                </div>
+              </div>
+
+              <div class="vocabulary-fc-config-block">
+                <div class="vocabulary-fc-config-title"><h3>Session size</h3><p>How many words in this session?</p></div>
+                <div class="vocabulary-fc-size-grid">
+                  <button type="button" data-fc-size="5">5</button>
+                  <button type="button" data-fc-size="10">10</button>
+                  <button type="button" data-fc-size="20">20</button>
+                  <button type="button" data-fc-size="all">All</button>
+                </div>
+              </div>
+
+              <div class="vocabulary-fc-setup-actions">
+                <button class="vocabulary-fc-save-recipe" type="button" data-fc-save-recipe>Save as recipe</button>
+                <button class="vocabulary-fc-primary" type="button" data-fc-start>Start Session <span>→</span></button>
+              </div>
+            </section>
+
+            <section class="vocabulary-fc-shell hidden" id="vocabularyFlashcardsSession">
+              <div class="vocabulary-fc-session-top">
+                <button class="vocabulary-fc-close" type="button" data-fc-exit aria-label="Thoát phiên học">×</button>
+                <div class="vocabulary-fc-session-progress"><strong id="vocabularyCardCounter">0 / 0</strong><div><i id="vocabularyFlashcardProgress"></i></div></div>
+                <span class="vocabulary-fc-mode-pill" id="vocabularyFlashcardModeLabel">Flip</span>
+              </div>
+
+              <div class="vocabulary-fc-task" id="vocabularyFlashcardStage"></div>
+
+              <div class="vocabulary-fc-ratings" id="vocabularyFlashcardRatings">
+                <button type="button" data-fc-rating="again"><span>☹</span><b>Again</b></button>
+                <button type="button" data-fc-rating="hard"><span>😐</span><b>Hard</b></button>
+                <button type="button" data-fc-rating="good"><span>🙂</span><b>Good</b></button>
+                <button type="button" data-fc-rating="easy"><span>😊</span><b>Easy</b></button>
+              </div>
+            </section>
+
+            <section class="vocabulary-fc-shell hidden" id="vocabularyFlashcardsComplete">
+              <div class="vocabulary-fc-complete-art" aria-hidden="true">🎉</div>
+              <span class="vocabulary-fc-kicker">SESSION COMPLETE</span>
+              <h2>Session complete!</h2>
+              <p id="vocabularyFlashcardCompleteCopy">You practiced 0 words.</p>
+              <div class="vocabulary-fc-results">
+                <article><span>🙂</span><strong id="vocabularyResultGood">0</strong><small>remembered well</small></article>
+                <article><span>😐</span><strong id="vocabularyResultHard">0</strong><small>difficult</small></article>
+                <article><span>☹</span><strong id="vocabularyResultAgain">0</strong><small>needs another round</small></article>
+              </div>
+              <button class="vocabulary-fc-primary" type="button" data-fc-review-difficult>Review difficult words <span>→</span></button>
+              <button class="vocabulary-fc-done" type="button" data-fc-home>Done</button>
+              <blockquote>“Progress looks good on you.”<small>— KIWI</small></blockquote>
+            </section>
           </div>
-    
+
           <div class="vocabulary-view" id="vocabularyPracticeView" data-vocabulary-panel="practice">
             <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PRACTICE</span><h1>Practice</h1><p>Phát triển khả năng vận dụng từ vựng chính xác trong nói và viết.</p></div></div>
             <div class="vocabulary-practice-grid">
