@@ -2,6 +2,7 @@ let vocabularySets=[];
 let vocabularyOpenSetId="";
 let vocabularyPlanSetId="";
 let vocabularyContextSetId="";
+let vocabularyEditingSetId="";
 let vocabularySelectedSetIds=new Set();
 let vocabularySelectedWordIds=new Set();
 let vocabularyCalendarFilter="all";
@@ -95,10 +96,10 @@ function vocabularyRenderSetDetail(id){
 function vocabularyRenderMoveTargets(){const target=vocabularyElement("#vocabularyMoveTarget");const dropTargets=vocabularyElement("#vocabularySetDropTargets");const options=vocabularySets.filter(set=>set.id!==vocabularyOpenSetId);if(target)target.innerHTML=options.length?options.map(set=>`<option value="${set.id}">${vocabularyEscape(set.name)}</option>`).join(""):'<option value="">Không có Word Set khác</option>';if(dropTargets)dropTargets.innerHTML=options.length?'<span>Kéo từ đã chọn vào:</span>'+options.map(set=>`<button type="button" data-word-drop-set="${set.id}" style="--drop-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">${vocabularyEscape(set.name)}</button>`).join(""):''}
 function vocabularyUpdateWordSelectionBar(){const bar=vocabularyElement("#vocabularyWordSelectionToolbar");bar?.classList.toggle("hidden",!vocabularySelectedWordIds.size);const count=vocabularyElement("#vocabularyWordSelectionCount");if(count)count.textContent=vocabularySelectedWordIds.size+" từ đã chọn"}
 
-function vocabularyOpenSetModal(){vocabularyElement("#vocabularySetForm")?.reset();vocabularyElement("#vocabularySetModal")?.classList.remove("hidden");vocabularyElement("#vocabularySetName")?.focus()}
+function vocabularyOpenSetModal(id=""){const form=vocabularyElement("#vocabularySetForm");form?.reset();vocabularyEditingSetId=id;const set=vocabularyGetSet(id);vocabularyElement("#vocabularySetModalTitle").textContent=set?"Chỉnh sửa Word Set":"Tạo Word Set";vocabularyElement("#vocabularySetName").value=set?.name||"";if(set){const color=document.querySelector(`input[name="setColor"][value="${set.color}"]`);if(color)color.checked=true}vocabularyElement("#vocabularySetModal")?.classList.remove("hidden");vocabularyElement("#vocabularySetName")?.focus()}
 function vocabularyCloseModal(id){vocabularyElement("#"+id)?.classList.add("hidden")}
 
-async function vocabularyCreateSet(event){event.preventDefault();const name=vocabularyElement("#vocabularySetName").value.trim();if(!name)return;const color=document.querySelector('input[name="setColor"]:checked')?.value||"strawberry";const now=Date.now();await saveVocabularySet({id:createVocabularySetId(),name,color,wordIds:[],createdAt:now,updatedAt:now});vocabularyCloseModal("vocabularySetModal");await vocabularyRefresh()}
+async function vocabularyCreateSet(event){event.preventDefault();const name=vocabularyElement("#vocabularySetName").value.trim();if(!name)return;const color=document.querySelector('input[name="setColor"]:checked')?.value||"strawberry";const now=Date.now();const existing=vocabularyGetSet(vocabularyEditingSetId);await saveVocabularySet(existing?{...existing,name,color,updatedAt:now}:{id:createVocabularySetId(),name,color,wordIds:[],createdAt:now,updatedAt:now});vocabularyEditingSetId="";vocabularyCloseModal("vocabularySetModal");await vocabularyRefresh()}
 
 function vocabularyOpenContextMenu(id,x,y){vocabularyContextSetId=id;const menu=vocabularyElement("#vocabularySetContextMenu");menu.style.left=Math.min(x,window.innerWidth-210)+"px";menu.style.top=Math.min(y,window.innerHeight-250)+"px";menu.classList.remove("hidden")}
 function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden")}
@@ -110,7 +111,7 @@ async function vocabularyDeleteSets(ids){
 
 async function vocabularyCycleSetColor(ids){const names=Object.keys(vocabularyPastels);await Promise.all(ids.map(async id=>{const set=vocabularyGetSet(id);if(!set)return;set.color=names[(names.indexOf(set.color)+1)%names.length];set.updatedAt=Date.now();await saveVocabularySet(set)}));await vocabularyRefresh()}
 
-async function vocabularyRenameSet(id){const set=vocabularyGetSet(id);if(!set)return;const name=window.prompt("Tên Word Set",set.name)?.trim();if(!name||name===set.name)return;set.name=name;set.updatedAt=Date.now();await saveVocabularySet(set);await vocabularyRefresh()}
+function vocabularyRenameSet(id){vocabularyOpenSetModal(id)}
 
 function vocabularyOpenAddWords(){vocabularyElement("#vocabularyAddWordsModal")?.classList.remove("hidden");vocabularyElement("#vocabularyAddOptions")?.classList.remove("hidden");vocabularyElement("#vocabularyBankPicker")?.classList.add("hidden");vocabularyElement("#vocabularyManualWordForm")?.classList.add("hidden")}
 function vocabularyShowAddMode(mode){vocabularyElement("#vocabularyAddOptions")?.classList.add("hidden");vocabularyElement("#vocabularyBankPicker")?.classList.toggle("hidden",mode!=="bank");vocabularyElement("#vocabularyManualWordForm")?.classList.toggle("hidden",mode!=="manual");if(mode==="bank")vocabularyRenderBankPicker()}
@@ -133,7 +134,7 @@ vocabularyBuildSessions=function(values){const set=vocabularyGetSet(vocabularyPl
 vocabularyUpdatePlanSummary=function(){if(!vocabularyPlanSetId)return;const values=vocabularyPlanValues();const summary=vocabularyElement("#vocabularyPlanSummary");if(!values.weekdays.length){summary.textContent="Chọn ít nhất một ngày học để tiếp tục.";return}const sessions=vocabularyBuildSessions(values);const last=sessions.at(-1);summary.textContent=`${sessions.length} buổi học · ${values.pace} từ mới mỗi buổi${last?` · hoàn thành ${vocabularyParseDate(last.date).toLocaleDateString("vi-VN")}`:""}`};
 vocabularySubmitPlan=async function(event){event.preventDefault();const set=vocabularyGetSet(vocabularyPlanSetId);if(!set)return;const values=vocabularyPlanValues();if(!values.weekdays.length){vocabularyUpdatePlanSummary();return}set.plan={mode:vocabularyPlanMode,pace:values.pace,weekdays:values.weekdays,sessions:vocabularyBuildSessions(values),learned:set.plan?.learned||0,status:"active",createdAt:Date.now()};set.updatedAt=Date.now();await saveVocabularySet(set);vocabularyClosePlan();await vocabularyRefresh()};
 
-function vocabularyHandleContextAction(action){const id=vocabularyContextSetId;vocabularyCloseContextMenu();if(action==="open")vocabularyOpenSet(id);if(action==="plan")vocabularyOpenPlanForSet(id);if(action==="rename")vocabularyRenameSet(id);if(action==="color")vocabularyCycleSetColor([id]);if(action==="delete")vocabularyDeleteSets([id])}
+function vocabularyHandleContextAction(action){const id=vocabularyContextSetId;vocabularyCloseContextMenu();if(action==="open")vocabularyOpenSet(id);if(action==="plan")vocabularyOpenPlanForSet(id);if(action==="rename"||action==="color")vocabularyOpenSetModal(id);if(action==="delete")vocabularyDeleteSets([id])}
 
 function vocabularyBindSetEvents(){
   vocabularyElement("#openCreateVocabularySet")?.addEventListener("click",vocabularyOpenSetModal);vocabularyElement("#vocabularySetForm")?.addEventListener("submit",vocabularyCreateSet);vocabularyElement("#closeVocabularySetDetail")?.addEventListener("click",vocabularyCloseSet);vocabularyElement("#openAddWordsMenu")?.addEventListener("click",vocabularyOpenAddWords);vocabularyElement("#openSetPlan")?.addEventListener("click",()=>vocabularyOpenPlanForSet(vocabularyOpenSetId));vocabularyElement("#vocabularySetDetailMenu")?.addEventListener("click",event=>vocabularyOpenContextMenu(vocabularyOpenSetId,event.clientX,event.clientY));
