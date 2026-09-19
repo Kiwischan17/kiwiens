@@ -313,11 +313,43 @@
   background:linear-gradient(90deg,transparent,rgba(217,100,123,.28),transparent);content:"";
 }
 
+body:has(#screenVocabulary.active) .site-footer {
+  position:relative;
+  border-top:0;
+  background:transparent;
+  color:rgba(99,108,126,.68);
+}
+body:has(#screenVocabulary.active) .site-footer::before {
+  position:absolute;
+  top:0;
+  right:7%;
+  left:calc(220px + 7%);
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(202,184,177,.28),transparent);
+  content:"";
+}
+body:has(#screenVocabulary.active) .site-footer span:first-child {
+  color:rgba(61,76,101,.72);
+}
+
+
 .vocabulary-lab-shell {grid-template-columns:220px minmax(0,1fr);min-width:0;min-height:100dvh;overflow-x:clip}
 .vocabulary-sidebar {
   top:0;height:100dvh;padding:30px 18px 22px;
-  border-right:1px solid rgba(205,190,181,.34);background:rgba(255,253,250,.8);
-  box-shadow:14px 0 40px rgba(52,44,44,.035);backdrop-filter:blur(22px);
+  border-right:0;
+  background:linear-gradient(180deg,rgba(255,253,250,.94) 0%,rgba(255,253,250,.86) 66%,rgba(255,253,250,.48) 88%,transparent 100%);
+  box-shadow:12px 0 34px rgba(52,44,44,.025);
+  backdrop-filter:blur(18px);
+}
+.vocabulary-sidebar::after {
+  position:absolute;
+  top:24px;
+  right:0;
+  bottom:46px;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(205,190,181,.34) 14%,rgba(205,190,181,.22) 76%,transparent);
+  content:"";
+  pointer-events:none;
 }
 .vocabulary-sidebar-head {align-items:flex-start;gap:10px;padding:0 5px 25px;border-color:var(--vl-line)}
 .vocabulary-home-link {width:34px;height:34px;flex:0 0 34px;border-color:var(--vl-line);border-radius:11px;background:rgba(255,255,255,.55);box-shadow:var(--vl-shadow-sm);transition:.2s ease}
