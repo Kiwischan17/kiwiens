@@ -1390,3 +1390,55 @@
     bottom:20px;
   }
 }
+
+
+/* V4.9 — plain Word Set title + minimal empty state */
+#vocabularyWordSetsView.set-open .vocabulary-set-detail-head {
+  padding:0 0 14px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+#vocabularyWordSetsView.set-open .vocabulary-set-detail-head::before,
+#vocabularyWordSetsView.set-open .vocabulary-set-detail-head::after {
+  display:none !important;
+  content:none !important;
+}
+#vocabularyWordSetsView.set-open .vocabulary-set-title-row {
+  margin-top:16px;
+}
+#vocabularyWordSetsView.set-open .vocabulary-set-detail-head {
+  border-bottom:0 !important;
+}
+#vocabularyWordSetsView.set-open .vocabulary-set-detail-head > * {
+  border-bottom:0 !important;
+}
+#vocabularyWordSetsView.set-open .vocabulary-drop-targets {
+  display:none;
+}
+
+.vocabulary-set-word-grid:has(.vocabulary-set-empty-simple) {
+  grid-template-columns:minmax(0,1fr);
+  min-height:170px;
+  padding:18px 0 0;
+}
+.vocabulary-set-empty-simple {
+  display:grid;
+  min-height:150px;
+  place-items:center;
+  width:100%;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  text-align:center;
+}
+.vocabulary-set-empty-simple h2 {
+  margin:0;
+  color:#6d7a8d;
+  font:600 16px/1.35 var(--vl-sans);
+  letter-spacing:0;
+}
