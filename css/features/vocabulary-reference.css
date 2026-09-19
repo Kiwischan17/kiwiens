@@ -28,13 +28,23 @@
 }
 
 /* shell */
-.vocabulary-lab-shell {grid-template-columns:188px minmax(0,1fr)}
+.vocabulary-lab-shell {grid-template-columns:220px minmax(0,1fr);min-width:0;overflow-x:clip}
 .vocabulary-sidebar {
   padding:30px 18px 22px;
-  border-right:1px solid rgba(22,43,75,.075);
-  background:rgba(255,255,255,.72);
-  box-shadow:10px 0 36px rgba(29,39,52,.028);
-  backdrop-filter:blur(24px) saturate(120%);
+  border-right:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,253,250,.72) 66%,rgba(255,253,250,.3) 88%,transparent 100%);
+  box-shadow:10px 0 34px rgba(29,39,52,.02);
+  backdrop-filter:blur(20px) saturate(112%);
+}
+.vocabulary-sidebar::after {
+  position:absolute;
+  top:24px;
+  right:0;
+  bottom:46px;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(22,43,75,.09) 14%,rgba(22,43,75,.055) 76%,transparent);
+  content:"";
+  pointer-events:none;
 }
 .vocabulary-sidebar-head {
   padding:0 4px 25px;
@@ -55,22 +65,14 @@
 .vocabulary-nav-item span {display:grid;width:25px;height:25px;place-items:center;color:#5c7393}
 .vocabulary-nav-item span svg {width:19px;height:19px;stroke-width:1.7}
 .vocabulary-nav-item b {font-size:12px;font-weight:700}
-.vocabulary-nav-item:hover {background:rgba(250,233,237,.7);color:#a9435a;transform:translateX(2px)}
+.vocabulary-nav-item:hover {background:rgba(250,233,237,.7);color:#a9435a;transform:none}
 .vocabulary-nav-item.active {
   background:linear-gradient(100deg,rgba(249,221,228,.9),rgba(250,235,235,.86));
   color:#aa3e58;
   box-shadow:0 8px 18px rgba(201,75,104,.055),inset 0 1px 0 #fff;
 }
 .vocabulary-nav-item.active::before {top:11px;bottom:11px;width:3px;background:#dc6680}
-.vocabulary-sidebar-summary {
-  padding:17px 15px 16px;border:0;border-radius:17px;
-  background:linear-gradient(145deg,#fbf0ed 0%,#fff9f5 100%);
-  box-shadow:0 10px 28px rgba(34,45,62,.045),inset 0 0 0 1px rgba(213,183,181,.22);
-}
-.vocabulary-sidebar-summary strong {color:var(--vl-ink);font-size:24px}
-.vocabulary-sidebar-summary p {line-height:1.55}
-
-.vocabulary-content {padding:0 34px 72px}
+.vocabulary-content {min-width:0;padding:0 36px 72px}
 .vocabulary-topbar {top:25px;right:34px}
 .vocabulary-set-picker span {font-size:9px;color:#748197}
 .vocabulary-set-picker select {
@@ -78,8 +80,28 @@
   background:rgba(255,255,255,.72);box-shadow:0 7px 18px rgba(22,40,64,.04);
 }
 
+body:has(#screenVocabulary.app-screen.active) .site-footer {
+  position:relative;
+  border-top:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:rgba(99,108,126,.64);
+}
+body:has(#screenVocabulary.app-screen.active) .site-footer::before {
+  position:absolute;
+  top:0;
+  right:7%;
+  left:calc(220px + 7%);
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(22,43,75,.1),transparent);
+  content:"";
+}
+body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
+  color:rgba(61,76,101,.7);
+}
+
 /* editorial page heading */
-.vocabulary-view {max-width:1400px}
+.vocabulary-view {width:100%;min-width:0;max-width:1320px}
 .vocabulary-page-heading {padding:38px 0 28px;align-items:flex-end}
 .vocabulary-page-heading.compact {padding-bottom:28px}
 .vocabulary-eyebrow {
