@@ -396,7 +396,7 @@
                 <div class="vocabulary-set-title-row"><span class="vocabulary-folder-mark" id="vocabularySetDetailMark"></span><div><span>WORD SET</span><h2 id="vocabularySetDetailName"></h2><p id="vocabularySetDetailMeta"></p></div></div>
                 <div class="vocabulary-drop-targets" id="vocabularySetDropTargets"></div>
               </div>
-              <div class="vocabulary-set-word-grid" id="vocabularySetWordGrid"></div>
+              <div class="vocabulary-set-word-grid" id="vocabularySetWordGrid"><div class="vocabulary-lasso vocabulary-word-lasso" id="vocabularyWordLasso"></div></div>
 
               <div class="vocabulary-add-fab" id="vocabularyAddFab">
                 <div class="vocabulary-add-fab-menu hidden" id="vocabularyAddFabMenu" role="menu" aria-label="Thêm từ">
@@ -583,8 +583,9 @@
       <div class="vocabulary-context-menu hidden" id="vocabularyWordContextMenu" role="menu">
         <button type="button" data-word-menu-action="move">Di chuyển</button>
         <div class="vocabulary-word-context-targets hidden" id="vocabularyWordContextTargets"></div>
-        <button type="button" data-word-menu-action="bank">Mở trong Word Bank</button>
-        <button type="button" data-word-menu-action="remove" class="danger">Xóa khỏi bộ</button>
+        <button type="button" data-word-menu-action="bank" data-single-word-action>Mở trong Word Bank</button>
+        <button type="button" data-word-menu-action="remove" class="danger" id="vocabularyWordContextRemove">Xóa khỏi bộ</button>
+        <button type="button" data-word-menu-action="clear">Bỏ chọn</button>
       </div>
 
       <div class="vocabulary-plan-overlay hidden" id="vocabularyPlanOverlay" role="dialog" aria-modal="true" aria-labelledby="vocabularyPlanTitle">
