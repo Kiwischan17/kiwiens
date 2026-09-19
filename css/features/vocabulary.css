@@ -1409,7 +1409,7 @@
   position:relative;
   width:min(580px,calc(100vw - 32px));
   padding:26px;
-  border:1px solid rgba(226,207,201,.72);
+  border:0;
   border-radius:22px;
   background:
     radial-gradient(circle at 100% 0,rgba(243,201,209,.16),transparent 30%),
@@ -1430,11 +1430,11 @@
   height:32px;
   place-items:center;
   padding:0;
-  border:1px solid rgba(221,207,201,.72);
-  border-radius:50%;
-  background:rgba(255,253,250,.82);
-  color:#7a7180;
-  box-shadow:0 5px 14px rgba(48,42,45,.05);
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#8a8090;
+  box-shadow:none;
   transition:transform .18s ease,background-color .18s ease,color .18s ease;
 }
 .vocabulary-add-direct-close svg{
@@ -1446,9 +1446,9 @@
   stroke-linecap:round;
 }
 .vocabulary-add-direct-close:hover{
-  background:#f8e8eb;
+  background:rgba(224,112,135,.08);
   color:#ae5064;
-  transform:rotate(4deg);
+  transform:rotate(3deg);
 }
 .vocabulary-add-direct-dialog .vocabulary-add-panel{
   gap:14px;
@@ -1460,7 +1460,7 @@
   padding:0 44px 14px 0;
   overflow:visible!important;
   border:0!important;
-  border-bottom:1px solid rgba(226,216,210,.76)!important;
+  border-bottom:0!important;
   border-radius:0!important;
 }
 .vocabulary-add-mode-head h2{
@@ -1517,29 +1517,32 @@
 .vocabulary-add-panel>.vocabulary-bank-picker-list{
   display:grid;
   max-height:310px;
-  gap:7px;
-  padding:2px;
+  gap:0;
+  padding:4px 11px;
   overflow:auto;
   border:0;
-  border-radius:0;
-  background:transparent;
+  border-radius:15px;
+  background:rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
 }
 .vocabulary-bank-picker-list label{
   display:grid!important;
   grid-template-columns:22px minmax(0,1fr) auto;
   gap:11px!important;
   align-items:center!important;
-  padding:11px 12px!important;
-  border:1px solid rgba(228,217,211,.78)!important;
-  border-radius:12px;
-  background:rgba(255,255,255,.66);
+  padding:12px 3px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(228,217,211,.64)!important;
+  border-radius:0;
+  background:transparent;
   cursor:pointer;
   transition:transform .16s ease,border-color .16s ease,background-color .16s ease;
 }
+.vocabulary-bank-picker-list label:last-of-type{border-bottom:0!important}
 .vocabulary-bank-picker-list label:hover{
-  border-color:rgba(214,139,155,.5)!important;
-  background:#fffafa;
-  transform:translateY(-1px);
+  border-color:rgba(228,217,211,.64)!important;
+  background:linear-gradient(90deg,rgba(248,229,233,.42),transparent);
+  transform:translateX(2px);
 }
 .vocabulary-bank-picker-list input{
   position:absolute;
@@ -1599,10 +1602,10 @@
 }
 .vocabulary-bank-picker .vocabulary-picker-empty{
   margin:0;
-  padding:44px 20px;
-  border:1px dashed rgba(216,190,194,.72);
-  border-radius:14px;
-  background:rgba(253,247,246,.72);
+  padding:46px 20px;
+  border:0;
+  border-radius:0;
+  background:transparent;
   color:#7d8491;
   font-size:10px;
 }
