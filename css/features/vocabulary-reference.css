@@ -2400,3 +2400,19 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-context-menu-summary.hidden{
   display:none!important;
 }
+
+
+/* Lasso selection: one lightweight overlay shared by all Word Set selection flows. */
+#vocabularyFolderGrid{
+  touch-action:pan-y;
+}
+#vocabularySetLasso{
+  position:absolute;
+  z-index:20;
+  display:none;
+  pointer-events:none;
+  border:1px solid rgba(218,92,119,.58);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(247,183,198,.22),rgba(209,197,244,.18));
+  box-shadow:0 8px 24px rgba(53,64,84,.08);
+}
