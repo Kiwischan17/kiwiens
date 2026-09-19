@@ -281,12 +281,12 @@
           </div>
     
           <nav class="vocabulary-navigation">
-            <button class="vocabulary-nav-item active" type="button" data-vocabulary-view="calendar"><span aria-hidden="true">◫</span><b>Lịch học</b></button>
+            <button class="vocabulary-nav-item active" type="button" data-vocabulary-view="calendar"><span aria-hidden="true">◫</span><b>Calendar</b></button>
             <button class="vocabulary-nav-item" type="button" data-vocabulary-view="word-bank"><span aria-hidden="true">Aa</span><b>Word Bank</b></button>
             <button class="vocabulary-nav-item" type="button" data-vocabulary-view="word-sets"><span aria-hidden="true">▱</span><b>Word Sets</b></button>
             <button class="vocabulary-nav-item" type="button" data-vocabulary-view="flashcards"><span aria-hidden="true">◇</span><b>Flashcards</b></button>
-            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="practice"><span aria-hidden="true">✦</span><b>Luyện tập</b></button>
-            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="progress"><span aria-hidden="true">↗</span><b>Tiến độ</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="practice"><span aria-hidden="true">✦</span><b>Practice</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="progress"><span aria-hidden="true">↗</span><b>Progress</b></button>
           </nav>
     
           <div class="vocabulary-sidebar-summary">
@@ -299,13 +299,13 @@
         <main class="vocabulary-content">
           <header class="vocabulary-topbar">
             <button class="vocabulary-menu-button" id="vocabularyMenuButton" type="button" aria-label="Mở điều hướng" aria-expanded="false">☰</button>
-            <div class="vocabulary-breadcrumb"><span>Vocabulary Lab</span><i>/</i><b id="vocabularyCurrentViewLabel">Lịch học</b></div>
+            <div class="vocabulary-breadcrumb"><span>Vocabulary Lab</span><i>/</i><b id="vocabularyCurrentViewLabel">Calendar</b></div>
             <label class="vocabulary-set-picker"><span>Hiển thị trên lịch</span><select id="vocabularyActiveSet"><option value="all">Tất cả kế hoạch</option></select></label>
           </header>
     
           <div class="vocabulary-view active" id="vocabularyCalendarView" data-vocabulary-panel="calendar">
             <div class="vocabulary-page-heading">
-              <div><span class="vocabulary-eyebrow">LEARNING PLAN</span><h1>Kế hoạch học từ vựng</h1><p>Chủ động phân bổ từ mới và duy trì lịch ôn tập thích ứng theo tiến độ ghi nhớ.</p></div>
+              <div><span class="vocabulary-eyebrow">LEARNING PLAN</span><h1>Learning Calendar</h1><p>Chủ động phân bổ từ mới và duy trì lịch ôn tập thích ứng theo tiến độ ghi nhớ.</p></div>
             </div>
     
             <div class="vocabulary-calendar-layout">
@@ -320,7 +320,7 @@
     
               <aside class="vocabulary-day-card">
                 <div class="vocabulary-day-heading"><div><span id="vocabularySelectedDayLabel">Hôm nay</span><h2 id="vocabularySelectedDate"></h2></div><span class="vocabulary-today-badge" id="vocabularyTodayBadge">Hôm nay</span></div>
-                <div class="vocabulary-session-meta"><h3>Nhiệm vụ trong ngày</h3><span>Tổng thời gian: <b id="vocabularyTotalTime">0 phút</b></span></div>
+                <div class="vocabulary-session-meta"><h3>Today's Session</h3><span>Tổng thời gian: <b id="vocabularyTotalTime">0 phút</b></span></div>
                 <div class="vocabulary-session-list" id="vocabularySessionList"></div>
                 <div class="vocabulary-set-progress" id="vocabularyCalendarPlanSummary"><div><strong>Kế hoạch đang hoạt động</strong><span id="vocabularyCalendarPlanCount">0 kế hoạch</span></div><p>Lịch học sẽ xuất hiện sau khi thiết lập kế hoạch trong Word Set.</p></div>
                 <button class="vocabulary-start-session" id="vocabularyStartSession" type="button">▶ Bắt đầu buổi học <span>→</span></button>
@@ -328,7 +328,7 @@
             </div>
     
             <section class="vocabulary-week-overview">
-              <div><h2 id="vocabularyWeekTitle">Tổng quan tuần</h2><p>Khối lượng dự kiến có thể thay đổi theo kết quả ôn tập.</p></div>
+              <div><h2 id="vocabularyWeekTitle">Weekly Overview</h2><p>Khối lượng dự kiến có thể thay đổi theo kết quả ôn tập.</p></div>
               <div class="vocabulary-week-bars" id="vocabularyWeekBars"></div>
             </section>
           </div>
@@ -337,7 +337,7 @@
             <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PERSONAL DICTIONARY</span><h1>Word Bank</h1><p>Lưu từ vựng cùng nghĩa, ngữ cảnh và chủ đề để hỗ trợ quá trình ghi nhớ dài hạn.</p></div></div>
             <div class="vocabulary-word-bank">
               <article class="vocabulary-panel vocabulary-form-panel">
-                <div class="vocabulary-panel-heading"><h2>Thêm từ mới</h2><p>Từ và nghĩa là hai thông tin bắt buộc.</p></div>
+                <div class="vocabulary-panel-heading"><h2>Add a New Word</h2><p>Từ và nghĩa là hai thông tin bắt buộc.</p></div>
                 <form class="vocabulary-form" id="vocabularyForm">
                   <label class="vocabulary-field"><span>Từ tiếng Anh *</span><input id="vocabularyWord" type="text" autocomplete="off" placeholder="Ví dụ: accomplish" required></label>
                   <label class="vocabulary-field"><span>Nghĩa tiếng Việt *</span><input id="vocabularyMeaning" type="text" autocomplete="off" placeholder="Ví dụ: hoàn thành" required></label>
@@ -373,22 +373,22 @@
           <div class="vocabulary-view" id="vocabularyFlashcardsView" data-vocabulary-panel="flashcards">
             <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">ACTIVE RECALL</span><h1>Flashcards</h1><p>Củng cố khả năng truy hồi chủ động theo cả hai chiều: từ và nghĩa.</p></div></div>
             <div class="vocabulary-flashcard-view">
-              <article class="vocabulary-panel vocabulary-flashcard-panel"><div class="vocabulary-flashcard-top"><h2>Ôn tập Word Bank</h2><span id="vocabularyCardCounter">0 / 0</span></div><div class="vocabulary-flashcard-stage" id="vocabularyFlashcardStage"></div><div class="vocabulary-flashcard-actions"><button class="btn" type="button" data-vocabulary-card-action="previous">← Thẻ trước</button><button class="btn accent" type="button" data-vocabulary-card-action="speak">▶ Nghe từ</button><button class="btn" type="button" data-vocabulary-card-action="next">Thẻ tiếp →</button></div></article>
-              <aside class="vocabulary-panel vocabulary-flashcard-tools"><h3>Phiên ôn tập</h3><p id="flashcardCount">Chưa có thẻ</p><button class="btn" type="button" data-vocabulary-card-action="shuffle">Trộn thứ tự thẻ</button><button class="btn" type="button" data-vocabulary-view="word-bank">Mở Word Bank</button></aside>
+              <article class="vocabulary-panel vocabulary-flashcard-panel"><div class="vocabulary-flashcard-top"><h2>Word Bank Review</h2><span id="vocabularyCardCounter">0 / 0</span></div><div class="vocabulary-flashcard-stage" id="vocabularyFlashcardStage"></div><div class="vocabulary-flashcard-actions"><button class="btn" type="button" data-vocabulary-card-action="previous">← Thẻ trước</button><button class="btn accent" type="button" data-vocabulary-card-action="speak">▶ Nghe từ</button><button class="btn" type="button" data-vocabulary-card-action="next">Thẻ tiếp →</button></div></article>
+              <aside class="vocabulary-panel vocabulary-flashcard-tools"><h3>Review Session</h3><p id="flashcardCount">Chưa có thẻ</p><button class="btn" type="button" data-vocabulary-card-action="shuffle">Trộn thứ tự thẻ</button><button class="btn" type="button" data-vocabulary-view="word-bank">Mở Word Bank</button></aside>
             </div>
           </div>
     
           <div class="vocabulary-view" id="vocabularyPracticeView" data-vocabulary-panel="practice">
-            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PRACTICE</span><h1>Luyện tập</h1><p>Phát triển khả năng vận dụng từ vựng chính xác trong nói và viết.</p></div></div>
+            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PRACTICE</span><h1>Practice</h1><p>Phát triển khả năng vận dụng từ vựng chính xác trong nói và viết.</p></div></div>
             <div class="vocabulary-practice-grid">
               <button type="button" data-vocabulary-view="flashcards"><span>01</span><h2>Flashcards</h2><p>Gợi nhớ từ và nghĩa theo cả hai chiều.</p><i>Học ngay →</i></button>
-              <button type="button"><span>02</span><h2>Nghe và nhận diện</h2><p>Nghe phát âm, sau đó chọn hoặc viết lại từ.</p><i>Sắp ra mắt</i></button>
-              <button type="button"><span>03</span><h2>Luyện dùng từ</h2><p>Hoàn thành câu và đưa từ vào ngữ cảnh thực tế.</p><i>Sắp ra mắt</i></button>
+              <button type="button"><span>02</span><h2>Listen &amp; Recognize</h2><p>Nghe phát âm, sau đó chọn hoặc viết lại từ.</p><i>Sắp ra mắt</i></button>
+              <button type="button"><span>03</span><h2>Use in Context</h2><p>Hoàn thành câu và đưa từ vào ngữ cảnh thực tế.</p><i>Sắp ra mắt</i></button>
             </div>
           </div>
     
           <div class="vocabulary-view" id="vocabularyProgressView" data-vocabulary-panel="progress">
-            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PROGRESS</span><h1>Tiến độ học tập</h1><p>Theo dõi tiến độ học, khối lượng ôn tập và mức độ duy trì theo thời gian.</p></div></div>
+            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PROGRESS</span><h1>Learning Progress</h1><p>Theo dõi tiến độ học, khối lượng ôn tập và mức độ duy trì theo thời gian.</p></div></div>
             <div class="vocabulary-progress-grid"><article><span>Tổng số từ</span><strong id="vocabularyProgressWords">0</strong><p>Đã lưu trong Word Bank</p></article><article><span>Đã học</span><strong id="vocabularyProgressLearned">0</strong><p>Trong Word Set hiện tại</p></article><article><span>Đến hạn ôn</span><strong id="vocabularyProgressDue">0</strong><p>Dựa trên lịch ôn tập</p></article></div>
           </div>
         </main>
@@ -396,7 +396,7 @@
     
       <div class="vocabulary-modal-overlay hidden" id="vocabularySetModal" role="dialog" aria-modal="true" aria-labelledby="vocabularySetModalTitle">
         <form class="vocabulary-compact-dialog" id="vocabularySetForm">
-          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">WORD SET</span><h2 id="vocabularySetModalTitle">Tạo Word Set</h2><p>Tạo một không gian riêng cho nhóm từ có cùng mục tiêu học tập.</p></div><button type="button" data-close-vocabulary-modal="vocabularySetModal" aria-label="Đóng">×</button></div>
+          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">WORD SET</span><h2 id="vocabularySetModalTitle">Create a Word Set</h2><p>Tạo một không gian riêng cho nhóm từ có cùng mục tiêu học tập.</p></div><button type="button" data-close-vocabulary-modal="vocabularySetModal" aria-label="Đóng">×</button></div>
           <label class="vocabulary-dialog-field"><span>Tên Word Set</span><input id="vocabularySetName" type="text" maxlength="60" placeholder="Ví dụ: Academic Writing" required></label>
           <fieldset class="vocabulary-color-picker"><legend>Màu folder</legend><label><input type="radio" name="setColor" value="strawberry" checked><span class="strawberry"></span></label><label><input type="radio" name="setColor" value="peach"><span class="peach"></span></label><label><input type="radio" name="setColor" value="butter"><span class="butter"></span></label><label><input type="radio" name="setColor" value="pistachio"><span class="pistachio"></span></label><label><input type="radio" name="setColor" value="mint"><span class="mint"></span></label><label><input type="radio" name="setColor" value="sky"><span class="sky"></span></label><label><input type="radio" name="setColor" value="lavender"><span class="lavender"></span></label><label><input type="radio" name="setColor" value="cotton"><span class="cotton"></span></label></fieldset>
           <div class="vocabulary-plan-actions"><button class="btn" type="button" data-close-vocabulary-modal="vocabularySetModal">Hủy</button><button class="vocabulary-start-session" type="submit">Tạo Word Set</button></div>
@@ -405,7 +405,7 @@
 
       <div class="vocabulary-modal-overlay hidden" id="vocabularyAddWordsModal" role="dialog" aria-modal="true" aria-labelledby="vocabularyAddWordsTitle">
         <div class="vocabulary-compact-dialog vocabulary-add-dialog">
-          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">ADD WORDS</span><h2 id="vocabularyAddWordsTitle">Thêm từ vào Word Set</h2><p>Chọn nguồn phù hợp với nội dung hiện có.</p></div><button type="button" data-close-vocabulary-modal="vocabularyAddWordsModal" aria-label="Đóng">×</button></div>
+          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">ADD WORDS</span><h2 id="vocabularyAddWordsTitle">Add Words</h2><p>Chọn nguồn phù hợp với nội dung hiện có.</p></div><button type="button" data-close-vocabulary-modal="vocabularyAddWordsModal" aria-label="Đóng">×</button></div>
           <div class="vocabulary-add-options" id="vocabularyAddOptions">
             <label class="vocabulary-add-option"><input id="vocabularyCsvInput" type="file" accept=".csv,text/csv"><span>⇧</span><strong>Nhập bảng từ</strong><small>Tải tệp CSV và kiểm tra dữ liệu trước khi thêm.</small></label>
             <button type="button" data-add-words-mode="bank"><span>Aa</span><strong>Chọn từ Word Bank</strong><small>Tìm kiếm và chọn nhiều từ đã lưu.</small></button>
@@ -422,7 +422,7 @@
 
       <div class="vocabulary-plan-overlay hidden" id="vocabularyPlanOverlay" role="dialog" aria-modal="true" aria-labelledby="vocabularyPlanTitle">
         <form class="vocabulary-plan-dialog" id="vocabularyPlanForm">
-          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">STUDY PLAN</span><h2 id="vocabularyPlanTitle">Thiết lập kế hoạch học</h2><p>Thiết lập nhịp học phù hợp; lịch ôn sẽ được cập nhật sau mỗi buổi.</p></div><button type="button" id="closeVocabularyPlan" aria-label="Đóng">×</button></div>
+          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">STUDY PLAN</span><h2 id="vocabularyPlanTitle">Study Plan</h2><p>Thiết lập nhịp học phù hợp; lịch ôn sẽ được cập nhật sau mỗi buổi.</p></div><button type="button" id="closeVocabularyPlan" aria-label="Đóng">×</button></div>
           <div class="vocabulary-plan-options"><button class="active" type="button" data-plan-mode="pace"><strong>Theo nhịp học</strong><span>Chọn số từ mới cho mỗi buổi</span></button><button type="button" data-plan-mode="deadline"><strong>Theo hạn hoàn thành</strong><span>Tự động phân bổ số từ mỗi buổi</span></button></div>
           <div class="vocabulary-plan-fields"><label><span>Ngày bắt đầu</span><input id="vocabularyPlanStart" type="date" required></label><label id="vocabularyPaceField"><span>Số từ mới mỗi buổi</span><input id="vocabularyPlanPace" type="number" min="1" max="100" value="8"></label><label class="hidden" id="vocabularyDeadlineField"><span>Hoàn thành trước</span><input id="vocabularyPlanDeadline" type="date"></label></div>
           <fieldset class="vocabulary-plan-days"><legend>Ngày học trong tuần</legend><label><input type="checkbox" value="1" checked><span>T2</span></label><label><input type="checkbox" value="2" checked><span>T3</span></label><label><input type="checkbox" value="3" checked><span>T4</span></label><label><input type="checkbox" value="4" checked><span>T5</span></label><label><input type="checkbox" value="5" checked><span>T6</span></label><label><input type="checkbox" value="6"><span>T7</span></label><label><input type="checkbox" value="0"><span>CN</span></label></fieldset>
