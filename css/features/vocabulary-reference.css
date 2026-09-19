@@ -1796,3 +1796,44 @@
     font-size:13px;
   }
 }
+
+
+/* V4.14 — equal Word Bank panels + lift Vocabulary Lab page headers */
+#vocabularyWordBankView .vocabulary-word-bank {
+  align-items:stretch;
+}
+
+#vocabularyWordBankView .vocabulary-form-panel,
+#vocabularyWordBankView .vocabulary-list-panel {
+  position:relative;
+  top:0;
+  height:100%;
+  align-self:stretch;
+}
+
+/* Keep the list panel filling the matched height without changing its design. */
+#vocabularyWordBankView .vocabulary-list-panel {
+  display:flex;
+  flex-direction:column;
+}
+
+#vocabularyWordBankView .vocabulary-word-list {
+  flex:1 1 auto;
+  min-height:0;
+}
+
+/* Lift only the page headers slightly; sizing/style stays unchanged. */
+#screenVocabulary .vocabulary-page-heading {
+  transform:translateY(-10px);
+}
+
+@media(max-width:900px){
+  #vocabularyWordBankView .vocabulary-form-panel,
+  #vocabularyWordBankView .vocabulary-list-panel {
+    height:auto;
+  }
+
+  #screenVocabulary .vocabulary-page-heading {
+    transform:translateY(-5px);
+  }
+}
