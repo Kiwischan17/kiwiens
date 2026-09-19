@@ -193,6 +193,15 @@ vocabularySubmitPlan=async function(event){event.preventDefault();const set=voca
 function vocabularyHandleContextAction(action){const id=vocabularyContextSetId;vocabularyCloseContextMenu();if(action==="open")vocabularyOpenSet(id);if(action==="review"){vocabularySwitchView("flashcards");vocabularyOpenFlashcardSetup("word-set",id)}if(action==="plan")vocabularyOpenPlanForSet(id);if(action==="rename"||action==="color")vocabularyOpenSetModal(id);if(action==="delete")vocabularyDeleteSets([id])}
 
 function vocabularyBindSetEvents(){
+  const wordGrid=vocabularyElement("#vocabularySetWordGrid");
+  wordGrid?.addEventListener("contextmenu",event=>{
+    const word=event.target.closest("[data-word-id]");if(!word)return;
+    event.preventDefault();event.stopPropagation();
+    vocabularyOpenWordContextMenu(word.dataset.wordId,event.clientX,event.clientY);
+  },true);
+  wordGrid?.addEventListener("click",event=>{
+    if(event.target.closest("[data-word-id]")){event.stopPropagation();vocabularyCloseWordContextMenu()}
+  },true);
   vocabularyElement("#openCreateVocabularySet")?.addEventListener("click",vocabularyOpenSetModal);vocabularyElement("#vocabularySetForm")?.addEventListener("submit",vocabularyCreateSet);vocabularyElement("#closeVocabularySetDetail")?.addEventListener("click",vocabularyCloseSet);vocabularyElement("#openAddWordsMenu")?.addEventListener("click",event=>{event.stopPropagation();vocabularyToggleAddFab()});vocabularyElement("#vocabularySetDetailMenu")?.addEventListener("click",event=>vocabularyOpenContextMenu(vocabularyOpenSetId,event.clientX,event.clientY));
   vocabularyElement("#vocabularyBankPickerSearch")?.addEventListener("input",vocabularyRenderBankPicker);vocabularyElement("#vocabularyBankPickerList")?.addEventListener("change",vocabularyUpdateBankSelection);vocabularyElement("#vocabularyAddSelectedWords")?.addEventListener("click",vocabularyAddSelectedFromBank);vocabularyElement("#vocabularyManualWordForm")?.addEventListener("submit",vocabularyAddManualWord);vocabularyElement("#vocabularyCsvInput")?.addEventListener("change",event=>vocabularyImportCsv(event.target.files?.[0]));
   vocabularyElement("#vocabularyClearSetSelection")?.addEventListener("click",vocabularyClearSetSelection);vocabularyElement("#vocabularyBulkDelete")?.addEventListener("click",()=>vocabularyDeleteSets([...vocabularySelectedSetIds]));vocabularyElement("#vocabularyBulkColor")?.addEventListener("click",()=>vocabularyCycleSetColor([...vocabularySelectedSetIds]));
