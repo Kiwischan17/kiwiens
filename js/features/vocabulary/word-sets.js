@@ -119,6 +119,15 @@ function vocabularyCloseModal(id){vocabularyElement("#"+id)?.classList.add("hidd
 
 async function vocabularyCreateSet(event){event.preventDefault();const name=vocabularyElement("#vocabularySetName").value.trim();if(!name)return;const color=document.querySelector('input[name="setColor"]:checked')?.value||"strawberry";const now=Date.now();const existing=vocabularyGetSet(vocabularyEditingSetId);await saveVocabularySet(existing?{...existing,name,color,updatedAt:now}:{id:createVocabularySetId(),name,color,wordIds:[],createdAt:now,updatedAt:now});vocabularyEditingSetId="";vocabularyCloseModal("vocabularySetModal");await vocabularyRefresh()}
 
+function vocabularyPositionContextMenu(menu,x,y){
+  if(!menu)return;
+  menu.classList.remove("hidden");
+  const gap=12;
+  const bounds=menu.getBoundingClientRect();
+  menu.style.left=Math.max(gap,Math.min(x,window.innerWidth-bounds.width-gap))+"px";
+  menu.style.top=Math.max(gap,Math.min(y,window.innerHeight-bounds.height-gap))+"px";
+}
+
 function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   vocabularyContextSetId=id;vocabularyCloseWordContextMenu();
   if(!preserveSelection&&!vocabularySelectedSetIds.has(id)){vocabularySelectedSetIds.clear();vocabularySelectedSetIds.add(id);vocabularyRenderFolders()}
@@ -126,7 +135,7 @@ function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   document.querySelectorAll("#vocabularySetContextMenu [data-single-set-action]").forEach(button=>button.classList.toggle("hidden",multiple));
   const summary=vocabularyElement("#vocabularySetContextSummary");if(summary){summary.textContent=multiple?vocabularySelectedSetIds.size+" mục đã chọn":"";summary.classList.toggle("hidden",!multiple)}
   const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+vocabularySelectedSetIds.size+" Word Sets":"Xóa Word Set";
-  const menu=vocabularyElement("#vocabularySetContextMenu");menu.style.left=Math.min(x,window.innerWidth-210)+"px";menu.style.top=Math.min(y,window.innerHeight-(multiple?190:250))+"px";menu.classList.remove("hidden")
+  vocabularyPositionContextMenu(vocabularyElement("#vocabularySetContextMenu"),x,y)
 }
 function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden")}
 
@@ -203,6 +212,7 @@ function vocabularyHandleContextAction(action){
   if(action==="rename")vocabularyOpenSetModal(id);
   if(action==="color")vocabularyCycleSetColor(ids);
   if(action==="delete")vocabularyDeleteSets(ids)
+  if(action==="clear"){vocabularySelectedSetIds.clear();vocabularyRenderFolders()}
 }
 
 function vocabularyBindSetEvents(){
