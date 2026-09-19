@@ -549,21 +549,21 @@
           <button class="vocabulary-add-direct-close" type="button" data-close-vocabulary-modal="vocabularyAddWordsModal" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
 
           <div class="vocabulary-add-panel vocabulary-bank-picker hidden" id="vocabularyBankPicker">
-            <header class="vocabulary-add-hero"><svg class="vocabulary-add-leaf" viewBox="0 0 58 72" aria-hidden="true"><path d="M28 66C25 43 30 22 49 7M29 43C17 42 10 34 10 23c12-1 20 5 22 15M36 28C33 16 38 7 49 3c4 11 0 20-10 26M24 55C13 57 5 51 3 41c10-3 19 1 23 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>From Word Bank</h2><p>Chọn những từ muốn thêm vào Word Set này.</p></div><span>Small words,<br>bigger you ♡</span></header>
+            <header class="vocabulary-add-hero"><div><h2>From Word Bank</h2><p>Chọn những từ muốn thêm vào Word Set này.</p></div></header>
             <input id="vocabularyBankPickerSearch" type="search" placeholder="Tìm theo từ, nghĩa hoặc chủ đề…" aria-label="Tìm trong Word Bank">
             <div class="vocabulary-bank-picker-list" id="vocabularyBankPickerList"></div>
-            <footer class="vocabulary-add-footer"><div class="vocabulary-add-signature"><b>♡</b><span><strong id="vocabularyBankSelectedCount">0 words selected</strong><small>A brighter you, one word at a time.</small></span></div><div><button class="vocabulary-add-cancel" type="button" data-close-vocabulary-modal="vocabularyAddWordsModal">Cancel</button><button class="vocabulary-start-session" id="vocabularyAddSelectedWords" type="button">Add Selected Words</button></div></footer>
+            <footer class="vocabulary-add-footer"><strong class="vocabulary-add-count" id="vocabularyBankSelectedCount">0 words selected</strong><div><button class="vocabulary-add-cancel" type="button" data-close-vocabulary-modal="vocabularyAddWordsModal">Cancel</button><button class="vocabulary-start-session" id="vocabularyAddSelectedWords" type="button">Add Selected Words</button></div></footer>
           </div>
 
           <form class="vocabulary-add-panel vocabulary-manual-form hidden" id="vocabularyManualWordForm">
-            <header class="vocabulary-add-hero"><svg class="vocabulary-add-leaf" viewBox="0 0 58 72" aria-hidden="true"><path d="M28 66C25 43 30 22 49 7M29 43C17 42 10 34 10 23c12-1 20 5 22 15M36 28C33 16 38 7 49 3c4 11 0 20-10 26M24 55C13 57 5 51 3 41c10-3 19 1 23 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Add a New Word</h2><p>Lưu một từ mới vào Word Bank và Word Set này.</p></div><span>Small words,<br>bigger you ♡</span></header>
+            <header class="vocabulary-add-hero"><div><h2>Add a New Word</h2><p>Lưu một từ mới vào Word Bank và Word Set này.</p></div></header>
             <div class="vocabulary-form">
               <label class="vocabulary-field"><span><b>English word *</b><small>Nhập từ bằng tiếng Anh.</small></span><input id="vocabularyManualWord" type="text" autocomplete="off" placeholder="e.g. accomplish" required></label>
               <label class="vocabulary-field"><span><b>Vietnamese meaning *</b><small>Nhập nghĩa bằng tiếng Việt.</small></span><input id="vocabularyManualMeaning" type="text" autocomplete="off" placeholder="e.g. hoàn thành" required></label>
               <label class="vocabulary-field"><span><b>Example sentence</b><small>Cho từ vào một câu thực tế.</small></span><input id="vocabularyManualExample" type="text" autocomplete="off" placeholder="We accomplished our goal."></label>
               <label class="vocabulary-field vocabulary-auto-topic"><span><b>Topic</b><small>Tự động theo Word Set hiện tại.</small></span><input id="vocabularyManualTopic" type="text" readonly aria-readonly="true"></label>
             </div>
-            <footer class="vocabulary-add-footer"><div class="vocabulary-add-signature"><b>♡</b><span><strong>KIWI</strong><small>A brighter you, one word at a time.</small></span></div><div><button class="vocabulary-add-cancel" type="button" data-close-vocabulary-modal="vocabularyAddWordsModal">Cancel</button><button class="vocabulary-start-session" type="submit">Add to Word Set</button></div></footer>
+            <footer class="vocabulary-add-footer"><span aria-hidden="true"></span><div><button class="vocabulary-add-cancel" type="button" data-close-vocabulary-modal="vocabularyAddWordsModal">Cancel</button><button class="vocabulary-start-session" type="submit">Add to Word Set</button></div></footer>
           </form>
         </div>
       </div>
