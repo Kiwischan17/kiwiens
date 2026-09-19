@@ -2486,3 +2486,24 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   .vocabulary-fc-setup-actions{flex-direction:column}
   .vocabulary-fc-setup-actions>*{width:100%}
 }
+
+
+/* Flashcard entry points */
+#vocabularyWordBankView .vocabulary-toolbar{
+  grid-template-columns:minmax(0,1fr) 180px auto;
+}
+.vocabulary-review-topic{
+  min-height:44px;
+  padding:0 13px;
+  border:1px solid rgba(218,103,126,.22);
+  border-radius:12px;
+  background:linear-gradient(145deg,#fff7f8,#fcebed);
+  color:#b94a62;
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+}
+@media(max-width:680px){
+  #vocabularyWordBankView .vocabulary-toolbar{grid-template-columns:1fr}
+  .vocabulary-review-topic{width:100%}
+}
