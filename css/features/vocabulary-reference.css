@@ -847,3 +847,19 @@
     top:48px;
   }
 }
+
+
+/* V4.3 — clean single-layer top edge for Today's Review */
+.vocabulary-day-card {
+  overflow:hidden;
+  border:1px solid rgba(22,43,75,.055);
+  border-top:2px solid #df6682;
+  border-radius:22px;
+  background:rgba(255,255,255,.88);
+  box-shadow:0 16px 42px rgba(24,38,56,.065),inset 0 1px 0 rgba(255,255,255,.92);
+}
+.vocabulary-day-card::before,
+.vocabulary-day-card::after {
+  display:none !important;
+  content:none !important;
+}
