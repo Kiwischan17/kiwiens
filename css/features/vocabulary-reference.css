@@ -849,17 +849,51 @@
 }
 
 
-/* V4.3 — clean single-layer top edge for Today's Review */
+
+
+/* V4.3 — restore original soft highlight + decorative circle only */
 .vocabulary-day-card {
+  position:relative;
+  isolation:isolate;
   overflow:hidden;
   border:1px solid rgba(22,43,75,.055);
-  border-top:2px solid #df6682;
+  border-top:1px solid rgba(225,210,202,.66);
   border-radius:22px;
-  background:rgba(255,255,255,.88);
-  box-shadow:0 16px 42px rgba(24,38,56,.065),inset 0 1px 0 rgba(255,255,255,.92);
+  background:linear-gradient(145deg,rgba(255,253,250,.98),rgba(255,248,247,.94));
 }
-.vocabulary-day-card::before,
+.vocabulary-day-card::before {
+  position:absolute;
+  z-index:2;
+  top:0;
+  right:22px;
+  left:22px;
+  height:2px;
+  border-radius:0 0 999px 999px;
+  background:linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(231,112,134,.34) 18%,
+    rgba(222,93,121,.78) 50%,
+    rgba(235,143,159,.32) 82%,
+    transparent 100%
+  );
+  content:"";
+}
 .vocabulary-day-card::after {
-  display:none !important;
-  content:none !important;
+  position:absolute;
+  z-index:-1;
+  top:-82px;
+  right:-68px;
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 38% 62%,rgba(247,190,201,.2) 0 24%,transparent 25%),
+    radial-gradient(circle at center,transparent 0 52%,rgba(231,135,154,.09) 53% 54%,transparent 55%);
+  content:"";
+  pointer-events:none;
+}
+@media (max-width:680px){
+  .vocabulary-day-card::before{right:15px;left:15px}
+  .vocabulary-day-card::after{top:-95px;right:-95px}
 }
