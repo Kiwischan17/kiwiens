@@ -1461,3 +1461,109 @@
   font-size:11px;
   line-height:1.45;
 }
+
+
+/* V4.11 — stable folder grid + softer cozy depth */
+.vocabulary-folder-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px 24px;
+  width:100%;
+  min-width:0;
+  padding:16px 0 42px;
+  overflow:visible;
+}
+
+.vocabulary-folder {
+  width:100%;
+  min-width:0;
+  max-width:none;
+  aspect-ratio:1.78/1;
+  filter:none;
+  transform:none;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1);
+}
+
+.vocabulary-folder::before,
+.vocabulary-folder::after {
+  right:8px;
+  left:8px;
+  bottom:4px;
+  height:calc(100% - 28px);
+  border-color:rgba(205,195,190,.42);
+  background:rgba(255,252,249,.78);
+  box-shadow:none;
+}
+.vocabulary-folder::before {
+  transform:translate(4px,-5px);
+  opacity:.72;
+}
+.vocabulary-folder::after {
+  transform:translate(2px,-2px);
+  opacity:.88;
+}
+
+.vocabulary-folder-shape {
+  inset:25px 0 0;
+  border-color:color-mix(in srgb,var(--folder-color) 34%,#d8d0cc);
+  background:
+    radial-gradient(circle at 18% 8%,rgba(255,255,255,.5),transparent 32%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb,var(--folder-color) 58%,#fff) 0%,
+      color-mix(in srgb,var(--folder-color) 48%,#fffaf7) 55%,
+      color-mix(in srgb,var(--folder-color) 43%,#f8f2ee) 100%
+    );
+  box-shadow:
+    0 10px 24px rgba(68,54,54,.055),
+    0 3px 8px rgba(68,54,54,.028),
+    inset 0 1px 0 rgba(255,255,255,.72);
+}
+
+.vocabulary-folder-shape::before {
+  border-color:color-mix(in srgb,var(--folder-color) 34%,#d8d0cc);
+  background:linear-gradient(
+    145deg,
+    color-mix(in srgb,var(--folder-color) 62%,#fff),
+    color-mix(in srgb,var(--folder-color) 48%,#fff8f5)
+  );
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+.vocabulary-folder:hover {
+  transform:translateY(-3px);
+  filter:none;
+}
+.vocabulary-folder:hover::before {
+  transform:translate(4px,-5px);
+  box-shadow:none;
+}
+.vocabulary-folder:hover .vocabulary-folder-shape {
+  box-shadow:
+    0 13px 28px rgba(68,54,54,.07),
+    0 4px 9px rgba(68,54,54,.03),
+    inset 0 1px 0 rgba(255,255,255,.76);
+}
+
+.vocabulary-folder-tools {
+  justify-content:flex-start;
+}
+.vocabulary-folder-more {
+  display:none !important;
+}
+
+@media(max-width:1100px){
+  .vocabulary-folder-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:26px 20px;
+  }
+}
+@media(max-width:680px){
+  .vocabulary-folder-grid {
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .vocabulary-folder {
+    aspect-ratio:1.85/1;
+  }
+}
