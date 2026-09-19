@@ -281,12 +281,12 @@
           </div>
     
           <nav class="vocabulary-navigation">
-            <button class="vocabulary-nav-item active" type="button" data-vocabulary-view="calendar"><span aria-hidden="true">◫</span><b>Calendar</b></button>
-            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="word-bank"><span aria-hidden="true">Aa</span><b>Word Bank</b></button>
-            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="word-sets"><span aria-hidden="true">▱</span><b>Word Sets</b></button>
-            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="flashcards"><span aria-hidden="true">◇</span><b>Flashcards</b></button>
-            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="practice"><span aria-hidden="true">✦</span><b>Practice</b></button>
-            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="progress"><span aria-hidden="true">↗</span><b>Progress</b></button>
+            <button class="vocabulary-nav-item active" type="button" data-vocabulary-view="calendar"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v3m12-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></span><b>Calendar</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="word-bank"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6m4-4.5c.8-.7 3.5-.8 3.5 1.2V19m0-4.5c-4.6-1-5 4.5-1.5 4.5 1 0 1.7-.5 2-1.1"/></svg></span><b>Word Bank</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="word-sets"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.7 2H21v8.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 18.3V5.7A1.7 1.7 0 0 1 4.7 4h4.8l1.7 2H19"/></svg></span><b>Word Sets</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="flashcards"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12m-10-6h3m-3 4h3"/></svg></span><b>Flashcards</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="practice"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg></span><b>Practice</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="progress"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m5 10V5m5 14v-7m5 7V3"/></svg></span><b>Progress</b></button>
           </nav>
     
           <div class="vocabulary-sidebar-summary">
@@ -304,8 +304,13 @@
           </header>
     
           <div class="vocabulary-view active" id="vocabularyCalendarView" data-vocabulary-panel="calendar">
-            <div class="vocabulary-page-heading">
+            <div class="vocabulary-page-heading vocabulary-calendar-heading">
               <div><span class="vocabulary-eyebrow">LEARNING PLAN</span><h1>Learning Calendar</h1><p>Chủ động phân bổ từ mới và duy trì lịch ôn tập thích ứng theo tiến độ ghi nhớ.</p></div>
+              <aside class="vocabulary-heading-note" aria-hidden="true">
+                <p>A more confident you,<br><em>one word at a time.</em></p>
+                <div class="vocabulary-book-stack"><i></i><i></i><i></i></div>
+                <span class="vocabulary-leaf"></span>
+              </aside>
             </div>
     
             <div class="vocabulary-calendar-layout">
@@ -320,7 +325,7 @@
     
               <aside class="vocabulary-day-card">
                 <div class="vocabulary-day-heading"><div><span id="vocabularySelectedDayLabel">Hôm nay</span><h2 id="vocabularySelectedDate"></h2></div><span class="vocabulary-today-badge" id="vocabularyTodayBadge">Hôm nay</span></div>
-                <div class="vocabulary-session-meta"><h3>Today's Session</h3><span>Tổng thời gian: <b id="vocabularyTotalTime">0 phút</b></span></div>
+                <div class="vocabulary-session-meta"><h3>Today’s Review</h3><span>Tổng thời gian: <b id="vocabularyTotalTime">0 phút</b></span></div>
                 <div class="vocabulary-session-list" id="vocabularySessionList"></div>
                 <div class="vocabulary-set-progress" id="vocabularyCalendarPlanSummary"><div><strong>Kế hoạch đang hoạt động</strong><span id="vocabularyCalendarPlanCount">0 kế hoạch</span></div><p>Lịch học sẽ xuất hiện sau khi thiết lập kế hoạch trong Word Set.</p></div>
                 <button class="vocabulary-start-session" id="vocabularyStartSession" type="button">▶ Bắt đầu buổi học <span>→</span></button>
