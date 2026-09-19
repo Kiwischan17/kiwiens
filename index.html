@@ -442,14 +442,11 @@
         </form>
       </div>
 
-      <div class="vocabulary-modal-overlay hidden" id="vocabularyAddWordsModal" role="dialog" aria-modal="true" aria-labelledby="vocabularyAddWordsTitle">
-        <div class="vocabulary-compact-dialog vocabulary-add-dialog">
-          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">ADD WORDS</span><h2 id="vocabularyAddWordsTitle">Add Words</h2><p>Chọn nguồn phù hợp với nội dung hiện có.</p></div><button type="button" data-close-vocabulary-modal="vocabularyAddWordsModal" aria-label="Đóng">×</button></div>
-          <div class="vocabulary-add-options" id="vocabularyAddOptions">
-            <label class="vocabulary-add-option"><input id="vocabularyCsvInput" type="file" accept=".csv,text/csv"><span>⇧</span><strong>Import CSV</strong><small>Tải danh sách từ từ tệp CSV.</small></label>
-            <button type="button" data-add-words-mode="bank"><span>Aa</span><strong>From Word Bank</strong><small>Chọn những từ đã có trong thư viện.</small></button>
-            <button type="button" data-add-words-mode="manual"><span>＋</span><strong>Add Manually</strong><small>Nhập từ, nghĩa và ngữ cảnh sử dụng.</small></button>
-          </div>
+      <input class="hidden" id="vocabularyCsvInput" type="file" accept=".csv,text/csv" aria-hidden="true">
+
+      <div class="vocabulary-modal-overlay hidden" id="vocabularyAddWordsModal" role="dialog" aria-modal="true">
+        <div class="vocabulary-compact-dialog vocabulary-add-dialog vocabulary-add-direct-dialog">
+          <button class="vocabulary-add-direct-close" type="button" data-close-vocabulary-modal="vocabularyAddWordsModal" aria-label="Đóng">×</button>
           <div class="vocabulary-add-panel hidden" id="vocabularyBankPicker"><input id="vocabularyBankPickerSearch" type="search" placeholder="Tìm trong Word Bank…"><div id="vocabularyBankPickerList"></div><button class="vocabulary-start-session" id="vocabularyAddSelectedWords" type="button">Thêm từ đã chọn</button></div>
           <form class="vocabulary-add-panel vocabulary-manual-form hidden" id="vocabularyManualWordForm">
             <div class="vocabulary-panel-heading"><span class="vocabulary-eyebrow">MANUAL ENTRY</span><h2>Add a New Word</h2><p>Từ mới sẽ được lưu đồng thời vào Word Bank và Word Set này.</p></div>
