@@ -81,10 +81,7 @@ function vocabularyFolderMarkup(set,index=0){
     <div class="vocabulary-folder-copy">
       <div class="vocabulary-folder-tools">
         <button class="vocabulary-folder-select" type="button" data-set-select="${set.id}" aria-label="${selected?"Bỏ chọn":"Chọn"} ${vocabularyEscape(set.name)}"><span>${selected?"✓":""}</span></button>
-        <button class="vocabulary-folder-more" type="button" data-set-more="${set.id}" aria-label="Mở menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
-        </button>
-      </div>
+        </div>
       <h2>${vocabularyEscape(set.name)}</h2>
       <p class="vocabulary-folder-count">${count} từ</p>
       <div class="vocabulary-folder-progress"><i style="width:${progress}%"></i></div>
