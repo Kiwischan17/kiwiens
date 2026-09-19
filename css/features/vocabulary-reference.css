@@ -319,15 +319,7 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-folder:hover {transform:translateY(-5px)}
 .vocabulary-folder:hover::before {box-shadow:0 20px 36px rgba(29,39,53,.11)}
 
-.vocabulary-selection-toolbar,.vocabulary-word-selection-toolbar {
-  top:74px;min-height:48px;margin-bottom:17px;padding:8px 12px;border:1px solid rgba(22,43,75,.07);
-  border-radius:14px;background:rgba(255,255,255,.88);
-  box-shadow:0 14px 35px rgba(29,39,53,.09);backdrop-filter:blur(18px);
-}
-.vocabulary-selection-toolbar button,.vocabulary-word-selection-toolbar button,.vocabulary-word-selection-toolbar select {
-  min-height:33px;border-color:rgba(22,43,75,.09);border-radius:8px;
-}
-
+.vocabulary-selection-toolbar,
 /* details and other utility surfaces */
 .vocabulary-panel {padding:21px}
 .vocabulary-toolbar input,.vocabulary-toolbar select,
@@ -1131,22 +1123,11 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 /* Main content text */
 .vocabulary-detail-back,
 .vocabulary-selection-toolbar strong,
-.vocabulary-word-selection-toolbar strong,
-.vocabulary-field span,
-.vocabulary-dialog-field span,
-.vocabulary-word-heading span,
-.vocabulary-meaning,
-.vocabulary-set-word>strong,
-.vocabulary-practice-grid p,
-.vocabulary-practice-grid i {
-  font-size:11px;
-}
 
 /* Buttons / select controls */
 .vocabulary-set-detail-actions button,
 .vocabulary-selection-toolbar button,
-.vocabulary-word-selection-toolbar button,
-.vocabulary-word-selection-toolbar select,
+
 .vocabulary-drop-targets button,
 .vocabulary-icon-button,
 .vocabulary-text-button,
