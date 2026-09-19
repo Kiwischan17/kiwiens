@@ -75,13 +75,22 @@ async function vocabularyRemoveWord(id){const item=vocabularyWords.find(word=>wo
 function vocabularySpeak(word){if(!("speechSynthesis" in window)){vocabularyShowMessage("Trình duyệt hiện tại chưa hỗ trợ phát âm.");return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.lang="en-US";utterance.rate=.9;speechSynthesis.speak(utterance)}
 function vocabularyShowMessage(message,good=false){const element=vocabularyElement("#vocabularyMessage");if(!element)return;element.textContent=message;element.className="vocabulary-message"+(good?" good":"");window.clearTimeout(vocabularyShowMessage.timer);vocabularyShowMessage.timer=window.setTimeout(()=>{element.textContent="";element.className="vocabulary-message"},2800)}
 
+function vocabularyFocusView(view){
+  const panel=document.querySelector(`[data-vocabulary-panel="${view}"]`);if(!panel)return;
+  requestAnimationFrame(()=>{
+    const globalTopbar=document.querySelector(".topbar");const topbarHeight=globalTopbar?.getBoundingClientRect().height||72;
+    const target=Math.max(0,window.scrollY+panel.getBoundingClientRect().top-topbarHeight-10);
+    window.scrollTo({top:target,behavior:"smooth"});
+  });
+}
+
 function vocabularySwitchView(view){
   const labels={calendar:"Calendar","word-bank":"Word Bank","word-sets":"Word Sets",flashcards:"Flashcards",practice:"Practice",progress:"Progress"};
   document.querySelectorAll("[data-vocabulary-panel]").forEach(panel=>panel.classList.toggle("active",panel.dataset.vocabularyPanel===view));
   document.querySelectorAll(".vocabulary-nav-item").forEach(button=>{const active=button.dataset.vocabularyView===view;button.classList.toggle("active",active);button.setAttribute("aria-current",active?"page":"false")});
   const label=vocabularyElement("#vocabularyCurrentViewLabel");if(label)label.textContent=labels[view]||"Vocabulary Lab";
   vocabularyElement(".vocabulary-lab-shell")?.classList.remove("menu-open");vocabularyElement("#vocabularyMenuButton")?.setAttribute("aria-expanded","false");
-  if(view==="flashcards")vocabularyPrepareCards();if(view==="calendar")vocabularyRenderCalendar();window.scrollTo({top:0,behavior:"smooth"});
+  if(view==="flashcards")vocabularyPrepareCards();if(view==="calendar")vocabularyRenderCalendar();vocabularyFocusView(view);
 }
 
 function vocabularyPrepareCards(shuffle=false){vocabularyCardOrder=vocabularyWords.map(item=>item.id);if(shuffle){for(let index=vocabularyCardOrder.length-1;index>0;index--){const target=Math.floor(Math.random()*(index+1));[vocabularyCardOrder[index],vocabularyCardOrder[target]]=[vocabularyCardOrder[target],vocabularyCardOrder[index]]}}vocabularyCurrentCard=0;vocabularyCardFlipped=false;vocabularyRenderFlashcard()}
