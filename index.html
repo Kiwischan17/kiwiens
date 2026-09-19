@@ -437,9 +437,9 @@
         <div class="vocabulary-compact-dialog vocabulary-add-dialog">
           <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">ADD WORDS</span><h2 id="vocabularyAddWordsTitle">Add Words</h2><p>Chọn nguồn phù hợp với nội dung hiện có.</p></div><button type="button" data-close-vocabulary-modal="vocabularyAddWordsModal" aria-label="Đóng">×</button></div>
           <div class="vocabulary-add-options" id="vocabularyAddOptions">
-            <label class="vocabulary-add-option"><input id="vocabularyCsvInput" type="file" accept=".csv,text/csv"><span>⇧</span><strong>Nhập bảng từ</strong><small>Tải tệp CSV và kiểm tra dữ liệu trước khi thêm.</small></label>
-            <button type="button" data-add-words-mode="bank"><span>Aa</span><strong>Chọn từ Word Bank</strong><small>Tìm kiếm và chọn nhiều từ đã lưu.</small></button>
-            <button type="button" data-add-words-mode="manual"><span>＋</span><strong>Thêm từ thủ công</strong><small>Nhập một từ mới cùng nghĩa và ngữ cảnh.</small></button>
+            <label class="vocabulary-add-option"><input id="vocabularyCsvInput" type="file" accept=".csv,text/csv"><span>⇧</span><strong>Import CSV</strong><small>Tải danh sách từ từ tệp CSV.</small></label>
+            <button type="button" data-add-words-mode="bank"><span>Aa</span><strong>From Word Bank</strong><small>Chọn những từ đã có trong thư viện.</small></button>
+            <button type="button" data-add-words-mode="manual"><span>＋</span><strong>Add Manually</strong><small>Nhập từ, nghĩa và ngữ cảnh sử dụng.</small></button>
           </div>
           <div class="vocabulary-add-panel hidden" id="vocabularyBankPicker"><input id="vocabularyBankPickerSearch" type="search" placeholder="Tìm trong Word Bank…"><div id="vocabularyBankPickerList"></div><button class="vocabulary-start-session" id="vocabularyAddSelectedWords" type="button">Thêm từ đã chọn</button></div>
           <form class="vocabulary-add-panel hidden" id="vocabularyManualWordForm"><label class="vocabulary-dialog-field"><span>Từ tiếng Anh</span><input id="vocabularyManualWord" required></label><label class="vocabulary-dialog-field"><span>Nghĩa tiếng Việt</span><input id="vocabularyManualMeaning" required></label><label class="vocabulary-dialog-field"><span>Câu ví dụ</span><input id="vocabularyManualExample"></label><button class="vocabulary-start-session" type="submit">Lưu và thêm vào Word Set</button></form>
