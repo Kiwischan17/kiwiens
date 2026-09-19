@@ -572,6 +572,13 @@
         <button type="button" data-set-menu-action="open">Mở Word Set</button><button type="button" data-set-menu-action="review">Review</button><button type="button" data-set-menu-action="plan">Thiết lập kế hoạch</button><button type="button" data-set-menu-action="rename">Đổi tên</button><button type="button" data-set-menu-action="color">Đổi màu</button><button type="button" data-set-menu-action="delete" class="danger">Xóa Word Set</button>
       </div>
 
+      <div class="vocabulary-context-menu hidden" id="vocabularyWordContextMenu" role="menu">
+        <button type="button" data-word-menu-action="select" id="vocabularyWordContextSelect">Chọn từ</button>
+        <button type="button" data-word-menu-action="move">Chuyển đến…</button>
+        <button type="button" data-word-menu-action="bank">Mở trong Word Bank</button>
+        <button type="button" data-word-menu-action="remove" class="danger">Xóa khỏi bộ</button>
+      </div>
+
       <div class="vocabulary-plan-overlay hidden" id="vocabularyPlanOverlay" role="dialog" aria-modal="true" aria-labelledby="vocabularyPlanTitle">
         <form class="vocabulary-plan-dialog" id="vocabularyPlanForm">
           <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">STUDY PLAN</span><h2 id="vocabularyPlanTitle">Study Plan</h2><p>Thiết lập nhịp học phù hợp; lịch ôn sẽ được cập nhật sau mỗi buổi.</p></div><button type="button" id="closeVocabularyPlan" aria-label="Đóng">×</button></div>
