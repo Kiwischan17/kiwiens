@@ -70,25 +70,25 @@ function vocabularyFolderMarkup(set,index=0){
   const count=(set.wordIds||[]).length;
   const plan=Boolean(set.plan?.sessions?.length);
   const learned=Math.min(count,Number(set.plan?.learned||0));
-  const status=plan?(set.plan.status==="paused"?"Đã tạm dừng":"Đang học"):"Chưa có kế hoạch";
   const today=vocabularyDateKey(new Date());
   const nextSession=plan?set.plan.sessions.find(session=>session.date>=today):null;
-  const nextLabel=nextSession?"Buổi tiếp theo · "+vocabularyParseDate(nextSession.date).toLocaleDateString("vi-VN"):(count?"Sẵn sàng thiết lập":"Chưa có từ vựng");
+  const nextLabel=nextSession?"Ôn tập: "+vocabularyParseDate(nextSession.date).toLocaleDateString("vi-VN"):(plan?"Chưa có buổi sắp tới":"Chưa thiết lập lịch ôn");
   const progress=count?Math.round(learned/count*100):0;
+  const selected=vocabularySelectedSetIds.has(set.id);
 
-  return `<article class="vocabulary-folder ${vocabularySelectedSetIds.has(set.id)?"selected":""}" tabindex="0" data-set-id="${set.id}" draggable="true" style="--folder-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">
+  return `<article class="vocabulary-folder ${selected?"selected":""}" tabindex="0" data-set-id="${set.id}" draggable="true" style="--folder-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">
     <div class="vocabulary-folder-shape"></div>
     <div class="vocabulary-folder-copy">
-      <div>
-        <span class="vocabulary-folder-index">WORD SET ${String(index+1).padStart(2,"0")}</span>
-        <button type="button" data-set-more="${set.id}" aria-label="Mở menu">
+      <div class="vocabulary-folder-tools">
+        <button class="vocabulary-folder-select" type="button" data-set-select="${set.id}" aria-label="${selected?"Bỏ chọn":"Chọn"} ${vocabularyEscape(set.name)}"><span>${selected?"✓":""}</span></button>
+        <button class="vocabulary-folder-more" type="button" data-set-more="${set.id}" aria-label="Mở menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
         </button>
       </div>
       <h2>${vocabularyEscape(set.name)}</h2>
-      <p>${count} từ · ${status}</p>
-      <div class="vocabulary-folder-footer"><span class="vocabulary-folder-status">${status}</span><span class="vocabulary-folder-next">${nextLabel}</span></div>
+      <p class="vocabulary-folder-count">${count} từ</p>
       <div class="vocabulary-folder-progress"><i style="width:${progress}%"></i></div>
+      <span class="vocabulary-folder-next">${nextLabel}</span>
     </div>
   </article>`;
 }
@@ -172,6 +172,7 @@ function vocabularyBindSetEvents(){
     const mode=event.target.closest("[data-add-words-mode]");if(mode){vocabularyShowAddMode(mode.dataset.addWordsMode);return}
     const emptyCreate=event.target.closest("#vocabularyEmptyCreateSet");if(emptyCreate){vocabularyOpenSetModal();return}
     const more=event.target.closest("[data-set-more]");if(more){event.stopPropagation();vocabularyOpenContextMenu(more.dataset.setMore,event.clientX,event.clientY);return}
+    const select=event.target.closest("[data-set-select]");if(select){event.stopPropagation();const id=select.dataset.setSelect;vocabularySelectedSetIds.has(id)?vocabularySelectedSetIds.delete(id):vocabularySelectedSetIds.add(id);vocabularyRenderFolders();return}
     const action=event.target.closest("[data-set-menu-action]");if(action){vocabularyHandleContextAction(action.dataset.setMenuAction);return}
     const folder=event.target.closest("[data-set-id]");if(folder){const id=folder.dataset.setId;if(event.ctrlKey||event.metaKey||event.shiftKey){vocabularySelectedSetIds.has(id)?vocabularySelectedSetIds.delete(id):vocabularySelectedSetIds.add(id);vocabularyRenderFolders()}else vocabularyOpenSet(id);return}
     const word=event.target.closest("[data-word-id]");if(word){const id=word.dataset.wordId;if(!event.ctrlKey&&!event.metaKey)vocabularySelectedWordIds.clear();vocabularySelectedWordIds.has(id)?vocabularySelectedWordIds.delete(id):vocabularySelectedWordIds.add(id);vocabularyRenderSetDetail(vocabularyOpenSetId);return}
