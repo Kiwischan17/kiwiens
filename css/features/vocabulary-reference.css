@@ -319,7 +319,6 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-folder:hover {transform:translateY(-5px)}
 .vocabulary-folder:hover::before {box-shadow:0 20px 36px rgba(29,39,53,.11)}
 
-.vocabulary-selection-toolbar,
 /* details and other utility surfaces */
 .vocabulary-panel {padding:21px}
 .vocabulary-toolbar input,.vocabulary-toolbar select,
@@ -1122,12 +1121,8 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 
 /* Main content text */
 .vocabulary-detail-back,
-.vocabulary-selection-toolbar strong,
-
 /* Buttons / select controls */
 .vocabulary-set-detail-actions button,
-.vocabulary-selection-toolbar button,
-
 .vocabulary-drop-targets button,
 .vocabulary-icon-button,
 .vocabulary-text-button,
@@ -2386,30 +2381,7 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 }
 
 
-/* V5.3 — hard-disable legacy word selection UI; word actions are right-click only */
-#vocabularyWordSelectionToolbar,
-.vocabulary-word-selection-toolbar{
-  display:none!important;
-}
-
-.vocabulary-set-word.selected{
-  border-color:rgba(22,43,75,.08)!important;
-  background:rgba(255,255,255,.72)!important;
-  box-shadow:none!important;
-}
-
-#vocabularyWordContextMenu{
-  position:fixed;
-  z-index:260;
-}
-
-
 /* V5.4 — multi Word Set selection uses context menu only */
-#vocabularySetSelectionToolbar,
-.vocabulary-selection-toolbar{
-  display:none!important;
-}
-
 #vocabularySetContextMenu [data-single-set-action].hidden{
   display:none!important;
 }
