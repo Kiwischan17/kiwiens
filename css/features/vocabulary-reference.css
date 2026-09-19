@@ -1837,3 +1837,22 @@
     transform:translateY(-5px);
   }
 }
+
+
+/* V4.15 — viewport framing when switching Vocabulary Lab sections */
+#screenVocabulary .vocabulary-view {
+  scroll-margin-top:82px;
+}
+
+#screenVocabulary .vocabulary-view.active {
+  min-height:calc(100vh - 82px);
+}
+
+@media(max-width:900px){
+  #screenVocabulary .vocabulary-view {
+    scroll-margin-top:70px;
+  }
+  #screenVocabulary .vocabulary-view.active {
+    min-height:calc(100vh - 70px);
+  }
+}
