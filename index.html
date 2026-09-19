@@ -393,10 +393,19 @@
               <div class="vocabulary-set-detail-head">
                 <button class="vocabulary-detail-back" id="closeVocabularySetDetail" type="button">← Word Sets</button>
                 <div class="vocabulary-set-title-row"><span class="vocabulary-folder-mark" id="vocabularySetDetailMark"></span><div><span>WORD SET</span><h2 id="vocabularySetDetailName"></h2><p id="vocabularySetDetailMeta"></p></div><button class="vocabulary-detail-menu" id="vocabularySetDetailMenu" type="button" aria-label="Mở menu">···</button></div>
-                <div class="vocabulary-set-detail-actions"><button type="button" id="openAddWordsMenu"><span>＋</span> Thêm từ</button><button type="button" id="openSetPlan">Thiết lập kế hoạch</button></div><div class="vocabulary-drop-targets" id="vocabularySetDropTargets"></div>
+                <div class="vocabulary-drop-targets" id="vocabularySetDropTargets"></div>
               </div>
               <div class="vocabulary-word-selection-toolbar hidden" id="vocabularyWordSelectionToolbar"><strong id="vocabularyWordSelectionCount">0 từ đã chọn</strong><label>Chuyển đến <select id="vocabularyMoveTarget"></select></label><button type="button" id="vocabularyMoveWords">Di chuyển</button><button type="button" id="vocabularyRemoveWords">Xóa khỏi bộ</button><button type="button" id="vocabularyClearWordSelection">Bỏ chọn</button></div>
               <div class="vocabulary-set-word-grid" id="vocabularySetWordGrid"></div>
+
+              <div class="vocabulary-add-fab" id="vocabularyAddFab">
+                <div class="vocabulary-add-fab-menu hidden" id="vocabularyAddFabMenu" role="menu" aria-label="Thêm từ">
+                  <button type="button" data-vocabulary-fab-action="csv"><span>⇧</span><b>Import CSV</b></button>
+                  <button type="button" data-vocabulary-fab-action="bank"><span>Aa</span><b>From Word Bank</b></button>
+                  <button type="button" data-vocabulary-fab-action="manual"><span>＋</span><b>Add manually</b></button>
+                </div>
+                <button class="vocabulary-add-fab-button" id="openAddWordsMenu" type="button" aria-label="Thêm từ" aria-expanded="false">＋</button>
+              </div>
             </section>
           </div>
 
