@@ -328,3 +328,244 @@
   .vocabulary-folder-grid{grid-template-columns:1fr}
   .vocabulary-page-heading h1{font-size:42px}
 }
+
+
+/* V4.1 — calendar clarity + layout fixes from preview review */
+#vocabularyCalendarView {
+  --calendar-copy:11px;
+}
+
+/* Keep the plan filter in its own clear utility row instead of floating over the hero. */
+#screenVocabulary .vocabulary-topbar {
+  position:relative;
+  inset:auto;
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-end;
+  min-height:50px;
+  margin:16px auto -2px;
+  padding:0;
+  max-width:1400px;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+#screenVocabulary .vocabulary-set-picker {
+  display:grid;
+  grid-template-columns:auto 220px;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  color:#667894;
+  font-size:11px;
+  font-weight:750;
+}
+#screenVocabulary .vocabulary-set-picker span {
+  padding:0;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+#screenVocabulary .vocabulary-set-picker select {
+  min-width:220px;
+  min-height:42px;
+  padding:9px 36px 9px 13px;
+  border:1px solid rgba(22,43,75,.11);
+  border-radius:12px;
+  background:#fff;
+  color:#17355e;
+  font-size:12px;
+  font-weight:700;
+  box-shadow:0 7px 18px rgba(22,40,64,.045);
+}
+
+/* The hero now has guaranteed geometry so the decorative shapes never stretch. */
+.vocabulary-calendar-heading {
+  grid-template-columns:minmax(0,1fr) minmax(410px,540px);
+  gap:28px;
+  padding-top:18px;
+}
+.vocabulary-heading-note {
+  width:100%;
+  min-width:0;
+  min-height:132px;
+  padding:28px 228px 24px 34px;
+}
+.vocabulary-book-stack {
+  position:absolute;
+  right:28px;
+  bottom:21px;
+  width:178px;
+  height:88px;
+  transform:rotate(-1deg);
+  transform-origin:center;
+}
+.vocabulary-book-stack i {
+  position:absolute;
+  right:0;
+  width:164px;
+  height:28px;
+  box-sizing:border-box;
+}
+.vocabulary-book-stack i:nth-child(1){right:0;bottom:0}
+.vocabulary-book-stack i:nth-child(2){right:8px;bottom:27px}
+.vocabulary-book-stack i:nth-child(3){right:1px;bottom:54px}
+.vocabulary-leaf {
+  right:194px;
+  bottom:25px;
+  width:5px;
+  height:63px;
+  transform:rotate(-7deg);
+}
+.vocabulary-leaf::before,.vocabulary-leaf::after {
+  width:27px;
+  height:13px;
+}
+
+/* Make the calendar fit in one useful viewport without sacrificing readability. */
+.vocabulary-calendar-card {padding:19px}
+.vocabulary-calendar-head {margin-bottom:14px}
+.vocabulary-month-controls h2 {
+  min-width:195px;
+  font-size:26px;
+}
+.vocabulary-calendar-legend {font-size:10px}
+.vocabulary-calendar-weekdays span {
+  padding:10px 4px;
+  font-size:10px;
+  font-weight:800;
+}
+.vocabulary-calendar-day {
+  min-height:70px;
+  padding:9px 10px;
+}
+.vocabulary-day-number {
+  font-size:12px;
+  font-weight:800;
+}
+.vocabulary-calendar-day.today .vocabulary-day-number {
+  width:26px;
+  height:26px;
+}
+.vocabulary-calendar-tag {
+  margin-top:3px;
+  padding:4px 6px;
+  font-size:8px;
+}
+
+/* Today's Review: readable empty and populated states. */
+.vocabulary-day-card {padding:22px}
+.vocabulary-day-heading>div>span {
+  font-size:10px;
+  letter-spacing:.12em;
+}
+.vocabulary-day-heading h2 {font-size:26px}
+.vocabulary-today-badge {font-size:10px}
+.vocabulary-session-meta h3 {font-size:20px}
+.vocabulary-session-meta span {
+  font-size:10px;
+  color:#718097;
+}
+.vocabulary-session-list {min-height:144px}
+.vocabulary-session-empty {
+  min-height:144px;
+  padding:20px;
+  color:#718098;
+  font-size:11px;
+  line-height:1.55;
+}
+.vocabulary-agenda-group header b {font-size:14px}
+.vocabulary-agenda-group>div strong {font-size:10px}
+.vocabulary-agenda-group>div span {font-size:9px}
+.vocabulary-set-progress>div:first-child {font-size:10px}
+.vocabulary-set-progress>p {
+  font-size:9px;
+  line-height:1.55;
+}
+.vocabulary-start-session {
+  min-height:47px;
+  font-size:11px;
+}
+
+/* Weekly overview is now a real glanceable summary rather than tiny microcopy. */
+.vocabulary-week-overview {
+  grid-template-columns:235px minmax(0,1fr);
+  gap:22px;
+  margin-top:16px;
+  padding:18px 20px;
+}
+.vocabulary-week-overview h2 {
+  margin:0 0 5px;
+  font-size:20px;
+}
+.vocabulary-week-overview p {
+  font-size:10px;
+  line-height:1.45;
+}
+.vocabulary-week-bars {gap:10px}
+.vocabulary-week-day {display:grid;gap:5px;text-align:center}
+.vocabulary-week-day span,
+.vocabulary-week-day b {
+  color:#65758d;
+  font-size:9px;
+  line-height:1.2;
+}
+.vocabulary-week-day b {font-weight:800}
+.vocabulary-week-track {
+  height:8px;
+  margin:1px 0;
+  background:#eeece8;
+}
+
+/* Slightly stronger default copy across the lab; previous 7–9px utility type was too small. */
+.vocabulary-sidebar-summary span,
+.vocabulary-sidebar-summary p,
+.vocabulary-folder-index,
+.vocabulary-folder-status,
+.vocabulary-folder-next {
+  font-size:9px;
+}
+.vocabulary-folder-copy p {font-size:10px}
+.vocabulary-context-menu button {font-size:10px}
+
+@media(max-width:1180px){
+  #screenVocabulary .vocabulary-set-picker {
+    grid-template-columns:auto 200px;
+  }
+  #screenVocabulary .vocabulary-set-picker select {min-width:200px}
+  .vocabulary-calendar-heading {grid-template-columns:minmax(0,1fr) minmax(360px,44vw)}
+  .vocabulary-heading-note {padding-right:190px}
+  .vocabulary-book-stack {right:20px;transform:scale(.9) rotate(-1deg);transform-origin:right bottom}
+  .vocabulary-leaf {right:168px}
+}
+@media(max-width:1060px){
+  #screenVocabulary .vocabulary-topbar {margin-top:10px}
+  .vocabulary-calendar-heading {grid-template-columns:1fr}
+  .vocabulary-heading-note {width:100%;max-width:none}
+  .vocabulary-week-overview {grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  #screenVocabulary .vocabulary-topbar {
+    min-height:auto;
+    margin:14px 0 0;
+  }
+  #screenVocabulary .vocabulary-set-picker {
+    width:100%;
+    grid-template-columns:1fr;
+    gap:6px;
+  }
+  #screenVocabulary .vocabulary-set-picker select {
+    width:100%;
+    min-width:0;
+  }
+}
+@media(max-width:620px){
+  .vocabulary-heading-note {padding:24px 145px 22px 22px}
+  .vocabulary-book-stack {right:10px;transform:scale(.68) rotate(-1deg);transform-origin:right bottom}
+  .vocabulary-leaf {display:none}
+  .vocabulary-calendar-card {padding:11px}
+  .vocabulary-calendar-day {min-height:56px;padding:6px}
+  .vocabulary-calendar-weekdays span {font-size:8px}
+  .vocabulary-week-bars {grid-template-columns:repeat(7,minmax(38px,1fr));overflow-x:auto;padding-bottom:3px}
+}
