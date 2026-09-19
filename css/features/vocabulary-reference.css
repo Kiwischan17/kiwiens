@@ -1442,3 +1442,22 @@
   font:600 16px/1.35 var(--vl-sans);
   letter-spacing:0;
 }
+
+
+/* V4.10 — gentle secondary line for the minimal Word Set empty state */
+.vocabulary-set-empty-simple {
+  align-content:center;
+  gap:6px;
+}
+.vocabulary-set-empty-simple h2 {
+  margin:0;
+  color:#17355e;
+  font:750 18px/1.35 var(--vl-sans);
+  letter-spacing:0;
+}
+.vocabulary-set-empty-simple p {
+  margin:0;
+  color:#7b8798;
+  font-size:11px;
+  line-height:1.45;
+}
