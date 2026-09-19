@@ -1368,3 +1368,25 @@
     min-width:205px;
   }
 }
+
+
+/* V4.8 — keep floating + pinned to the viewport while scrolling
+   The generic .app-screen entrance animation leaves a transform on the screen,
+   which makes fixed children behave like they are fixed to the page section.
+   Remove only that transform for Vocabulary Lab so the FAB stays screen-fixed. */
+#screenVocabulary.app-screen.active {
+  animation:none;
+  transform:none;
+}
+
+.vocabulary-add-fab {
+  position:fixed;
+  right:34px;
+  bottom:30px;
+}
+@media(max-width:820px){
+  .vocabulary-add-fab {
+    right:20px;
+    bottom:20px;
+  }
+}
