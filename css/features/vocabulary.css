@@ -30,7 +30,7 @@
 .vocabulary-lab-shell {
   display:block;
   min-width:0;
-  min-height:100dvh;
+  min-height:calc(100dvh - 76px);
   padding-left:220px;
   overflow-x:clip;
 }
@@ -42,7 +42,7 @@
   z-index:40;
   display:flex;
   width:220px;
-  height:100dvh;
+  height:calc(100dvh - 76px);
   flex-direction:column;
   box-sizing:border-box;
   padding:27px 18px 20px;
@@ -318,7 +318,7 @@ body:has(#screenVocabulary.active) .site-footer {
   width:calc(100% - 220px);
   margin-left:220px;
   border-top:0;
-  background:transparent;
+  background:linear-gradient(120deg,#fcfaf7 0%,#faf6f1 48%,#fffaf7 100%);
   color:rgba(99,108,126,.68);
 }
 body:has(#screenVocabulary.active) .site-footer::before {
@@ -335,9 +335,9 @@ body:has(#screenVocabulary.active) .site-footer span:first-child {
 }
 
 
-.vocabulary-lab-shell {display:block;min-width:0;min-height:100dvh;padding-left:220px;overflow-x:clip}
+.vocabulary-lab-shell {display:block;min-width:0;min-height:calc(100dvh - 76px);padding-left:220px;overflow-x:clip}
 .vocabulary-sidebar {
-  top:0;height:100dvh;padding:30px 18px 22px;
+  top:0;height:calc(100dvh - 76px);padding:30px 18px 22px;
   border-right:0;
   background:linear-gradient(180deg,rgba(255,253,250,.94) 0%,rgba(255,253,250,.86) 66%,rgba(255,253,250,.48) 88%,transparent 100%);
   box-shadow:12px 0 34px rgba(52,44,44,.025);
@@ -480,7 +480,7 @@ body:has(#screenVocabulary.active) .site-footer span:first-child {
   .vocabulary-practice-grid {grid-template-columns:1fr 1fr}.vocabulary-progress-grid {grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:900px){
-  .vocabulary-lab-shell {padding-left:0}.vocabulary-content {min-width:0}.vocabulary-sidebar {position:fixed;top:0;bottom:0;left:0;width:245px;height:100dvh;transform:translateX(-105%);transition:transform .25s ease}.vocabulary-lab-shell.menu-open .vocabulary-sidebar {transform:none}
+  .vocabulary-lab-shell {padding-left:0}.vocabulary-content {min-width:0}.vocabulary-sidebar {position:fixed;top:0;bottom:0;left:0;width:245px;height:calc(100dvh - 76px);transform:translateX(-105%);transition:transform .25s ease}.vocabulary-lab-shell.menu-open .vocabulary-sidebar {transform:none}
   .vocabulary-content {padding:0 20px 55px}.vocabulary-topbar {position:relative;top:auto;right:auto;display:flex;min-height:58px}.vocabulary-menu-button {display:grid}.vocabulary-set-picker {margin-left:auto}
   .vocabulary-page-heading,.vocabulary-page-heading.compact {min-height:0;padding:28px 0 24px}.vocabulary-page-heading h1 {font-size:42px}
   .vocabulary-word-bank,.vocabulary-flashcard-view {grid-template-columns:1fr}.vocabulary-form-panel {position:relative;top:auto}.vocabulary-flashcard-tools {display:grid;grid-template-columns:1fr 1fr;gap:10px}.vocabulary-flashcard-tools h3,.vocabulary-flashcard-tools p {grid-column:1/-1}
