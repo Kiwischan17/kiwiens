@@ -77,7 +77,7 @@ function vocabularyFolderMarkup(set,index=0){
   const progress=count?Math.round(learned/count*100):0;
   const selected=vocabularySelectedSetIds.has(set.id);
 
-  return `<article class="vocabulary-folder ${selected?"selected":""}" tabindex="0" data-set-id="${set.id}" draggable="true" style="--folder-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">
+  return `<article class="vocabulary-folder ${selected?"selected":""}" tabindex="0" data-set-id="${set.id}" style="--folder-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">
     <div class="vocabulary-folder-shape"></div>
     <div class="vocabulary-folder-copy">
       <div class="vocabulary-folder-tools">
@@ -229,22 +229,61 @@ function vocabularyBindSetEvents(){
   vocabularyElement("#vocabularyBankPickerSearch")?.addEventListener("input",vocabularyRenderBankPicker);vocabularyElement("#vocabularyBankPickerList")?.addEventListener("change",vocabularyUpdateBankSelection);vocabularyElement("#vocabularyAddSelectedWords")?.addEventListener("click",vocabularyAddSelectedFromBank);vocabularyElement("#vocabularyManualWordForm")?.addEventListener("submit",vocabularyAddManualWord);vocabularyElement("#vocabularyCsvInput")?.addEventListener("change",event=>vocabularyImportCsv(event.target.files?.[0]));
   
   vocabularyElement("#vocabularyActiveSet")?.addEventListener("change",event=>{vocabularyCalendarFilter=event.target.value;vocabularyRenderCalendar()});
-  const folderGrid=vocabularyElement("#vocabularyFolderGrid");let lassoState=null;
-  folderGrid?.addEventListener("pointerdown",event=>{if(event.button!==0||event.target.closest("[data-set-id]"))return;const rect=folderGrid.getBoundingClientRect();lassoState={startX:event.clientX-rect.left,startY:event.clientY-rect.top,rect};const lasso=vocabularyElement("#vocabularySetLasso");if(lasso){lasso.style.cssText=`display:block;left:${lassoState.startX}px;top:${lassoState.startY}px;width:0;height:0`};folderGrid.setPointerCapture(event.pointerId)});
-  folderGrid?.addEventListener("pointermove",event=>{if(!lassoState)return;const x=event.clientX-lassoState.rect.left;const y=event.clientY-lassoState.rect.top;const left=Math.min(x,lassoState.startX);const top=Math.min(y,lassoState.startY);const width=Math.abs(x-lassoState.startX);const height=Math.abs(y-lassoState.startY);const lasso=vocabularyElement("#vocabularySetLasso");if(lasso)Object.assign(lasso.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});vocabularySelectedSetIds.clear();folderGrid.querySelectorAll("[data-set-id]").forEach(folder=>{const box=folder.getBoundingClientRect();const local={left:box.left-lassoState.rect.left,top:box.top-lassoState.rect.top,right:box.right-lassoState.rect.left,bottom:box.bottom-lassoState.rect.top};const hit=local.left<left+width&&local.right>left&&local.top<top+height&&local.bottom>top;if(hit)vocabularySelectedSetIds.add(folder.dataset.setId);folder.classList.toggle("selected",hit)})});
-  folderGrid?.addEventListener("pointerup",event=>{
+  const folderGrid=vocabularyElement("#vocabularyFolderGrid");
+  let lassoState=null;
+  let suppressFolderGridClick=false;
+
+  function vocabularyFinishLasso(event,cancelled=false){
     if(!lassoState)return;
-    folderGrid.releasePointerCapture(event.pointerId);
+    const wasActive=lassoState.active;
+    if(folderGrid.hasPointerCapture(event.pointerId))folderGrid.releasePointerCapture(event.pointerId);
     lassoState=null;
     const lasso=vocabularyElement("#vocabularySetLasso");if(lasso)lasso.style.display="none";
+    if(cancelled||!wasActive)return;
+    suppressFolderGridClick=true;
+    setTimeout(()=>{suppressFolderGridClick=false},0);
     if(vocabularySelectedSetIds.size){
-      const first=[...vocabularySelectedSetIds][0];
-      vocabularyOpenContextMenu(first,event.clientX+8,event.clientY+8,true);
+      vocabularyOpenContextMenu([...vocabularySelectedSetIds][0],event.clientX+8,event.clientY+8,true);
     }else{
       vocabularyCloseContextMenu();
     }
+  }
+
+  folderGrid?.addEventListener("pointerdown",event=>{
+    if(event.button!==0||!event.isPrimary||event.target.closest("button,a,input,select,textarea"))return;
+    const rect=folderGrid.getBoundingClientRect();
+    lassoState={pointerId:event.pointerId,startClientX:event.clientX,startClientY:event.clientY,startX:event.clientX-rect.left,startY:event.clientY-rect.top,rect,active:false};
+    vocabularyCloseContextMenu();
+    folderGrid.setPointerCapture(event.pointerId);
   });
+  folderGrid?.addEventListener("pointermove",event=>{
+    if(!lassoState||event.pointerId!==lassoState.pointerId)return;
+    const dx=event.clientX-lassoState.startClientX;
+    const dy=event.clientY-lassoState.startClientY;
+    if(!lassoState.active&&Math.hypot(dx,dy)<6)return;
+    lassoState.active=true;
+    event.preventDefault();
+    const x=event.clientX-lassoState.rect.left;
+    const y=event.clientY-lassoState.rect.top;
+    const left=Math.min(x,lassoState.startX);
+    const top=Math.min(y,lassoState.startY);
+    const width=Math.abs(x-lassoState.startX);
+    const height=Math.abs(y-lassoState.startY);
+    const lasso=vocabularyElement("#vocabularySetLasso");
+    if(lasso)Object.assign(lasso.style,{display:"block",left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
+    const selection={left:Math.min(lassoState.startClientX,event.clientX),top:Math.min(lassoState.startClientY,event.clientY),right:Math.max(lassoState.startClientX,event.clientX),bottom:Math.max(lassoState.startClientY,event.clientY)};
+    vocabularySelectedSetIds.clear();
+    folderGrid.querySelectorAll("[data-set-id]").forEach(folder=>{
+      const box=folder.getBoundingClientRect();
+      const hit=box.left<selection.right&&box.right>selection.left&&box.top<selection.bottom&&box.bottom>selection.top;
+      if(hit)vocabularySelectedSetIds.add(folder.dataset.setId);
+      folder.classList.toggle("selected",hit);
+    });
+  });
+  folderGrid?.addEventListener("pointerup",event=>vocabularyFinishLasso(event));
+  folderGrid?.addEventListener("pointercancel",event=>vocabularyFinishLasso(event,true));
   document.addEventListener("click",event=>{
+    if(suppressFolderGridClick&&event.target.closest("#vocabularyFolderGrid")){event.preventDefault();suppressFolderGridClick=false;return}
     const fabAction=event.target.closest("[data-vocabulary-fab-action]");if(fabAction){event.stopPropagation();vocabularyHandleFabAction(fabAction.dataset.vocabularyFabAction);return}
     if(!event.target.closest("#vocabularyAddFab"))vocabularyToggleAddFab(false);
     const close=event.target.closest("[data-close-vocabulary-modal]");if(close){vocabularyCloseModal(close.dataset.closeVocabularyModal);return}
