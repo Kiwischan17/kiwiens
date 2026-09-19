@@ -133,7 +133,6 @@ function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   if(!preserveSelection&&!vocabularySelectedSetIds.has(id)){vocabularySelectedSetIds.clear();vocabularySelectedSetIds.add(id);vocabularyRenderFolders()}
   const multiple=vocabularySelectedSetIds.size>1;
   document.querySelectorAll("#vocabularySetContextMenu [data-single-set-action]").forEach(button=>button.classList.toggle("hidden",multiple));
-  const summary=vocabularyElement("#vocabularySetContextSummary");if(summary){summary.textContent=multiple?vocabularySelectedSetIds.size+" mục đã chọn":"";summary.classList.toggle("hidden",!multiple)}
   const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+vocabularySelectedSetIds.size+" Word Sets":"Xóa Word Set";
   vocabularyPositionContextMenu(vocabularyElement("#vocabularySetContextMenu"),x,y)
 }
