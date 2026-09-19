@@ -1395,3 +1395,70 @@
   .vocabulary-add-options>button,
   .vocabulary-add-options>.vocabulary-add-option{min-height:116px}
 }
+
+
+/* Word Set detail — clean open state and shared manual form */
+#vocabularyWordSetsView.set-open>.vocabulary-page-heading{display:none}
+#vocabularyWordSetsView.set-open{padding-top:30px}
+.vocabulary-set-detail-head{
+  padding:22px 24px;
+  border-radius:20px;
+}
+.vocabulary-set-title-row{margin-top:15px}
+.vocabulary-set-title-row h2{font-size:clamp(28px,3vw,40px)}
+.vocabulary-set-detail-actions{margin-top:17px}
+.vocabulary-set-word-grid:has(.vocabulary-set-empty){
+  grid-template-columns:minmax(0,1fr);
+  min-height:440px;
+  padding:22px 0 0;
+}
+.vocabulary-set-word-grid:has(.vocabulary-set-empty) .vocabulary-set-empty{
+  justify-self:center;
+  width:min(100%,590px);
+}
+.vocabulary-manual-form{
+  width:min(100%,520px);
+  margin:0 auto;
+  padding:4px 2px 2px;
+}
+.vocabulary-manual-form .vocabulary-panel-heading{
+  margin-bottom:18px;
+  padding:0;
+}
+.vocabulary-manual-form .vocabulary-panel-heading .vocabulary-eyebrow{
+  margin-bottom:8px;
+}
+.vocabulary-manual-form .vocabulary-panel-heading h2{
+  margin:0 0 5px;
+  color:var(--vl-ink);
+  font:600 25px/1.15 var(--vl-display);
+  letter-spacing:-.02em;
+}
+.vocabulary-manual-form .vocabulary-panel-heading p{
+  margin:0;
+  color:#748095;
+  font-size:10px;
+  line-height:1.55;
+}
+.vocabulary-manual-form .vocabulary-form{gap:12px}
+.vocabulary-manual-form .vocabulary-field span{font-size:9px}
+.vocabulary-manual-form .vocabulary-field input{
+  min-height:44px;
+  background:#fffdfa;
+}
+.vocabulary-manual-form .vocabulary-auto-topic input{
+  border-color:rgba(221,191,197,.72);
+  background:linear-gradient(145deg,#fbf2f3,#f7ecee);
+  color:#a34d60;
+  font-weight:750;
+  cursor:default;
+}
+.vocabulary-manual-form .vocabulary-start-session{
+  min-height:44px;
+  margin-top:3px;
+}
+@media (max-width:680px){
+  #vocabularyWordSetsView.set-open{padding-top:18px}
+  .vocabulary-set-detail-head{padding:18px}
+  .vocabulary-set-word-grid:has(.vocabulary-set-empty){min-height:370px}
+}
