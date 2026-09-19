@@ -66,16 +66,38 @@ vocabularyRefresh=async function(){
   if(vocabularyElement("#vocabularyFlashcardsView")?.classList.contains("active"))vocabularyPrepareCards();
 };
 
-function vocabularyFolderMarkup(set){
-  const count=(set.wordIds||[]).length;const plan=set.plan?.sessions?.length;const learned=Math.min(count,Number(set.plan?.learned||0));const status=plan?(set.plan.status==="paused"?"Đã tạm dừng":"Đang học"):"Chưa thiết lập kế hoạch";
-  return `<article class="vocabulary-folder ${vocabularySelectedSetIds.has(set.id)?"selected":""}" tabindex="0" data-set-id="${set.id}" draggable="true" style="--folder-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}"><div class="vocabulary-folder-shape"><span></span></div><div class="vocabulary-folder-copy"><div><h2>${vocabularyEscape(set.name)}</h2><button type="button" data-set-more="${set.id}" aria-label="Mở menu">···</button></div><p>${count} từ · ${status}</p>${plan?`<div class="vocabulary-folder-progress"><i style="width:${count?learned/count*100:0}%"></i></div>`:""}</div></article>`;
+function vocabularyFolderMarkup(set,index=0){
+  const count=(set.wordIds||[]).length;
+  const plan=Boolean(set.plan?.sessions?.length);
+  const learned=Math.min(count,Number(set.plan?.learned||0));
+  const status=plan?(set.plan.status==="paused"?"Đã tạm dừng":"Đang học"):"Chưa có kế hoạch";
+  const today=vocabularyDateKey(new Date());
+  const nextSession=plan?set.plan.sessions.find(session=>session.date>=today):null;
+  const nextLabel=nextSession?"Buổi tiếp theo · "+vocabularyParseDate(nextSession.date).toLocaleDateString("vi-VN"):(count?"Sẵn sàng thiết lập":"Chưa có từ vựng");
+  const progress=count?Math.round(learned/count*100):0;
+
+  return `<article class="vocabulary-folder ${vocabularySelectedSetIds.has(set.id)?"selected":""}" tabindex="0" data-set-id="${set.id}" draggable="true" style="--folder-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">
+    <div class="vocabulary-folder-shape"></div>
+    <div class="vocabulary-folder-copy">
+      <div>
+        <span class="vocabulary-folder-index">WORD SET ${String(index+1).padStart(2,"0")}</span>
+        <button type="button" data-set-more="${set.id}" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+        </button>
+      </div>
+      <h2>${vocabularyEscape(set.name)}</h2>
+      <p>${count} từ · ${status}</p>
+      <div class="vocabulary-folder-footer"><span class="vocabulary-folder-status">${status}</span><span class="vocabulary-folder-next">${nextLabel}</span></div>
+      <div class="vocabulary-folder-progress"><i style="width:${progress}%"></i></div>
+    </div>
+  </article>`;
 }
 
 function vocabularyRenderFolders(){
   const grid=vocabularyElement("#vocabularyFolderGrid");if(!grid)return;
   const detail=vocabularyElement("#vocabularySetDetail");grid.classList.toggle("hidden",Boolean(vocabularyOpenSetId));detail?.classList.toggle("hidden",!vocabularyOpenSetId);
   if(!vocabularySets.length){grid.innerHTML='<div class="vocabulary-folder-empty"><span>▱</span><h2>Chưa có Word Set</h2><p>Tạo Word Set đầu tiên để tổ chức từ vựng và thiết lập kế hoạch học riêng.</p><button type="button" id="vocabularyEmptyCreateSet">Tạo Word Set</button></div>';return}
-  grid.innerHTML=vocabularySets.map(vocabularyFolderMarkup).join("")+ '<div class="vocabulary-lasso" id="vocabularySetLasso"></div>';
+  grid.innerHTML=vocabularySets.map((set,index)=>vocabularyFolderMarkup(set,index)).join("")+ '<div class="vocabulary-lasso" id="vocabularySetLasso"></div>';
   vocabularyUpdateSetSelectionBar();
 }
 
