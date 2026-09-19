@@ -2436,3 +2436,80 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
     bottom:20px;
   }
 }
+
+
+/* V5.7 — fixed Word Set folder sizing: 6 per row on laptop */
+#vocabularyWordSetsView .vocabulary-folder-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:20px 18px;
+  align-items:start;
+}
+
+#vocabularyWordSetsView .vocabulary-folder{
+  width:100%;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1.42 / 1;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-copy{
+  inset:58px 14px 13px 15px;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-copy h2{
+  margin-top:8px;
+  font-size:18px;
+  line-height:1.08;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-copy p{
+  font-size:8.5px;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-next{
+  font-size:8.5px;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-progress{
+  height:4px;
+}
+
+@media(max-width:1400px){
+  #vocabularyWordSetsView .vocabulary-folder-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+}
+
+@media(max-width:1180px){
+  #vocabularyWordSetsView .vocabulary-folder-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+@media(max-width:900px){
+  #vocabularyWordSetsView .vocabulary-folder-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:680px){
+  #vocabularyWordSetsView .vocabulary-folder-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px 12px;
+  }
+
+  #vocabularyWordSetsView .vocabulary-folder{
+    aspect-ratio:1.35 / 1;
+  }
+}
+
+@media(max-width:440px){
+  #vocabularyWordSetsView .vocabulary-folder-grid{
+    grid-template-columns:1fr;
+  }
+
+  #vocabularyWordSetsView .vocabulary-folder{
+    aspect-ratio:1.65 / 1;
+  }
+}
