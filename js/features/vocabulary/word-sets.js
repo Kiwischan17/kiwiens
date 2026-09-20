@@ -139,7 +139,7 @@ function vocabularyRenderSetDetail(id){
   vocabularyRenderMoveTargets();
 }
 
-function vocabularyRenderMoveTargets(){const target=vocabularyElement("#vocabularyMoveTarget");const dropTargets=vocabularyElement("#vocabularySetDropTargets");const options=vocabularySets.filter(set=>set.id!==vocabularyOpenSetId);if(target)target.innerHTML=options.length?options.map(set=>`<option value="${set.id}">${vocabularyEscape(set.name)}</option>`).join(""):'<option value="">Không có Word Set khác</option>';if(dropTargets)dropTargets.innerHTML=options.length?'<span>Kéo từ đã chọn vào:</span>'+options.map(set=>`<button type="button" data-word-drop-set="${set.id}" style="--drop-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">${vocabularyEscape(set.name)}</button>`).join(""):''}
+function vocabularyRenderMoveTargets(){const target=vocabularyElement("#vocabularyMoveTarget");const dropTargets=vocabularyElement("#vocabularySetDropTargets");const options=vocabularySets.filter(set=>set.id!==vocabularyOpenSetId&&set.kind!=="folder");if(target)target.innerHTML=options.length?options.map(set=>`<option value="${set.id}">${vocabularyEscape(set.name)}</option>`).join(""):'<option value="">Không có Word Set khác</option>';if(dropTargets)dropTargets.innerHTML=options.length?'<span>Kéo từ đã chọn vào:</span>'+options.map(set=>`<button type="button" data-word-drop-set="${set.id}" style="--drop-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">${vocabularyEscape(set.name)}</button>`).join(""):''}
 function vocabularyOpenSetModal(id="",kind="set",parentId=null){
   const form=vocabularyElement("#vocabularySetForm");form?.reset();
   vocabularyEditingSetId=id;vocabularyCreatingKind=kind;vocabularyCreatingParentId=parentId;
@@ -172,10 +172,14 @@ function vocabularyPositionContextMenu(menu,x,y){
 
 function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   vocabularyContextSetId=id;vocabularyCloseWordContextMenu();
-  if(!preserveSelection&&!vocabularySelectedSetIds.has(id)){vocabularySelectedSetIds.clear();vocabularySelectedSetIds.add(id);vocabularyRenderFolders()}
-  const multiple=vocabularySelectedSetIds.size>1;
+  if(!preserveSelection&&!vocabularySelectedSetIds.has(id)){
+    vocabularySelectedSetIds.clear();vocabularySelectedSetIds.add(id);
+    vocabularyOpenSetId?vocabularyRenderSetDetail(vocabularyOpenSetId):vocabularyRenderFolders()
+  }
+  const multiple=vocabularySelectedSetIds.size>1;const current=vocabularyGetSet(id);const folderOnly=current?.kind==="folder";
   document.querySelectorAll("#vocabularySetContextMenu [data-single-set-action]").forEach(button=>button.classList.toggle("hidden",multiple));
-  const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+vocabularySelectedSetIds.size+" Word Sets":"Xóa Word Set";
+  document.querySelectorAll('#vocabularySetContextMenu [data-set-menu-action="review"],#vocabularySetContextMenu [data-set-menu-action="plan"]').forEach(button=>button.classList.toggle("hidden",folderOnly||multiple));
+  const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+vocabularySelectedSetIds.size+" mục":(folderOnly?"Xóa Folder":"Xóa Word Set");
   vocabularyPositionContextMenu(vocabularyElement("#vocabularySetContextMenu"),x,y)
 }
 function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden");vocabularyElement("#vocabularySetContextTargets")?.classList.add("hidden")}
