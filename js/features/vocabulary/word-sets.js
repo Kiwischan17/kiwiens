@@ -287,13 +287,25 @@ async function vocabularyMoveSets(ids,targetParentId){
 function vocabularySiblingOrder(parentId){return vocabularySetChildren(parentId||null)}
 function vocabularySetDropParentFromElement(element){
   if(!element)return undefined;
-  if(element.matches("[data-set-breadcrumb-root]"))return null;
-  if(element.matches("[data-set-breadcrumb]"))return element.dataset.setBreadcrumb||null;
+  if(element.matches("[data-set-breadcrumb-root],[data-set-drop-parent-root]"))return null;
+  if(element.matches("[data-set-breadcrumb],[data-set-drop-parent]"))return element.dataset.setBreadcrumb||element.dataset.setDropParent||null;
   if(element.matches("#closeVocabularySetDetail")){
     const current=vocabularyGetSet(vocabularyOpenSetId);
     return current?.parentId||null;
   }
   return undefined;
+}
+function vocabularySetPathLabel(set){
+  const path=[];let current=set;
+  while(current){path.unshift(current.name);current=vocabularyGetSet(current.parentId)}
+  return path.join(" / ");
+}
+function vocabularyRenderSetDropRail(draggedId){
+  const rail=vocabularyElement("#vocabularySetDropRail");if(!rail)return;
+  const invalid=new Set([draggedId]);vocabularySetDescendantIds(draggedId).forEach(id=>invalid.add(id));
+  const options=vocabularySets.filter(set=>!invalid.has(set.id));
+  rail.innerHTML='<span>Thả vào:</span><button type="button" data-set-drop-parent-root>Word Sets</button>'+options.map(set=>'<button type="button" data-set-drop-parent="'+set.id+'">'+vocabularyEscape(vocabularySetPathLabel(set))+'</button>').join("");
+  rail.classList.remove("hidden");
 }
 async function vocabularyMoveSetRelative(id,targetId,mode){
   const moving=vocabularyGetSet(id),target=vocabularyGetSet(targetId);if(!moving||!target||id===targetId)return;
@@ -512,6 +524,7 @@ function vocabularyBindSetEvents(){
   document.addEventListener("dragstart",event=>{
     const folder=event.target.closest("[data-set-id]");if(!folder)return;
     vocabularyDraggedSetId=folder.dataset.setId;
+    vocabularyRenderSetDropRail(vocabularyDraggedSetId);
     event.dataTransfer.effectAllowed="move";
     event.dataTransfer.setData("text/vocabulary-set",vocabularyDraggedSetId);
     folder.classList.add("dragging");
@@ -519,12 +532,13 @@ function vocabularyBindSetEvents(){
   document.addEventListener("dragend",event=>{
     event.target.closest("[data-set-id]")?.classList.remove("dragging");
     vocabularyDraggedSetId="";
+    vocabularyElement("#vocabularySetDropRail")?.classList.add("hidden");
     document.querySelectorAll(".vocabulary-folder.drag-before,.vocabulary-folder.drag-after,.vocabulary-folder.drag-inside").forEach(el=>el.classList.remove("drag-before","drag-after","drag-inside"));document.querySelectorAll(".vocabulary-drop-parent-active").forEach(el=>el.classList.remove("vocabulary-drop-parent-active"));
   });
   document.addEventListener("dragover",event=>{
     if(!vocabularyDraggedSetId)return;
 
-    const breadcrumbTarget=event.target.closest("[data-set-breadcrumb-root],[data-set-breadcrumb],#closeVocabularySetDetail");
+    const breadcrumbTarget=event.target.closest("[data-set-breadcrumb-root],[data-set-breadcrumb],[data-set-drop-parent-root],[data-set-drop-parent],#closeVocabularySetDetail");
     if(breadcrumbTarget){
       const parentId=vocabularySetDropParentFromElement(breadcrumbTarget);
       if(parentId===undefined||!vocabularyCanMoveSet(vocabularyDraggedSetId,parentId))return;
@@ -549,7 +563,7 @@ function vocabularyBindSetEvents(){
   document.addEventListener("drop",event=>{
     if(!vocabularyDraggedSetId)return;
 
-    const breadcrumbTarget=event.target.closest("[data-set-breadcrumb-root],[data-set-breadcrumb],#closeVocabularySetDetail");
+    const breadcrumbTarget=event.target.closest("[data-set-breadcrumb-root],[data-set-breadcrumb],[data-set-drop-parent-root],[data-set-drop-parent],#closeVocabularySetDetail");
     if(breadcrumbTarget){
       const parentId=vocabularySetDropParentFromElement(breadcrumbTarget);
       if(parentId===undefined||!vocabularyCanMoveSet(vocabularyDraggedSetId,parentId))return;
