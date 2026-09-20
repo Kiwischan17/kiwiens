@@ -3431,3 +3431,55 @@ body.vocabulary-bank-lassoing{
   .vocabulary-fc-source-trigger{min-height:70px;padding:11px 13px}
   .vocabulary-fc-source-options button{padding-left:73px}
 }
+
+
+/* V8.7 — true 3D Flip flashcard animation */
+.vocabulary-fc-flip-card{
+  position:relative!important;
+  padding:0!important;
+  perspective:1200px!important;
+  transform-style:preserve-3d!important;
+  cursor:pointer;
+  background:transparent!important;
+  overflow:visible!important;
+}
+
+.vocabulary-fc-flip-card .vocabulary-flashcard-side{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  will-change:transform;
+  transition:transform .62s cubic-bezier(.2,.7,.2,1),box-shadow .62s ease;
+}
+
+.vocabulary-fc-flip-card .front{
+  transform:rotateY(0deg);
+  z-index:2;
+}
+
+.vocabulary-fc-flip-card .back{
+  transform:rotateY(180deg);
+  z-index:1;
+}
+
+.vocabulary-fc-flip-card.flipped .front{
+  transform:rotateY(-180deg);
+  z-index:1;
+}
+
+.vocabulary-fc-flip-card.flipped .back{
+  transform:rotateY(0deg);
+  z-index:2;
+}
+
+.vocabulary-fc-flip-card:active .vocabulary-flashcard-side{
+  box-shadow:0 14px 34px rgba(37,48,68,.09);
+}
+
+@media(prefers-reduced-motion:reduce){
+  .vocabulary-fc-flip-card .vocabulary-flashcard-side{
+    transition:none!important;
+  }
+}
