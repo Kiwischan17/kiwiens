@@ -3586,13 +3586,6 @@ body.vocabulary-bank-lassoing{
   border-radius:8px;
   background:rgba(239,132,160,.16);
 }
-.vocabulary-fc-mode-grid button.active{position:relative}
-.vocabulary-fc-mode-grid button.active::after{
-  position:absolute;top:7px;right:8px;
-  display:grid;width:18px;height:18px;place-items:center;
-  border-radius:6px;background:#e56284;color:#fff;
-  content:"✓";font-size:9px;font-weight:900;
-}
 .vocabulary-fc-recipes>button[data-recipe-color="strawberry"]{--recipe:#f6b6c6}
 .vocabulary-fc-recipes>button[data-recipe-color="peach"]{--recipe:#f6c4a6}
 .vocabulary-fc-recipes>button[data-recipe-color="butter"]{--recipe:#f4df99}
@@ -3700,4 +3693,16 @@ body.vocabulary-bank-lassoing{
 @media(max-width:680px){
   .vocabulary-fc-source-static-row,.vocabulary-fc-source-trigger{min-height:70px;padding:11px 13px}
   .vocabulary-fc-source-options>button{padding-left:73px}
+}
+
+
+/* V9.2 — setup starts blank; Practice mode uses highlight only (no checkmarks) */
+.vocabulary-fc-setup-actions button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none!important;
+}
+.vocabulary-fc-mode-grid button.active::after{
+  display:none!important;
+  content:none!important;
 }
