@@ -4,10 +4,10 @@ let vocabularyCurrentCard=0;
 let vocabularyCardOrder=[];
 let vocabularyCardFlipped=false;
 let vocabularyFlashcardSource={type:"word-bank",id:"all",label:"Word Bank"};
-let vocabularyFlashcardFocus="all";
-let vocabularyFlashcardMode="mixed";
-let vocabularyFlashcardModes=new Set(["flip","listen","spell","speak"]);
-let vocabularyFlashcardSize=10;
+let vocabularyFlashcardFocus="";
+let vocabularyFlashcardMode="";
+let vocabularyFlashcardModes=new Set();
+let vocabularyFlashcardSize=null;
 let vocabularyRecipeBuilderActive=false;
 let vocabularyRecipeSelectedWordIds=new Set();
 let vocabularyRecipeWordPickerOpen=false;
@@ -249,10 +249,10 @@ function vocabularyOpenFlashcardSetup(type="word-bank",id=null,{recipe=false}={}
   vocabularyRecipeSelectedWordIds.clear();
   vocabularyRecipeWordPickerOpen=false;
   vocabularyFlashcardSource={type,id:selected.id,label:selected.label};
-  vocabularyFlashcardFocus="all";
-  vocabularyFlashcardModes=new Set(["flip","listen","spell","speak"]);
-  vocabularyFlashcardMode="mixed";
-  vocabularyFlashcardSize=10;
+  vocabularyFlashcardFocus="";
+  vocabularyFlashcardModes=new Set();
+  vocabularyFlashcardMode="";
+  vocabularyFlashcardSize=null;
   vocabularyFlashcardShow("setup");vocabularyRenderFlashcardSetup()
 }
 function vocabularyRenderFlashcardSetup(){
@@ -285,7 +285,9 @@ function vocabularyRenderFlashcardSetup(){
     button.classList.toggle("active",active)
   });
   document.querySelectorAll("[data-fc-size]").forEach(button=>button.classList.toggle("active",String(button.dataset.fcSize)===String(vocabularyFlashcardSize)));
-  const start=vocabularyElement("[data-fc-start]");if(start)start.disabled=!vocabularyFlashcardFocusWords().length
+  const ready=Boolean(vocabularyFlashcardFocus)&&vocabularyFlashcardModes.size>0&&vocabularyFlashcardSize!==null&&vocabularyFlashcardFocusWords().length>0;
+  const start=vocabularyElement("[data-fc-start]");if(start)start.disabled=!ready;
+  const save=vocabularyElement("[data-fc-save-recipe]");if(save)save.disabled=!ready
 }
 function vocabularyFlashcardMixedMode(word,index){
   const modes=[...vocabularyFlashcardModes];
@@ -296,6 +298,7 @@ function vocabularyFlashcardMixedMode(word,index){
 }
 function vocabularyPrepareCards(shuffle=false,words=null){
   vocabularyFlashcardCleanupRecording(true);
+  if(!words&&(!vocabularyFlashcardFocus||!vocabularyFlashcardModes.size||vocabularyFlashcardSize===null)){vocabularyRenderFlashcardSetup();return}
   let source=words?[...words]:vocabularyFlashcardFocusWords();
   if(shuffle||vocabularyFlashcardModes.size>1){for(let index=source.length-1;index>0;index--){const target=Math.floor(Math.random()*(index+1));[source[index],source[target]]=[source[target],source[index]]}}
   const limit=vocabularyFlashcardSize==="all"?source.length:Math.min(Number(vocabularyFlashcardSize)||10,source.length);
@@ -358,9 +361,10 @@ function vocabularyStartCalendarReview(){
   if(!words.length)return;
   vocabularySwitchView("flashcards");
   vocabularyFlashcardSource={type:"calendar",id:key,label:vocabularySameDate(vocabularySelectedDate,new Date())?"Today's Review":"Review · "+vocabularySelectedDate.toLocaleDateString("vi-VN")};
-  vocabularyFlashcardFocus="all";
-  vocabularyFlashcardMode="mixed";
-  vocabularyFlashcardSize=Math.min(10,words.length)||"all";
+  vocabularyFlashcardFocus="";
+  vocabularyFlashcardModes=new Set();
+  vocabularyFlashcardMode="";
+  vocabularyFlashcardSize=null;
   vocabularyFlashcardShow("setup");
   vocabularyRenderFlashcardSetup()
 }
@@ -480,6 +484,7 @@ function vocabularyDeleteFlashcardRecording(){
 }
 
 function vocabularySaveFlashcardRecipe(){
+  if(!vocabularyFlashcardFocus||!vocabularyFlashcardModes.size||vocabularyFlashcardSize===null)return;
   let recipes=[];try{recipes=JSON.parse(localStorage.getItem(VOCABULARY_RECIPE_KEY)||"[]")}catch{}
   const source=vocabularyFlashcardSource.label||"Word Bank";
   const size=vocabularyFlashcardSize;
@@ -628,7 +633,7 @@ function initVocabulary(){
       vocabularyFlashcardSource.id=sourceOption.dataset.fcSourceOption;
       const option=vocabularyFlashcardSourceOptions(vocabularyFlashcardSource.type).find(item=>item.id===vocabularyFlashcardSource.id);
       if(option)vocabularyFlashcardSource.label=option.label;
-      vocabularyFlashcardFocus="all";
+      vocabularyFlashcardFocus="";
       vocabularyRecipeSelectedWordIds.clear();
       vocabularyRenderFlashcardSetup();
       return
