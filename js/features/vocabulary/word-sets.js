@@ -45,15 +45,22 @@ function vocabularyScheduleGroups(date){
 }
 
 vocabularyRenderSelectedDay=function(){
-  const groups=vocabularyScheduleGroups(vocabularySelectedDate);const list=vocabularyElement("#vocabularySessionList");const dateLabel=vocabularyElement("#vocabularySelectedDate");const dayLabel=vocabularyElement("#vocabularySelectedDayLabel");const todayBadge=vocabularyElement("#vocabularyTodayBadge");if(!list||!dateLabel)return;
+  const groups=vocabularyScheduleGroups(vocabularySelectedDate);
+  const list=vocabularyElement("#vocabularySessionList");const dateLabel=vocabularyElement("#vocabularySelectedDate");const dayLabel=vocabularyElement("#vocabularySelectedDayLabel");const todayBadge=vocabularyElement("#vocabularyTodayBadge");
+  if(!list||!dateLabel)return;
   const isToday=vocabularySameDate(vocabularySelectedDate,new Date());dayLabel.textContent=isToday?"TODAY":"DAILY PLAN";dateLabel.textContent=vocabularyFormatDate(vocabularySelectedDate);todayBadge.classList.toggle("hidden",!isToday);
-  let total=0;const html=[];
+  const dueIds=new Set(vocabularyFlashcardDueWordsForDate(vocabularySelectedDate).map(word=>word.id));let total=0;
+  const renderWords=(title,words,type,emptyCopy)=>'<section class="vocabulary-calendar-word-group '+type+'"><div class="vocabulary-calendar-word-head"><div><span class="vocabulary-calendar-word-dot"></span><strong>'+title+'</strong></div><em>'+words.length+'</em></div>'+(words.length?'<div class="vocabulary-calendar-word-list">'+words.map(word=>'<button type="button" class="vocabulary-calendar-word '+type+'" data-calendar-word="'+word.id+'"><b>'+vocabularyEscape(word.word)+'</b><small>'+vocabularyEscape(word.meaning||"")+'</small><span>›</span></button>').join("")+'</div>':'<p class="vocabulary-calendar-word-empty">'+emptyCopy+'</p>')+'</section>';
+  const html=[];
   groups.forEach(group=>{
-    const tasks=[];if(group.newWords){const time=Math.max(5,group.newWords);total+=time;tasks.push(`<div><strong>Học ${group.newWords} từ mới</strong><span>~ ${time} phút</span></div>`)}if(group.reviews){const time=Math.max(4,Math.ceil(group.reviews*.7));total+=time;tasks.push(`<div><strong>Ôn lại ${group.reviews} từ</strong><span>~ ${time} phút</span></div>`)}if(group.practice){total+=3;tasks.push('<div><strong>Luyện dùng từ</strong><span>~ 3 phút</span></div>')}
-    html.push(`<section class="vocabulary-agenda-group"><header><i style="background:${vocabularyPastels[group.set.color]||vocabularyPastels.strawberry}"></i><b>${vocabularyEscape(group.set.name)}</b></header>${tasks.join("")}</section>`);
+    const setWords=vocabularySetWords(group.set);const sessionIndex=group.set.plan.sessions.findIndex(item=>item.date===vocabularyDateKey(vocabularySelectedDate));const offset=group.set.plan.sessions.slice(0,Math.max(0,sessionIndex)).reduce((sum,item)=>sum+Number(item.count||0),0);
+    const fresh=setWords.slice(offset,offset+Number(group.newWords||0)).filter(word=>vocabularyFlashcardMemory(word).reviewCount===0&&!dueIds.has(word.id));
+    const review=setWords.filter(word=>dueIds.has(word.id));
+    total+=fresh.length?Math.max(5,fresh.length):0;total+=review.length?Math.max(4,Math.ceil(review.length*.7)):0;
+    html.push('<section class="vocabulary-agenda-group"><header><i style="background:'+(vocabularyPastels[group.set.color]||vocabularyPastels.strawberry)+'"></i><b>'+vocabularyEscape(group.set.name)+'</b></header>'+renderWords("New words",fresh,"new","No new words in this session.")+renderWords("Due for review",review,"review","No words are due today.")+'</section>');
   });
   vocabularyElement("#vocabularyTotalTime").textContent=total+" phút";
-  list.innerHTML=html.length?html.join(""):'<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>Chưa có lịch ôn tập hôm nay.</strong><span>Hãy thêm từ mới hoặc ôn lại các từ trong Word Set để duy trì tiến độ học tập.</span></div></div>';
+  list.innerHTML=html.length?html.join(""):'<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>No review scheduled for this day.</strong><span>Add words to a Word Set or create a plan to see them here.</span></div></div>';
   const start=vocabularyElement("#vocabularyStartSession");if(start){start.disabled=!groups.length;start.innerHTML='<span aria-hidden="true">▶</span> Start review'}
   const summary=vocabularyElement("#vocabularyCalendarPlanSummary");if(summary){const plans=vocabularyActivePlans();summary.querySelector("strong").textContent=plans.length?"Kế hoạch đang hoạt động":"Chưa có kế hoạch học";vocabularyElement("#vocabularyCalendarPlanCount").textContent=plans.length+" kế hoạch"}
 };
