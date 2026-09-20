@@ -109,7 +109,7 @@ function vocabularyRenderSetDetail(id){
   const set=vocabularyGetSet(id);if(!set){vocabularyCloseSet();return}
   vocabularyElement("#vocabularySetDetailName").textContent=set.name;vocabularyElement("#vocabularySetDetailMeta").textContent=`${(set.wordIds||[]).length} từ · ${set.plan?.sessions?.length?"Đã thiết lập kế hoạch":"Chưa có kế hoạch học"}`;vocabularyElement("#vocabularySetDetailMark").style.background=vocabularyPastels[set.color]||vocabularyPastels.strawberry;
   const grid=vocabularyElement("#vocabularySetWordGrid");const words=vocabularySetWords(set);
-  if(!words.length){grid.innerHTML='<div class="vocabulary-set-empty vocabulary-set-empty-simple"><h2>Word Set này đang trống</h2><p>Nhấn + để thêm từ đầu tiên.</p></div><div class="vocabulary-lasso vocabulary-word-lasso" id="vocabularyWordLasso"></div>'}else{grid.innerHTML=words.map(word=>`<article class="vocabulary-set-word ${vocabularySelectedWordIds.has(word.id)?"selected":""}" data-word-id="${word.id}"><span>${vocabularyEscape(word.word)}</span><strong>${vocabularyEscape(word.meaning)}</strong>${word.example?`<p>${vocabularyEscape(word.example)}</p>`:""}</article>`).join("")+'<div class="vocabulary-lasso vocabulary-word-lasso" id="vocabularyWordLasso"></div>'}
+  if(!words.length){grid.innerHTML='<div class="vocabulary-set-empty vocabulary-set-empty-simple"><h2>Word Set này đang trống</h2><p>Nhấn + để thêm từ đầu tiên.</p></div>'}else{grid.innerHTML=words.map(word=>`<article class="vocabulary-set-word ${vocabularySelectedWordIds.has(word.id)?"selected":""}" data-word-id="${word.id}"><span>${vocabularyEscape(word.word)}</span><strong>${vocabularyEscape(word.meaning)}</strong>${word.example?`<p>${vocabularyEscape(word.example)}</p>`:""}</article>`).join("")}
   vocabularyRenderMoveTargets();
 }
 
@@ -229,6 +229,23 @@ function vocabularyBindSetEvents(){
   let wordLassoState=null;
   let suppressWordGridClick=false;
 
+  let wordLassoOverlay=vocabularyElement("#vocabularyWordLassoGlobal");
+  if(!wordLassoOverlay){
+    wordLassoOverlay=document.createElement("div");
+    wordLassoOverlay.id="vocabularyWordLassoGlobal";
+    wordLassoOverlay.className="vocabulary-lasso vocabulary-word-lasso vocabulary-word-lasso-global";
+    document.body.appendChild(wordLassoOverlay);
+  }
+
+  function vocabularyWordLassoAllowedTarget(target){
+    const wordSetsView=vocabularyElement("#vocabularyWordSetsView");
+    const screen=vocabularyElement("#screenVocabulary");
+    if(!wordSetsView?.classList.contains("set-open")||!screen?.classList.contains("active"))return false;
+    if(target.closest("button,a,input,select,textarea,label"))return false;
+    if(target.closest(".vocabulary-context-menu,.vocabulary-modal,.vocabulary-plan-overlay,.vocabulary-add-direct-overlay,.vocabulary-add-fab,.topbar,.vocabulary-lab-sidebar"))return false;
+    return true;
+  }
+
   function vocabularyUpdateWordLasso(clientX,clientY){
     if(!wordLassoState)return;
     const dx=clientX-wordLassoState.startClientX;
@@ -236,25 +253,23 @@ function vocabularyBindSetEvents(){
     if(!wordLassoState.active&&Math.hypot(dx,dy)<5)return;
     wordLassoState.active=true;
 
-    const rect=wordGrid.getBoundingClientRect();
-    const leftClient=Math.min(wordLassoState.startClientX,clientX);
-    const topClient=Math.min(wordLassoState.startClientY,clientY);
-    const rightClient=Math.max(wordLassoState.startClientX,clientX);
-    const bottomClient=Math.max(wordLassoState.startClientY,clientY);
+    const left=Math.min(wordLassoState.startClientX,clientX);
+    const top=Math.min(wordLassoState.startClientY,clientY);
+    const right=Math.max(wordLassoState.startClientX,clientX);
+    const bottom=Math.max(wordLassoState.startClientY,clientY);
 
-    const lasso=vocabularyElement("#vocabularyWordLasso");
-    if(lasso)Object.assign(lasso.style,{
+    Object.assign(wordLassoOverlay.style,{
       display:"block",
-      left:(leftClient-rect.left+wordGrid.scrollLeft)+"px",
-      top:(topClient-rect.top+wordGrid.scrollTop)+"px",
-      width:(rightClient-leftClient)+"px",
-      height:(bottomClient-topClient)+"px"
+      left:left+"px",
+      top:top+"px",
+      width:(right-left)+"px",
+      height:(bottom-top)+"px"
     });
 
     vocabularySelectedWordIds.clear();
-    wordGrid.querySelectorAll("[data-word-id]").forEach(card=>{
+    wordGrid?.querySelectorAll("[data-word-id]").forEach(card=>{
       const box=card.getBoundingClientRect();
-      const hit=box.left<rightClient&&box.right>leftClient&&box.top<bottomClient&&box.bottom>topClient;
+      const hit=box.left<right&&box.right>left&&box.top<bottom&&box.bottom>top;
       if(hit)vocabularySelectedWordIds.add(card.dataset.wordId);
       card.classList.toggle("selected",hit);
     });
@@ -264,9 +279,9 @@ function vocabularyBindSetEvents(){
     if(!wordLassoState)return;
     const wasActive=wordLassoState.active;
     wordLassoState=null;
-    wordGrid.classList.remove("is-lassoing");
-    const lasso=vocabularyElement("#vocabularyWordLasso");
-    if(lasso)lasso.style.display="none";
+    document.body.classList.remove("vocabulary-word-lassoing");
+    wordLassoOverlay.style.display="none";
+
     if(cancelled||!wasActive)return;
 
     suppressWordGridClick=true;
@@ -280,18 +295,17 @@ function vocabularyBindSetEvents(){
     }
   }
 
-  wordGrid?.addEventListener("mousedown",event=>{
-    if(event.button!==0||event.target.closest("button,a,input,select,textarea"))return;
-    event.preventDefault();
+  document.addEventListener("mousedown",event=>{
+    if(event.button!==0||!vocabularyWordLassoAllowedTarget(event.target))return;
     document.getSelection()?.removeAllRanges();
     vocabularyCloseWordContextMenu();
-    wordGrid.classList.add("is-lassoing");
+    document.body.classList.add("vocabulary-word-lassoing");
     wordLassoState={
       startClientX:event.clientX,
       startClientY:event.clientY,
       active:false
     };
-  });
+  },true);
 
   window.addEventListener("mousemove",event=>{
     if(!wordLassoState)return;
