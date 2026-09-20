@@ -3261,3 +3261,17 @@ body.vocabulary-word-lassoing *{
   font-size:12px;
   line-height:1.45;
 }
+
+/* Calendar — keep Today’s Review words visible and scrollable */
+.vocabulary-day-card .vocabulary-session-list{
+  max-height:238px;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:2px 7px 2px 0;
+  scrollbar-width:thin;
+  scrollbar-color:#e6a0b1 transparent;
+}
+.vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar{width:6px}
+.vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar-track{background:transparent}
+.vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar-thumb{border-radius:999px;background:#e6a0b1}
