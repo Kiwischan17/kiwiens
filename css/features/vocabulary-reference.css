@@ -1728,6 +1728,7 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   margin-bottom:24px;
 }
 .vocabulary-fc-home-brand{
+  position:relative;
   display:grid;
   place-items:center;
   width:76px;
@@ -1736,8 +1737,18 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   color:#fff;
   background:linear-gradient(145deg,#f391a7,#dc5278);
   box-shadow:0 12px 24px rgba(219,82,120,.18);
+  font:800 40px/1 Georgia,serif;
+  letter-spacing:-.04em;
 }
-.vocabulary-fc-home-brand{font:800 40px/1 Georgia,serif;letter-spacing:-.04em}\n.vocabulary-fc-home-brand svg{display:none}
+.vocabulary-fc-home-brand::after{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:2px solid rgba(255,255,255,.78);
+  border-radius:19px;
+  pointer-events:none;
+}
+.vocabulary-fc-home-brand svg{display:none}
 .vocabulary-fc-kicker{
   display:block;
   margin-bottom:7px;
