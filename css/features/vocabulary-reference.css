@@ -2544,3 +2544,27 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 #vocabularyWordContextMenu [data-single-word-action].hidden{
   display:none!important;
 }
+
+
+/* V5.9 — reliable lasso selection for words */
+#vocabularySetWordGrid{
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+
+#vocabularySetWordGrid.is-lassoing,
+#vocabularySetWordGrid.is-lassoing *{
+  cursor:crosshair!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
+
+#vocabularySetWordGrid .vocabulary-set-word{
+  -webkit-user-drag:none;
+}
+
+#vocabularyWordContextMenu{
+  position:fixed;
+  z-index:280;
+}
