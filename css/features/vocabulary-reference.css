@@ -3022,66 +3022,9 @@ body.vocabulary-word-lassoing *{
 }
 
 
-/* V7.2 — clean Study Plan logo corners */
-.vocabulary-plan-logo-mark{
-  overflow:hidden!important;
-  border:1px solid rgba(255,255,255,.7)!important;
-  border-radius:20px!important;
-  background:linear-gradient(145deg,#ef8ea0,#df6f83)!important;
-  box-shadow:0 9px 20px rgba(223,110,130,.18)!important;
-  filter:none!important;
-  transform:none!important;
-}
-
-.vocabulary-plan-logo-mark::before{
-  display:none!important;
-  content:none!important;
-}
-
-.vocabulary-plan-logo-mark::after{
-  inset:6px!important;
-  border:1px solid rgba(255,255,255,.34)!important;
-  border-radius:13px!important;
-  box-shadow:none!important;
-}
-
-.vocabulary-plan-brand::before{
-  background:radial-gradient(circle,rgba(248,218,226,.42),rgba(248,218,226,0) 70%)!important;
-}
 
 
-/* V7.3 — custom SVG Study Plan logo */
-.vocabulary-plan-logo-mark{
-  width:72px!important;
-  height:72px!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 72px!important;
-  overflow:hidden!important;
-  border:0!important;
-  border-radius:20px!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  filter:none!important;
-  transform:none!important;
-}
-
-.vocabulary-plan-logo-mark::before,
-.vocabulary-plan-logo-mark::after{
-  display:none!important;
-  content:none!important;
-}
-
-.vocabulary-plan-logo-svg{
-  display:block;
-  width:100%;
-  height:100%;
-  filter:drop-shadow(0 9px 16px rgba(227,108,136,.16));
-}
-
-
-/* V7.4 — Study Plan uses the exact website brand lockup */
+/* V7.8 — clean KIWI Study Plan brand mark */
 .vocabulary-plan-brand-lockup{
   display:flex!important;
   align-items:center!important;
@@ -3099,36 +3042,45 @@ body.vocabulary-word-lassoing *{
   content:none!important;
 }
 
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark{
-  position:relative!important;
+.vocabulary-plan-logo-mark{
   display:grid!important;
   width:54px!important;
   height:54px!important;
   flex:0 0 54px!important;
   place-items:center!important;
   overflow:hidden!important;
-  border:1px solid rgba(255,255,255,.65)!important;
+  border:0!important;
   border-radius:15px!important;
-  background:linear-gradient(145deg,#f192a1,#df6e82)!important;
-  color:#fff!important;
-  box-shadow:0 8px 22px rgba(223,110,130,.24)!important;
-  font:800 29px/1 Georgia,serif!important;
+  background:linear-gradient(145deg,#f192a1 0%,#df6e82 100%)!important;
+  box-shadow:0 8px 22px rgba(223,110,130,.22)!important;
   filter:none!important;
   transform:none!important;
 }
 
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark::after{
-  display:block!important;
-  position:absolute!important;
-  inset:6px!important;
-  border:1px solid rgba(255,255,255,.38)!important;
-  border-radius:10px!important;
-  content:""!important;
-}
-
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark::before{
+.vocabulary-plan-logo-mark::before,
+.vocabulary-plan-logo-mark::after{
   display:none!important;
   content:none!important;
+}
+
+.vocabulary-plan-logo-border{
+  display:grid!important;
+  width:40px!important;
+  height:40px!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  border:2px solid #fff!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+.vocabulary-plan-logo-letter{
+  display:block!important;
+  color:#fff!important;
+  font:700 29px/1 Georgia,"Times New Roman",serif!important;
+  line-height:1!important;
+  transform:translateY(-1px);
 }
 
 .vocabulary-plan-brand-copy{
@@ -3155,75 +3107,4 @@ body.vocabulary-word-lassoing *{
 
 @media(max-width:1060px){
   .vocabulary-plan-brand-lockup{display:none!important}
-}
-
-
-/* V7.5 — restore visible inner white border on Study Plan logo */
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark::after{
-  display:block!important;
-  position:absolute!important;
-  inset:6px!important;
-  z-index:2!important;
-  border:1.5px solid rgba(255,255,255,.72)!important;
-  border-radius:10px!important;
-  background:transparent!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;
-  pointer-events:none!important;
-  content:""!important;
-}
-
-
-/* V7.6 — real inner border element for Study Plan logo */
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark{
-  position:relative!important;
-  display:grid!important;
-  place-items:center!important;
-}
-
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark::after{
-  display:none!important;
-  content:none!important;
-}
-
-.vocabulary-plan-logo-inner{
-  position:relative;
-  z-index:2;
-  display:grid;
-  width:calc(100% - 12px);
-  height:calc(100% - 12px);
-  place-items:center;
-  border:1.5px solid rgba(255,255,255,.82);
-  border-radius:10px;
-  color:#fff;
-  font:800 29px/1 Georgia,serif;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
-}
-
-
-/* V7.7 — final Study Plan logo rendered fully in SVG */
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark{
-  display:block!important;
-  width:54px!important;
-  height:54px!important;
-  flex:0 0 54px!important;
-  overflow:visible!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  font-size:0!important;
-  filter:drop-shadow(0 8px 18px rgba(223,110,130,.2))!important;
-}
-
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark::before,
-.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark::after{
-  display:none!important;
-  content:none!important;
-}
-
-.vocabulary-plan-logo-svg-final{
-  display:block!important;
-  width:54px!important;
-  height:54px!important;
-  overflow:visible!important;
 }
