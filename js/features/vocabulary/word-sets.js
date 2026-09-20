@@ -297,19 +297,18 @@ function vocabularyTodayKey(){return vocabularyDateKey(new Date())}
 function vocabularyPlanSignature(values){return JSON.stringify({mode:vocabularyPlanMode,start:vocabularyDateKey(values.start),deadline:vocabularyPlanMode==="deadline"?vocabularyDateKey(values.deadline):"",pace:Number(values.pace),weekdays:[...values.weekdays].sort((a,b)=>a-b)})}
 function vocabularyPlanHistory(set){const history=Array.isArray(set?.planHistory)?set.planHistory.slice():[];if(set?.plan?.sessions?.length&&!history.some(plan=>plan.id===set.plan.id))history.push({...set.plan,sourceId:set.id,sourceName:set.name});return history.sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0))}
 function vocabularyShowPlanToast(message){let toast=vocabularyElement("#vocabularyPlanToast");if(!toast){toast=document.createElement("div");toast.id="vocabularyPlanToast";toast.className="vocabulary-plan-toast";document.body.appendChild(toast)}toast.textContent=message;toast.classList.remove("hidden","is-visible","is-leaving");void toast.offsetWidth;toast.classList.add("is-visible","is-shaking");window.clearTimeout(toast._timer);toast._timer=window.setTimeout(()=>{toast.classList.remove("is-visible","is-shaking");toast.classList.add("is-leaving");window.setTimeout(()=>toast.classList.add("hidden"),320)},2600)}
-function vocabularyPlanHistoryKey(plan,index=0){return String(plan?.id||("legacy-"+(plan?.createdAt||plan?.startDate||"unknown")+"-"+index))}
 function vocabularyRenderPlanHistory(){
   const host=vocabularyElement("#vocabularyPlanHistory"),set=vocabularyGetSet(vocabularyPlanSetId);
   if(!host||!set)return;
   const history=vocabularyPlanHistory(set);
   host.innerHTML=history.length?'<details class="vocabulary-plan-history-dropdown"><summary><span><b>PLAN HISTORY</b><small>'+history.length+' saved plan'+(history.length===1?'':'s')+'</small></span><i>⌄</i></summary><div class="vocabulary-plan-history-list">'+history.map((plan,index)=>{
-    const active=plan.status==="active",key=vocabularyPlanHistoryKey(plan,index);
-    return '<article class="vocabulary-plan-history-item"><div><strong>'+vocabularyEscape(active?"Active plan":"Past plan")+'</strong><span>'+vocabularyEscape(plan.mode==="deadline"?"Deadline":"At your pace")+' · '+vocabularyEscape(plan.startDate||plan.sessions?.[0]?.date||"")+'</span></div><div class="vocabulary-plan-history-actions">'+(active?'':'<button type="button" class="vocabulary-plan-history-delete" data-plan-history-delete="'+vocabularyEscape(key)+'" aria-label="Delete plan">Delete</button>')+'<button type="button" data-plan-history-id="'+vocabularyEscape(key)+'">Use again</button></div></article>'
+    const active=plan.status==="active";
+    return '<article class="vocabulary-plan-history-item"><div><strong>'+vocabularyEscape(active?"Active plan":"Past plan")+'</strong><span>'+vocabularyEscape(plan.mode==="deadline"?"Deadline":"At your pace")+' · '+vocabularyEscape(plan.startDate||plan.sessions?.[0]?.date||"")+'</span></div><div class="vocabulary-plan-history-actions">'+(active?'':'<button type="button" class="vocabulary-plan-history-delete" data-plan-history-delete-index="'+index+'" aria-label="Delete plan">Delete</button>')+(active?'':'<button type="button" data-plan-history-index="'+index+'">Use again</button>')+'</div></article>'
   }).join("")+'</div></details>':'<details class="vocabulary-plan-history-dropdown"><summary><span><b>PLAN HISTORY</b><small>No saved plans yet</small></span><i>⌄</i></summary></details>';
 }
-async function vocabularyDeletePlanHistory(key){
-  const set=vocabularyGetSet(vocabularyPlanSetId);if(!set||!key)return;
-  const history=vocabularyPlanHistory(set),index=history.findIndex((item,position)=>vocabularyPlanHistoryKey(item,position)===key),plan=history[index];
+async function vocabularyDeletePlanHistory(indexValue){
+  const set=vocabularyGetSet(vocabularyPlanSetId);if(!set)return;
+  const history=vocabularyPlanHistory(set),index=Number(indexValue),plan=history[index];
   if(!plan||plan.status==="active")return;
   const actualId=plan.id;
   if(actualId)set.planHistory=(set.planHistory||[]).filter(item=>item.id!==actualId);
@@ -321,8 +320,9 @@ vocabularyPlanValues=function(){const start=vocabularyParseDate(vocabularyElemen
 vocabularyBuildSessions=function(values){const set=vocabularyGetSet(vocabularyPlanSetId),total=Math.max(1,(set?.wordIds||[]).length),sessions=[];let remaining=total;const cursor=new Date(values.start);let guard=0;while(remaining>0&&guard<370){if(values.weekdays.includes(cursor.getDay())&&(vocabularyPlanMode!=="deadline"||cursor<=values.deadline)){const count=Math.min(values.pace,remaining);sessions.push({date:vocabularyDateKey(cursor),count});remaining-=count}cursor.setDate(cursor.getDate()+1);guard++}return sessions};
 vocabularyUpdatePlanSummary=function(){if(!vocabularyPlanSetId)return;const values=vocabularyPlanValues(),summary=vocabularyElement("#vocabularyPlanSummary"),date=vocabularyElement("#vocabularyPlanSummaryDate");if(!values.weekdays.length){if(summary)summary.textContent="Choose at least one study day to continue.";if(date)date.textContent="—";return}const sessions=vocabularyBuildSessions(values),last=sessions.at(-1),labels={0:"Sun",1:"Mon",2:"Tue",3:"Wed",4:"Thu",5:"Fri",6:"Sat"},ordered=[1,2,3,4,5,6,0].filter(day=>values.weekdays.includes(day)),range=ordered.map(day=>labels[day]).join(", ");if(summary)summary.textContent=(range?range+" · ":"")+values.pace+" new words per session";if(date)date.textContent=last?vocabularyParseDate(last.date).toLocaleDateString("vi-VN"):"—"};
 vocabularySubmitPlan=async function(event){event.preventDefault();const set=vocabularyGetSet(vocabularyPlanSetId);if(!set)return;const values=vocabularyPlanValues(),today=vocabularyTodayKey();if(vocabularyDateKey(values.start)<today){vocabularyShowPlanToast("Start date cannot be in the past.");return}if(vocabularyPlanMode==="deadline"&&vocabularyDateKey(values.deadline)<vocabularyDateKey(values.start)){vocabularyShowPlanToast("Finish date must be after start date.");return}if(!values.weekdays.length){vocabularyUpdatePlanSummary();return}const signature=vocabularyPlanSignature(values),history=vocabularyPlanHistory(set);if(history.some(plan=>plan.signature===signature)){vocabularyShowPlanToast("This study plan already exists.");return}const sessions=vocabularyBuildSessions(values);if(!sessions.length){vocabularyShowPlanToast("Choose at least one valid study day.");return}const now=Date.now(),previous=set.plan?.sessions?.length?{...set.plan,status:"archived",archivedAt:now}:null,plan={id:"plan-"+now+"-"+Math.random().toString(36).slice(2,8),signature,mode:vocabularyPlanMode,pace:values.pace,weekdays:values.weekdays,sessions,learned:0,status:"active",createdAt:now,startDate:vocabularyDateKey(values.start),deadline:vocabularyPlanMode==="deadline"?vocabularyDateKey(values.deadline):""};set.planHistory=[...vocabularyPlanHistory(set).filter(item=>item.id!==set.plan?.id),...(previous?[previous]:[])].filter((item,index,array)=>array.findIndex(value=>value.id===item.id)===index);set.plan=plan;set.updatedAt=now;await saveVocabularySet(set);const first=sessions[0];if(first){vocabularySelectedDate=vocabularyParseDate(first.date);vocabularyCalendarCursor=new Date(vocabularySelectedDate);vocabularyCalendarCursor.setDate(1)}vocabularyClosePlan();await vocabularyRefresh()};
-function vocabularyUsePlanHistory(id){
-  const set=vocabularyGetSet(vocabularyPlanSetId);const history=vocabularyPlanHistory(set);const plan=history.find((item,index)=>vocabularyPlanHistoryKey(item,index)===id||item.id===id);if(!plan)return;
+function vocabularyUsePlanHistory(indexValue){
+  const set=vocabularyGetSet(vocabularyPlanSetId),history=vocabularyPlanHistory(set),plan=history[Number(indexValue)];
+  if(!plan||plan.status==="active")return;
   vocabularyPlanMode=plan.mode||"pace";vocabularySetPlanMode(vocabularyPlanMode);
   const start=vocabularyElement("#vocabularyPlanStart");if(start)start.value=plan.startDate||plan.sessions?.[0]?.date||vocabularyTodayKey();
   const deadline=vocabularyElement("#vocabularyPlanDeadline");if(deadline&&plan.deadline)deadline.value=plan.deadline;
@@ -330,8 +330,6 @@ function vocabularyUsePlanHistory(id){
   document.querySelectorAll(".vocabulary-plan-days input").forEach(input=>input.checked=(plan.weekdays||[]).includes(Number(input.value)));
   vocabularyUpdatePlanSummary();
 }
-document.addEventListener("click",event=>{const button=event.target.closest("[data-plan-history-id]");if(button){vocabularyUsePlanHistory(button.dataset.planHistoryId);return}});
-document.addEventListener("click",event=>{const button=event.target.closest("[data-plan-history-delete]");if(button){event.preventDefault();event.stopPropagation();vocabularyDeletePlanHistory(button.dataset.planHistoryDelete);return}});
 function vocabularyHandleContextAction(action){
   const id=vocabularyContextSetId;const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[id];
   if(action==="move"){vocabularyRenderSetContextTargets();vocabularyElement("#vocabularySetContextTargets")?.classList.toggle("hidden");return}
