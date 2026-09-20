@@ -26,22 +26,32 @@ function vocabularyCanMoveSet(id,targetParentId){if(!targetParentId)return true;
 function vocabularySetWords(set){const ids=new Set(set?.wordIds||[]);return vocabularyWords.filter(word=>ids.has(word.id))}
 function vocabularyActivePlans(){return vocabularySets.filter(set=>set.plan?.sessions?.length&&set.plan.status!=="paused")}
 
+function vocabularyScheduleWordsForSet(set,date){
+  const key=vocabularyDateKey(date);
+  const session=(set.plan?.sessions||[]).find(item=>item.date===key);
+  if(!session)return {fresh:[],review:[]};
+  const sessions=set.plan.sessions||[];const index=sessions.indexOf(session);
+  const offset=sessions.slice(0,Math.max(0,index)).reduce((sum,item)=>sum+Number(item.count||0),0);
+  const setWords=vocabularySetWords(set);
+  const dueIds=new Set(vocabularyFlashcardDueWordsForDate(date).map(word=>word.id));
+  const fresh=setWords.slice(offset,offset+Number(session.count||0)).filter(word=>vocabularyFlashcardMemory(word).reviewCount===0&&!dueIds.has(word.id));
+  const review=setWords.filter(word=>dueIds.has(word.id));
+  return {fresh,review};
+}
+
 vocabularyScheduleFor=function(date){
-  const key=vocabularyDateKey(date);let newWords=0;let reviews=0;let practice=0;
+  let newWords=0;let reviews=0;
   vocabularyActivePlans().filter(set=>vocabularyCalendarFilter==="all"||set.id===vocabularyCalendarFilter).forEach(set=>{
-    const session=set.plan.sessions.find(item=>item.date===key);if(!session)return;
-    const index=set.plan.sessions.indexOf(session);newWords+=session.count;reviews+=index?Math.min(12,4+index*2):0;if(index)practice+=3;
+    const words=vocabularyScheduleWordsForSet(set,date);newWords+=words.fresh.length;reviews+=words.review.length;
   });
-  return {newWords,reviews,practice};
+  return {newWords,reviews,practice:0};
 };
 
 function vocabularyScheduleGroups(date){
-  const key=vocabularyDateKey(date);const groups=[];
-  vocabularyActivePlans().filter(set=>vocabularyCalendarFilter==="all"||set.id===vocabularyCalendarFilter).forEach(set=>{
-    const session=set.plan.sessions.find(item=>item.date===key);if(!session)return;
-    const index=set.plan.sessions.indexOf(session);groups.push({set,newWords:session.count,reviews:index?Math.min(12,4+index*2):0,practice:index?3:0});
-  });
-  return groups;
+  return vocabularyActivePlans().filter(set=>vocabularyCalendarFilter==="all"||set.id===vocabularyCalendarFilter).map(set=>{
+    const words=vocabularyScheduleWordsForSet(set,date);
+    return {set,newWords:words.fresh.length,reviews:words.review.length,practice:0,freshWords:words.fresh,reviewWords:words.review};
+  }).filter(group=>group.newWords||group.reviews);
 }
 
 vocabularyRenderSelectedDay=function(){
