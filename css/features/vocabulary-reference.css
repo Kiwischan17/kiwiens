@@ -2639,3 +2639,23 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-word-lasso{
   z-index:40!important;
 }
+
+
+/* V5.11 — global viewport lasso: selection can start anywhere on the open Word Set screen */
+.vocabulary-word-lasso-global{
+  position:fixed!important;
+  z-index:9999!important;
+  display:none;
+  pointer-events:none!important;
+  border:1px dashed rgba(217,100,123,.82)!important;
+  border-radius:8px;
+  background:rgba(234,145,163,.10)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.45) inset;
+}
+
+body.vocabulary-word-lassoing,
+body.vocabulary-word-lassoing *{
+  cursor:crosshair!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
