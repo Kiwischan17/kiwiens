@@ -10,7 +10,7 @@
 >
 <title>Kiwi's English · Learning Workspace</title>
 
-<link rel="stylesheet" href="/css/main.css?v=20260921-source-static-1">
+<link rel="stylesheet" href="/css/main.css?v=20260921-recipe-builder-ledger-1">
 
 </head>
 
@@ -452,7 +452,27 @@
               <article class="vocabulary-fc-source-card vocabulary-fc-source-static">
                 <span class="vocabulary-fc-source-icon" id="vocabularyFlashcardSourceIcon"><svg viewBox="0 0 32 32" fill="none"><rect x="8" y="5" width="18" height="22" rx="4" fill="#E6EEF7" stroke="#58779A" stroke-width="1.6"/><path d="M8 9H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12" stroke="#8AA0BA" stroke-width="1.6"/><path d="M13 12h8M13 17h8M13 22h5" stroke="#58779A" stroke-width="1.6" stroke-linecap="round"/></svg></span>
                 <span class="vocabulary-fc-source-copy"><strong id="vocabularyFlashcardSourceName">Word Bank</strong><small id="vocabularyFlashcardSourceCount">0 words</small></span>
+                <button class="vocabulary-fc-choose-words hidden" id="vocabularyRecipeChooseWords" type="button">Choose words</button>
               </article>
+
+              <section class="vocabulary-recipe-builder hidden" id="vocabularyRecipeBuilder">
+                <div class="vocabulary-recipe-fields">
+                  <label><span>Recipe name</span><input id="vocabularyRecipeName" type="text" maxlength="48" placeholder="e.g. Morning review"></label>
+                  <fieldset class="vocabulary-recipe-colors">
+                    <legend>Tag color</legend>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="strawberry" checked><span class="strawberry" title="Strawberry"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="peach"><span class="peach" title="Peach"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="butter"><span class="butter" title="Butter"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="mint"><span class="mint" title="Mint"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="sky"><span class="sky" title="Sky"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="lavender"><span class="lavender" title="Lavender"></span></label>
+                  </fieldset>
+                </div>
+                <div class="vocabulary-recipe-word-picker hidden" id="vocabularyRecipeWordPicker">
+                  <div class="vocabulary-recipe-word-picker-head"><div><strong>Choose your words</strong><small>Drag anywhere on this setup screen to select. Click a selected card to remove only that word.</small></div><button type="button" id="vocabularyRecipeClearWords">Clear</button></div>
+                  <div class="vocabulary-recipe-word-grid" id="vocabularyRecipeWordGrid"></div>
+                </div>
+              </section>
 
               <div class="vocabulary-fc-config-block">
                 <div class="vocabulary-fc-config-title"><h3>Focus</h3><p>Which words need your attention?</p></div>
@@ -460,7 +480,7 @@
               </div>
 
               <div class="vocabulary-fc-config-block">
-                <div class="vocabulary-fc-config-title"><h3>Practice mode</h3><p>Choose one style or let Mixed adapt the session.</p></div>
+                <div class="vocabulary-fc-config-title"><h3>Practice mode</h3><p>Choose one or combine several. Mixed selects all four.</p></div>
                 <div class="vocabulary-fc-choice-grid vocabulary-fc-mode-grid">
                   <button type="button" data-fc-mode="flip"><span><svg viewBox="0 0 28 28" fill="none"><path d="M6 7h13a3 3 0 0 1 3 3v12H9a3 3 0 0 1-3-3V7Z" stroke="currentColor" stroke-width="1.7"/><path d="M10 4h12a2 2 0 0 1 2 2v12M11 12h6M11 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><b>Flip</b></button>
                   <button type="button" data-fc-mode="listen"><span><svg viewBox="0 0 28 28" fill="none"><path d="M5 11h5l6-5v16l-6-5H5v-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 10a6 6 0 0 1 0 8M23 7a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Listen</b></button>
@@ -1646,7 +1666,7 @@
 <script src="/js/services/ai-voice.js"></script>
 <script src="/js/features/read-aloud/shadowing.js"></script>
 <script src="/js/features/vocabulary/storage.js?v=20260920-sets-context-2"></script>
-<script src="/js/features/vocabulary/index.js?v=20260921-source-static-1"></script>
+<script src="/js/features/vocabulary/index.js?v=20260921-recipe-builder-ledger-1"></script>
 <script src="/js/features/vocabulary/word-sets.js?v=20260921-bank-single-deselect-1"></script>
 <script src="/js/main.js?v=20260921-global-close-1"></script>
 
