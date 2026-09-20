@@ -3290,7 +3290,7 @@ body.vocabulary-word-lassoing *{
   position:absolute;
   top:10px;
   right:10px;
-  display:grid;
+  display:none;
   width:22px;
   height:22px;
   place-items:center;
@@ -3303,6 +3303,7 @@ body.vocabulary-word-lassoing *{
   pointer-events:none;
 }
 .vocabulary-word-card.selected .vocabulary-bank-select-mark{
+  display:grid;
   border-color:#df5f82;
   background:#df5f82;
 }
