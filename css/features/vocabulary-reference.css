@@ -3255,3 +3255,95 @@ body.vocabulary-word-lassoing *{
 @media(max-width:760px){
   .vocabulary-fc-today-list{grid-template-columns:1fr}
 }
+
+
+/* V8.2 — Calendar Today Review shows exact words */
+.vocabulary-calendar-word-group{
+  padding:14px 0;
+  border-bottom:1px solid rgba(220,208,202,.62);
+}
+.vocabulary-calendar-word-group:last-child{border-bottom:0}
+.vocabulary-calendar-word-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:9px;
+}
+.vocabulary-calendar-word-head>div{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.vocabulary-calendar-word-head strong{
+  color:#17345f;
+  font-size:13px;
+  font-weight:850;
+}
+.vocabulary-calendar-word-head em{
+  display:grid;
+  min-width:24px;
+  height:24px;
+  place-items:center;
+  padding:0 7px;
+  border-radius:999px;
+  background:#fff;
+  color:#718198;
+  font-size:11px;
+  font-style:normal;
+  font-weight:800;
+}
+.vocabulary-calendar-word-dot{
+  width:9px;
+  height:9px;
+  border-radius:3px;
+  background:#f1a8ba;
+}
+.vocabulary-calendar-word-group.review .vocabulary-calendar-word-dot{background:#89ad91}
+.vocabulary-calendar-word-list{
+  display:grid;
+  gap:7px;
+}
+.vocabulary-calendar-word{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;
+  align-items:center;
+  width:100%;
+  padding:9px 11px;
+  border:1px solid #eadfd9;
+  border-radius:12px;
+  background:#fff;
+  text-align:left;
+  cursor:pointer;
+}
+.vocabulary-calendar-word b{
+  color:#17345f;
+  font-size:13px;
+}
+.vocabulary-calendar-word small{
+  grid-column:1;
+  margin-top:2px;
+  color:#7a8799;
+  font-size:11px;
+}
+.vocabulary-calendar-word>span{
+  grid-column:2;
+  grid-row:1/3;
+  color:#9aa5b3;
+  font-size:18px;
+}
+.vocabulary-calendar-word:hover{
+  border-color:#edb8c4;
+  background:#fffafb;
+}
+.vocabulary-calendar-word.review{
+  border-color:#dce8dc;
+  background:#fbfdfb;
+}
+.vocabulary-calendar-word-empty{
+  margin:0;
+  color:#9aa3af;
+  font-size:12px;
+  line-height:1.45;
+}
