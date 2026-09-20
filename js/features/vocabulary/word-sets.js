@@ -233,6 +233,7 @@ function vocabularyBindSetEvents(){
     const wasActive=wordLassoState.active;
     if(wordGrid.hasPointerCapture(event.pointerId))wordGrid.releasePointerCapture(event.pointerId);
     wordLassoState=null;
+    wordGrid.classList.remove("is-lassoing");
     const lasso=vocabularyElement("#vocabularyWordLasso");if(lasso)lasso.style.display="none";
     if(cancelled||!wasActive)return;
     suppressWordGridClick=true;
@@ -250,6 +251,8 @@ function vocabularyBindSetEvents(){
     const rect=wordGrid.getBoundingClientRect();
     wordLassoState={pointerId:event.pointerId,startClientX:event.clientX,startClientY:event.clientY,startX:event.clientX-rect.left,startY:event.clientY-rect.top,rect,active:false};
     vocabularyCloseWordContextMenu();
+    document.getSelection()?.removeAllRanges();
+    wordGrid.classList.add("is-lassoing");
     wordGrid.setPointerCapture(event.pointerId);
   });
   wordGrid?.addEventListener("pointermove",event=>{
@@ -364,10 +367,6 @@ function vocabularyBindSetEvents(){
     const word=event.target.closest("[data-word-id]");if(word){event.preventDefault();vocabularyOpenWordContextMenu(word.dataset.wordId,event.clientX,event.clientY,vocabularySelectedWordIds.has(word.dataset.wordId));return}
     const folder=event.target.closest("[data-set-id]");if(!folder)return;event.preventDefault();vocabularyOpenContextMenu(folder.dataset.setId,event.clientX,event.clientY,false)
   });
-  document.addEventListener("dragstart",event=>{const word=event.target.closest("[data-word-id]");if(!word)return;vocabularySelectedWordIds.clear();vocabularySelectedWordIds.add(word.dataset.wordId);event.dataTransfer.setData("text/vocabulary-words",JSON.stringify([word.dataset.wordId]));event.dataTransfer.effectAllowed="move"});
-  document.addEventListener("dragover",event=>{const target=event.target.closest("[data-word-drop-set]");if(!target)return;event.preventDefault();target.classList.add("drag-over")});
-  document.addEventListener("dragleave",event=>event.target.closest("[data-word-drop-set]")?.classList.remove("drag-over"));
-  document.addEventListener("drop",async event=>{const target=event.target.closest("[data-word-drop-set]");if(!target)return;event.preventDefault();target.classList.remove("drag-over");const source=vocabularyGetSet(vocabularyOpenSetId);const destination=vocabularyGetSet(target.dataset.wordDropSet);if(!source||!destination)return;let ids=[];try{ids=JSON.parse(event.dataTransfer.getData("text/vocabulary-words")||"[]")}catch{}if(!ids.length)return;destination.wordIds=[...new Set([...(destination.wordIds||[]),...ids])];source.wordIds=(source.wordIds||[]).filter(id=>!ids.includes(id));source.updatedAt=destination.updatedAt=Date.now();await Promise.all([saveVocabularySet(source),saveVocabularySet(destination)]);vocabularySelectedWordIds.clear();await vocabularyRefresh()});
 }
 
 initVocabulary=function(){vocabularyLegacyInit();vocabularyBindSetEvents();vocabularyRefresh().catch(error=>console.error("Could not load Word Sets:",error))};
