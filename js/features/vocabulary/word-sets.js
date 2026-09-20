@@ -252,7 +252,7 @@ function vocabularyOpenWordContextMenu(id,x,y,preserveSelection=false){
   if(!preserveSelection||!vocabularySelectedWordIds.has(id)){vocabularySelectedWordIds.clear();vocabularySelectedWordIds.add(id);vocabularyRenderSetDetail(vocabularyOpenSetId)}
   const multiple=vocabularySelectedWordIds.size>1;
   document.querySelectorAll("#vocabularyWordContextMenu [data-single-word-action]").forEach(button=>button.classList.toggle("hidden",multiple));
-  const removeLabel=vocabularyElement("#vocabularyWordContextRemove");if(removeLabel)removeLabel.textContent=multiple?"Xóa "+vocabularySelectedWordIds.size+" từ khỏi bộ":"Xóa khỏi bộ";
+  const removeLabel=vocabularyElement("#vocabularyWordContextRemove");if(removeLabel)removeLabel.textContent=multiple?"Xóa "+vocabularySelectedWordIds.size+" từ":"Xóa từ";
     const targets=vocabularyElement("#vocabularyWordContextTargets");
   const options=vocabularySets.filter(set=>set.id!==vocabularyOpenSetId);
   if(targets){
@@ -470,49 +470,79 @@ function vocabularyBindSetEvents(){
   vocabularyElement("#vocabularyBankSelectAll")?.addEventListener("click",vocabularySelectAllVisibleBankWords);
   vocabularyElement("#vocabularyBankClearSelection")?.addEventListener("click",vocabularyClearBankSelection);
 
+  const bankList=vocabularyElement("#vocabularyWordList");
   let bankLassoState=null;
   let bankSuppressClick=false;
   let bankLassoOverlay=vocabularyElement("#vocabularyBankLassoGlobal");
   if(!bankLassoOverlay){
     bankLassoOverlay=document.createElement("div");
     bankLassoOverlay.id="vocabularyBankLassoGlobal";
-    bankLassoOverlay.className="vocabulary-lasso vocabulary-word-lasso vocabulary-word-lasso-global";
+    bankLassoOverlay.className="vocabulary-bank-lasso-global";
     document.body.appendChild(bankLassoOverlay);
   }
-  function vocabularyBankLassoAllowedTarget(target){
-    const view=vocabularyElement("#vocabularyWordBankView"),screen=vocabularyElement("#screenVocabulary");
-    if(!view?.classList.contains("active")||!screen?.classList.contains("active"))return false;
-    if(target.closest("button,a,input,select,textarea,label,.vocabulary-toolbar,.vocabulary-form-panel"))return false;
-    return Boolean(target.closest(".vocabulary-list-panel"))
+
+  function vocabularyResetBankLassoVisual(){
+    bankLassoOverlay.style.display="none";
+    document.body.classList.remove("vocabulary-bank-lassoing");
   }
-  document.addEventListener("mousedown",event=>{
-    if(event.button!==0||!vocabularyBankLassoAllowedTarget(event.target))return;
-    document.getSelection()?.removeAllRanges();
-    bankLassoState={startX:event.clientX,startY:event.clientY,active:false};
-  },true);
-  window.addEventListener("mousemove",event=>{
-    if(!bankLassoState)return;
-    const dx=event.clientX-bankLassoState.startX,dy=event.clientY-bankLassoState.startY;
-    if(!bankLassoState.active&&Math.hypot(dx,dy)<5)return;
-    bankLassoState.active=true;event.preventDefault();
-    const left=Math.min(bankLassoState.startX,event.clientX),top=Math.min(bankLassoState.startY,event.clientY);
-    const right=Math.max(bankLassoState.startX,event.clientX),bottom=Math.max(bankLassoState.startY,event.clientY);
-    Object.assign(bankLassoOverlay.style,{display:"block",left:left+"px",top:top+"px",width:(right-left)+"px",height:(bottom-top)+"px"});
+
+  function vocabularyUpdateBankLasso(pointerEvent){
+    if(!bankLassoState||pointerEvent.pointerId!==bankLassoState.pointerId)return;
+    const dx=pointerEvent.clientX-bankLassoState.startX;
+    const dy=pointerEvent.clientY-bankLassoState.startY;
+    if(!bankLassoState.active&&Math.hypot(dx,dy)<6)return;
+    bankLassoState.active=true;
+    pointerEvent.preventDefault();
+
+    const left=Math.min(bankLassoState.startX,pointerEvent.clientX);
+    const top=Math.min(bankLassoState.startY,pointerEvent.clientY);
+    const right=Math.max(bankLassoState.startX,pointerEvent.clientX);
+    const bottom=Math.max(bankLassoState.startY,pointerEvent.clientY);
+
+    Object.assign(bankLassoOverlay.style,{
+      display:"block",
+      left:left+"px",
+      top:top+"px",
+      width:(right-left)+"px",
+      height:(bottom-top)+"px"
+    });
+
     vocabularySelectedBankWordIds.clear();
-    vocabularyElement("#vocabularyWordList")?.querySelectorAll("[data-bank-word-id]").forEach(card=>{
-      const box=card.getBoundingClientRect(),hit=box.left<right&&box.right>left&&box.top<bottom&&box.bottom>top;
+    bankList?.querySelectorAll("[data-bank-word-id]").forEach(card=>{
+      const box=card.getBoundingClientRect();
+      const hit=box.left<right&&box.right>left&&box.top<bottom&&box.bottom>top;
       if(hit)vocabularySelectedBankWordIds.add(card.dataset.bankWordId);
       card.classList.toggle("selected",hit);
-      const mark=card.querySelector(".vocabulary-bank-select-mark");if(mark)mark.textContent=hit?"✓":"";
+      const mark=card.querySelector(".vocabulary-bank-select-mark");
+      if(mark)mark.textContent=hit?"✓":"";
     });
-    vocabularyUpdateBankBatchBar()
-  },{passive:false});
-  window.addEventListener("mouseup",()=>{
-    if(!bankLassoState)return;
-    const active=bankLassoState.active;bankLassoState=null;bankLassoOverlay.style.display="none";
-    if(active){bankSuppressClick=true;setTimeout(()=>bankSuppressClick=false,0);vocabularyUpdateBankBatchBar()}
+    vocabularyUpdateBankBatchBar();
+  }
+
+  function vocabularyFinishBankLasso(pointerEvent,cancelled=false){
+    if(!bankLassoState||pointerEvent.pointerId!==bankLassoState.pointerId)return;
+    const wasActive=bankLassoState.active;
+    if(bankList?.hasPointerCapture?.(pointerEvent.pointerId))bankList.releasePointerCapture(pointerEvent.pointerId);
+    bankLassoState=null;
+    vocabularyResetBankLassoVisual();
+    if(cancelled||!wasActive)return;
+    bankSuppressClick=true;
+    setTimeout(()=>{bankSuppressClick=false},0);
+    vocabularyUpdateBankBatchBar();
+  }
+
+  bankList?.addEventListener("pointerdown",event=>{
+    if(event.button!==0||!event.isPrimary)return;
+    if(event.target.closest("button,a,input,select,textarea,label"))return;
+    document.getSelection()?.removeAllRanges();
+    bankLassoState={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,active:false};
+    document.body.classList.add("vocabulary-bank-lassoing");
+    bankList.setPointerCapture(event.pointerId);
   });
-  window.addEventListener("blur",()=>{if(bankLassoState){bankLassoState=null;bankLassoOverlay.style.display="none"}});
+
+  bankList?.addEventListener("pointermove",vocabularyUpdateBankLasso);
+  bankList?.addEventListener("pointerup",event=>vocabularyFinishBankLasso(event,false));
+  bankList?.addEventListener("pointercancel",event=>vocabularyFinishBankLasso(event,true));
 
   let wordLassoState=null;
   let suppressWordGridClick=false;
@@ -668,10 +698,8 @@ function vocabularyBindSetEvents(){
     const bankCard=event.target.closest("[data-bank-word-id]");
     if(bankCard&&!event.target.closest("button,a,input,select,textarea")){
       const id=bankCard.dataset.bankWordId;
-      if(event.ctrlKey||event.metaKey||event.shiftKey||vocabularySelectedBankWordIds.size){
-        vocabularySelectedBankWordIds.has(id)?vocabularySelectedBankWordIds.delete(id):vocabularySelectedBankWordIds.add(id);
-        vocabularyRenderWordBank();return
-      }
+      vocabularySelectedBankWordIds.has(id)?vocabularySelectedBankWordIds.delete(id):vocabularySelectedBankWordIds.add(id);
+      vocabularyRenderWordBank();return
     }
     if(suppressFolderGridClick&&event.target.closest("#vocabularyFolderGrid")){event.preventDefault();suppressFolderGridClick=false;return}
     if(suppressWordGridClick&&event.target.closest("#vocabularySetWordGrid")){event.preventDefault();suppressWordGridClick=false;return}
