@@ -12,6 +12,12 @@ let vocabularyFlashcardResults={again:0,hard:0,good:0,easy:0};
 let vocabularyFlashcardSessionStartedAt=0;
 let vocabularyFlashcardDifficultIds=[];
 let vocabularyFlashcardAnswered=false;
+let vocabularyFlashcardRecorder=null;
+let vocabularyFlashcardRecorderStream=null;
+let vocabularyFlashcardRecorderChunks=[];
+let vocabularyFlashcardRecordingUrl="";
+let vocabularyFlashcardRecordingWordId="";
+let vocabularyFlashcardIsRecording=false;
 let vocabularyCalendarCursor=new Date();
 let vocabularySelectedDate=new Date();
 let vocabularyPlanMode="pace";
@@ -184,6 +190,7 @@ function vocabularyFlashcardMixedMode(word,index){
   return ["flip","listen","spell","speak"][index%4]
 }
 function vocabularyPrepareCards(shuffle=false,words=null){
+  vocabularyFlashcardCleanupRecording(true);
   let source=words?[...words]:vocabularyFlashcardFocusWords();
   if(shuffle||vocabularyFlashcardMode==="mixed"){for(let index=source.length-1;index>0;index--){const target=Math.floor(Math.random()*(index+1));[source[index],source[target]]=[source[target],source[index]]}}
   const limit=vocabularyFlashcardSize==="all"?source.length:Math.min(Number(vocabularyFlashcardSize)||10,source.length);
@@ -205,7 +212,10 @@ function vocabularyRenderFlashcard(){
   const meaning=vocabularyEscape(item.meaning);const word=vocabularyEscape(item.word);const example=vocabularyEscape(item.example||"Add an example in Word Bank to study this word in context.");const ipa=vocabularyEscape(item.ipa||"");
   if(mode==="listen"){stage.innerHTML='<div class="vocabulary-fc-card vocabulary-fc-listen"><span class="vocabulary-fc-card-label">LISTEN & RECALL</span><button class="vocabulary-fc-audio-orb" type="button" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'</button><h2>What word do you hear?</h2><button class="vocabulary-fc-reveal" type="button" data-fc-reveal>Reveal answer</button><div class="vocabulary-fc-answer hidden"><strong>'+word+'</strong><p>'+meaning+'</p></div></div>';setTimeout(()=>vocabularySpeak(item.word),220);return}
   if(mode==="spell"){stage.innerHTML='<div class="vocabulary-fc-card vocabulary-fc-input-task"><span class="vocabulary-fc-card-label">SPELL</span><button class="vocabulary-fc-mini-audio" type="button" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'<span>Hear word</span></button><h2>'+meaning+'</h2><form data-fc-answer-form><input data-fc-answer-input autocomplete="off" placeholder="Type the English word…"><button type="submit">Check</button></form><div class="vocabulary-fc-feedback" data-fc-feedback></div></div>';return}
-  if(mode==="speak"){stage.innerHTML='<div class="vocabulary-fc-card vocabulary-fc-speak"><span class="vocabulary-fc-card-label">SPEAK</span><h2>'+word+'</h2>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<p>'+example+'</p><button class="vocabulary-fc-mini-audio" type="button" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'<span>Hear model</span></button><button class="vocabulary-fc-mic" type="button" data-fc-speak>'+vocabularyFlashcardIcon("mic")+'</button><span class="vocabulary-fc-mic-copy">Tap to speak</span><div class="vocabulary-fc-feedback" data-fc-feedback></div></div>';return}
+  if(mode==="speak"){
+    const hasRecording=vocabularyFlashcardRecordingUrl&&vocabularyFlashcardRecordingWordId===item.id;
+    stage.innerHTML='<div class="vocabulary-fc-card vocabulary-fc-speak"><span class="vocabulary-fc-card-label">SPEAK</span><h2>'+word+'</h2>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<p>'+example+'</p><button class="vocabulary-fc-mini-audio" type="button" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'<span>Hear model</span></button><button class="vocabulary-fc-mic'+(vocabularyFlashcardIsRecording?' recording':'')+'" type="button" data-fc-speak>'+vocabularyFlashcardIcon("mic")+'</button><span class="vocabulary-fc-mic-copy">'+(vocabularyFlashcardIsRecording?'Recording… tap to stop':(hasRecording?'Record again':'Tap to speak'))+'</span><div class="vocabulary-fc-recording '+(hasRecording?'':'hidden')+'" data-fc-recording-panel>'+(hasRecording?'<audio controls preload="metadata" src="'+vocabularyEscape(vocabularyFlashcardRecordingUrl)+'"></audio><div class="vocabulary-fc-recording-actions"><button type="button" data-fc-record-again>Record again</button><button type="button" data-fc-record-delete>Delete</button></div>':'')+'</div><div class="vocabulary-fc-feedback" data-fc-feedback></div></div>';return
+  }
   stage.innerHTML='<button class="vocabulary-fc-card vocabulary-fc-flip-card '+(vocabularyCardFlipped?"flipped":"")+'" type="button" data-vocabulary-flip><span class="vocabulary-flashcard-side front"><small>'+vocabularyEscape(item.topic||"ACTIVE RECALL")+'</small><strong>'+word+'</strong>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<span class="vocabulary-fc-card-sound" role="button" tabindex="0" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'</span><em>Tap to reveal</em></span><span class="vocabulary-flashcard-side back"><small>'+word+'</small><strong>'+meaning+'</strong><p>'+example+'</p><em>How well did you remember it?</em></span></button>'
 }
 async function vocabularyRateFlashcard(rating){
@@ -219,6 +229,7 @@ async function vocabularyRateFlashcard(rating){
   item.updatedAt=Date.now();await saveVocabularyWord(item);vocabularyFlashcardResults[rating]=(vocabularyFlashcardResults[rating]||0)+1;
   if(rating==="again"||rating==="hard")vocabularyFlashcardDifficultIds.push(item.id);
   vocabularyFlashcardSession[vocabularyCurrentCard].rating=rating;
+  vocabularyFlashcardCleanupRecording(true);
   if(vocabularyCurrentCard<vocabularyFlashcardSession.length-1){vocabularyCurrentCard++;vocabularyCardFlipped=false;vocabularyFlashcardAnswered=false;vocabularyRenderFlashcard()}else vocabularyCompleteFlashcardSession()
 }
 function vocabularyCompleteFlashcardSession(){
@@ -246,13 +257,112 @@ function vocabularyCheckFlashcardAnswer(form){
   const correct=vocabularyNormalize(input.value)===vocabularyNormalize(item.word);if(feedback){feedback.textContent=correct?"✓ Correct":"Answer: "+item.word;feedback.className="vocabulary-fc-feedback "+(correct?"good":"needs-work")}
   input.disabled=true;form.querySelector("button").disabled=true;vocabularySetFlashcardAnswered(true)
 }
-function vocabularyTrySpeaking(){
-  const feedback=vocabularyElement("#vocabularyFlashcardStage [data-fc-feedback]");const item=vocabularyCurrentWord();const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Recognition){if(feedback)feedback.textContent="Voice recognition is not available in this browser.";vocabularySetFlashcardAnswered(true);return}
-  const recognition=new Recognition();recognition.lang="en-US";recognition.interimResults=false;recognition.maxAlternatives=1;if(feedback)feedback.textContent="Listening…";
-  recognition.onresult=event=>{const heard=event.results[0][0].transcript;const match=vocabularyNormalize(heard).includes(vocabularyNormalize(item.word));if(feedback){feedback.textContent=match?"✓ Heard: "+heard:"Heard: "+heard+" · Try once more";feedback.className="vocabulary-fc-feedback "+(match?"good":"needs-work")}vocabularySetFlashcardAnswered(true)};
-  recognition.onerror=()=>{if(feedback)feedback.textContent="Couldn’t hear that clearly. Try again.";vocabularySetFlashcardAnswered(true)};recognition.start()
+function vocabularyFlashcardCleanupRecording(revoke=true){
+  if(vocabularyFlashcardRecorder&&vocabularyFlashcardRecorder.state!=="inactive"){
+    try{vocabularyFlashcardRecorder.stop()}catch{}
+  }
+  vocabularyFlashcardRecorderStream?.getTracks?.().forEach(track=>track.stop());
+  vocabularyFlashcardRecorderStream=null;
+  vocabularyFlashcardRecorder=null;
+  vocabularyFlashcardRecorderChunks=[];
+  vocabularyFlashcardIsRecording=false;
+  if(revoke&&vocabularyFlashcardRecordingUrl){
+    URL.revokeObjectURL(vocabularyFlashcardRecordingUrl);
+    vocabularyFlashcardRecordingUrl="";
+    vocabularyFlashcardRecordingWordId="";
+  }
 }
+function vocabularyFlashcardRunRecognition(item){
+  const feedback=vocabularyElement("#vocabularyFlashcardStage [data-fc-feedback]");
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition||!item)return;
+  try{
+    const recognition=new Recognition();
+    recognition.lang="en-US";recognition.interimResults=false;recognition.maxAlternatives=1;
+    recognition.onresult=event=>{
+      const heard=event.results?.[0]?.[0]?.transcript||"";
+      const match=vocabularyNormalize(heard).includes(vocabularyNormalize(item.word));
+      if(feedback){
+        feedback.textContent=match?"✓ Heard: "+heard:"Heard: "+heard+" · You can record again";
+        feedback.className="vocabulary-fc-feedback "+(match?"good":"needs-work");
+      }
+    };
+    recognition.onerror=()=>{};
+    recognition.start();
+  }catch{}
+}
+async function vocabularyTrySpeaking(forceRestart=false){
+  const feedback=vocabularyElement("#vocabularyFlashcardStage [data-fc-feedback]");
+  const item=vocabularyCurrentWord();if(!item)return;
+
+  if(vocabularyFlashcardIsRecording&&vocabularyFlashcardRecorder){
+    try{vocabularyFlashcardRecorder.stop()}catch{}
+    return
+  }
+
+  if(forceRestart&&vocabularyFlashcardRecordingUrl){
+    URL.revokeObjectURL(vocabularyFlashcardRecordingUrl);
+    vocabularyFlashcardRecordingUrl="";
+    vocabularyFlashcardRecordingWordId="";
+  }
+
+  if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){
+    if(feedback)feedback.textContent="Recording is not available in this browser.";
+    vocabularySetFlashcardAnswered(true);
+    return
+  }
+
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    vocabularyFlashcardRecorderStream=stream;
+    vocabularyFlashcardRecorderChunks=[];
+    const recorder=new MediaRecorder(stream);
+    vocabularyFlashcardRecorder=recorder;
+    vocabularyFlashcardIsRecording=true;
+    vocabularyFlashcardRecordingWordId=item.id;
+    if(feedback){feedback.textContent="Recording… tap the microphone to stop.";feedback.className="vocabulary-fc-feedback"}
+    vocabularyRenderFlashcard();
+
+    recorder.ondataavailable=event=>{if(event.data&&event.data.size)vocabularyFlashcardRecorderChunks.push(event.data)};
+    recorder.onerror=()=>{
+      if(feedback)feedback.textContent="Couldn’t record that. Please try again.";
+      vocabularyFlashcardRecorderStream?.getTracks?.().forEach(track=>track.stop());
+      vocabularyFlashcardRecorderStream=null;
+      vocabularyFlashcardIsRecording=false;
+      vocabularyRenderFlashcard();
+    };
+    recorder.onstop=()=>{
+      const mime=recorder.mimeType||"audio/webm";
+      const blob=new Blob(vocabularyFlashcardRecorderChunks,{type:mime});
+      if(vocabularyFlashcardRecordingUrl)URL.revokeObjectURL(vocabularyFlashcardRecordingUrl);
+      vocabularyFlashcardRecordingUrl=blob.size?URL.createObjectURL(blob):"";
+      vocabularyFlashcardRecordingWordId=item.id;
+      vocabularyFlashcardRecorderChunks=[];
+      vocabularyFlashcardIsRecording=false;
+      vocabularyFlashcardRecorderStream?.getTracks?.().forEach(track=>track.stop());
+      vocabularyFlashcardRecorderStream=null;
+      vocabularyFlashcardRecorder=null;
+      vocabularySetFlashcardAnswered(true);
+      vocabularyRenderFlashcard();
+    };
+
+    recorder.start();
+    vocabularyFlashcardRunRecognition(item);
+  }catch(error){
+    console.error("Could not start flashcard recording:",error);
+    if(feedback)feedback.textContent="Microphone permission is needed to record your voice.";
+    vocabularyFlashcardIsRecording=false;
+    vocabularyFlashcardRecorderStream?.getTracks?.().forEach(track=>track.stop());
+    vocabularyFlashcardRecorderStream=null;
+  }
+}
+function vocabularyDeleteFlashcardRecording(){
+  vocabularyFlashcardCleanupRecording(true);
+  vocabularyFlashcardAnswered=false;
+  vocabularySetFlashcardAnswered(false);
+  vocabularyRenderFlashcard();
+}
+
 function vocabularySaveFlashcardRecipe(){
   let recipes=[];try{recipes=JSON.parse(localStorage.getItem("kiwi-vocabulary-recipes-v1")||"[]")}catch{}
   const source=vocabularyFlashcardSource.label||"Word Bank";const mode=vocabularyFlashcardMode;const size=vocabularyFlashcardSize;
@@ -342,10 +452,12 @@ function initVocabulary(){
     const fcRecipe=event.target.closest("[data-fc-recipe]");if(fcRecipe){vocabularyLoadFlashcardRecipe(Number(fcRecipe.dataset.fcRecipe));return}
     const fcRating=event.target.closest("[data-fc-rating]");if(fcRating){vocabularyRateFlashcard(fcRating.dataset.fcRating);return}
     if(event.target.closest("[data-fc-review-difficult]")){vocabularyReviewDifficultAgain();return}
-    if(event.target.closest("[data-fc-exit]")){vocabularyRenderFlashcardsHome();return}
+    if(event.target.closest("[data-fc-exit]")){vocabularyFlashcardCleanupRecording(true);vocabularyRenderFlashcardsHome();return}
     if(event.target.closest("[data-fc-listen]")){event.stopPropagation();const item=vocabularyCurrentWord();if(item)vocabularySpeak(item.word);return}
     const fcReveal=event.target.closest("[data-fc-reveal]");if(fcReveal){fcReveal.classList.add("hidden");fcReveal.parentElement.querySelector(".vocabulary-fc-answer")?.classList.remove("hidden");vocabularySetFlashcardAnswered(true);return}
-    if(event.target.closest("[data-fc-speak]")){vocabularyTrySpeaking();return}
+    if(event.target.closest("[data-fc-record-again]")){vocabularyTrySpeaking(true);return}
+    if(event.target.closest("[data-fc-record-delete]")){vocabularyDeleteFlashcardRecording();return}
+    if(event.target.closest("[data-fc-speak]")){vocabularyTrySpeaking(false);return}
     if(event.target.closest("[data-vocabulary-flip]")){vocabularyCardFlipped=!vocabularyCardFlipped;if(vocabularyCardFlipped)vocabularyFlashcardAnswered=true;vocabularyRenderFlashcard();return}
     const cardAction=event.target.closest("[data-vocabulary-card-action]");if(!cardAction)return;const action=cardAction.dataset.vocabularyCardAction;if(action==="previous")vocabularyMoveCard(-1);if(action==="next")vocabularyMoveCard(1);if(action==="shuffle")vocabularyPrepareCards(true);if(action==="speak"){const item=vocabularyCurrentWord();if(item)vocabularySpeak(item.word)}
   });
