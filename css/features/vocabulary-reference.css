@@ -3464,3 +3464,149 @@ body.vocabulary-bank-lassoing{
   color:var(--fc-muted);
   font-size:12px;
 }
+
+
+/* V9 — Recipe builder: custom words, candy tags, multi-mode */
+.vocabulary-fc-source-static{
+  grid-template-columns:auto minmax(0,1fr) auto!important;
+}
+.vocabulary-fc-choose-words{
+  min-height:38px;
+  padding:0 13px;
+  border:1px solid #ead8dd;
+  border-radius:11px;
+  background:#fff;
+  color:#bf4e70;
+  font-size:11px;
+  font-weight:850;
+  cursor:pointer;
+}
+.vocabulary-recipe-builder{
+  margin-top:14px;
+  padding:16px;
+  border:1px solid #eadfd9;
+  border-radius:18px;
+  background:rgba(255,255,255,.68);
+}
+.vocabulary-recipe-builder.hidden{display:none!important}
+.vocabulary-recipe-fields{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) auto;
+  gap:18px;
+  align-items:end;
+}
+.vocabulary-recipe-fields>label>span,
+.vocabulary-recipe-colors legend{
+  display:block;
+  margin-bottom:7px;
+  color:#6f7e94;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+#vocabularyRecipeName{
+  width:100%;
+  min-height:43px;
+  padding:0 13px;
+  border:1px solid #e3d9d4;
+  border-radius:12px;
+  outline:none;
+  background:#fff;
+  color:#17345f;
+  font-weight:750;
+}
+#vocabularyRecipeName:focus{border-color:#e889a3;box-shadow:0 0 0 4px rgba(232,137,163,.1)}
+.vocabulary-recipe-colors{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0;
+  padding:0;
+  border:0;
+}
+.vocabulary-recipe-colors legend{width:100%}
+.vocabulary-recipe-colors label{position:relative;cursor:pointer}
+.vocabulary-recipe-colors input{position:absolute;opacity:0;pointer-events:none}
+.vocabulary-recipe-colors label span{
+  display:block;
+  width:27px;
+  height:27px;
+  border:2px solid #fff;
+  border-radius:9px;
+  box-shadow:0 0 0 1px rgba(52,61,75,.1);
+}
+.vocabulary-recipe-colors input:checked+span{box-shadow:0 0 0 2px #17345f,0 0 0 4px #fff}
+.vocabulary-recipe-colors .strawberry{background:#f6b6c6}
+.vocabulary-recipe-colors .peach{background:#f6c4a6}
+.vocabulary-recipe-colors .butter{background:#f4df99}
+.vocabulary-recipe-colors .mint{background:#bcdcc6}
+.vocabulary-recipe-colors .sky{background:#b9d6e8}
+.vocabulary-recipe-colors .lavender{background:#d3c4eb}
+
+.vocabulary-recipe-word-picker{margin-top:16px;padding-top:15px;border-top:1px solid #eee3de}
+.vocabulary-recipe-word-picker.hidden{display:none!important}
+.vocabulary-recipe-word-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:11px}
+.vocabulary-recipe-word-picker-head strong,.vocabulary-recipe-word-picker-head small{display:block}
+.vocabulary-recipe-word-picker-head strong{color:#17345f;font-size:13px}
+.vocabulary-recipe-word-picker-head small{margin-top:3px;color:#8591a2;font-size:10px}
+.vocabulary-recipe-word-picker-head button{border:0;background:transparent;color:#c25271;font-size:11px;font-weight:800;cursor:pointer}
+.vocabulary-recipe-word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:300px;overflow:auto;padding:2px}
+.vocabulary-recipe-word-card{
+  position:relative;
+  display:grid;
+  gap:3px;
+  min-height:64px;
+  padding:10px 34px 10px 11px;
+  border:1px solid #e8ded9;
+  border-radius:13px;
+  background:#fff;
+  color:#17345f;
+  text-align:left;
+  cursor:pointer;
+}
+.vocabulary-recipe-word-card b{font-size:12px}
+.vocabulary-recipe-word-card small{overflow:hidden;color:#8591a2;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.vocabulary-recipe-word-check{
+  position:absolute;
+  top:8px;right:8px;
+  display:none;
+  width:19px;height:19px;
+  place-items:center;
+  border-radius:6px;
+  background:#e56587;
+  color:#fff;
+  font-size:10px;font-weight:900;
+}
+.vocabulary-recipe-word-card.selected{border-color:#e76f90;background:#fff8fa;box-shadow:0 0 0 2px rgba(231,111,144,.09)}
+.vocabulary-recipe-word-card.selected .vocabulary-recipe-word-check{display:grid}
+.vocabulary-recipe-lasso{
+  position:fixed;
+  z-index:13000;
+  display:none;
+  pointer-events:none;
+  border:1.5px solid rgba(222,82,119,.72);
+  border-radius:8px;
+  background:rgba(239,132,160,.16);
+}
+.vocabulary-fc-mode-grid button.active{position:relative}
+.vocabulary-fc-mode-grid button.active::after{
+  position:absolute;top:7px;right:8px;
+  display:grid;width:18px;height:18px;place-items:center;
+  border-radius:6px;background:#e56284;color:#fff;
+  content:"✓";font-size:9px;font-weight:900;
+}
+.vocabulary-fc-recipes>button[data-recipe-color="strawberry"]{--recipe:#f6b6c6}
+.vocabulary-fc-recipes>button[data-recipe-color="peach"]{--recipe:#f6c4a6}
+.vocabulary-fc-recipes>button[data-recipe-color="butter"]{--recipe:#f4df99}
+.vocabulary-fc-recipes>button[data-recipe-color="mint"]{--recipe:#bcdcc6}
+.vocabulary-fc-recipes>button[data-recipe-color="sky"]{--recipe:#b9d6e8}
+.vocabulary-fc-recipes>button[data-recipe-color="lavender"]{--recipe:#d3c4eb}
+.vocabulary-fc-recipes>button[data-recipe-color]>span{background:color-mix(in srgb,var(--recipe) 55%,white);color:#6b5870}
+.vocabulary-calendar-tag.studied{background:#e7f3ea!important;color:#4d7b5b!important}
+.vocabulary-calendar-word-group.studied .vocabulary-calendar-word-dot{background:#6fa17c}
+.vocabulary-calendar-word.studied{border-color:#d5e7da;background:#fbfdfb}
+@media(max-width:720px){
+  .vocabulary-recipe-fields{grid-template-columns:1fr}
+  .vocabulary-recipe-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
