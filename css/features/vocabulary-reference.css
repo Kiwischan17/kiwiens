@@ -2911,8 +2911,16 @@ body.vocabulary-word-lassoing *{
   max-width:760px;margin:11px 0 0!important;color:#6a7d99!important;
   font-size:14px!important;line-height:1.58!important;
 }
-.vocabulary-plan-bird{flex:0 0 154px;width:154px;margin:4px 12px -7px 0;filter:drop-shadow(0 12px 15px rgba(93,69,59,.08))}
-.vocabulary-plan-bird svg{display:block;width:100%;height:auto}
+.vocabulary-plan-brand{
+  position:relative;display:grid;place-items:center;flex:0 0 122px;width:122px;min-height:108px;margin:4px 16px -5px 0;
+}
+.vocabulary-plan-brand::before,.vocabulary-plan-brand::after{position:absolute;border-radius:50%;content:""}
+.vocabulary-plan-brand::before{width:104px;height:104px;background:radial-gradient(circle,rgba(248,218,226,.62),rgba(248,218,226,0) 70%)}
+.vocabulary-plan-brand::after{right:5px;bottom:16px;width:9px;height:9px;background:#a8bc91;box-shadow:14px -10px 0 -2px #ef8eaa}
+.vocabulary-plan-logo-mark{
+  position:relative;z-index:1;width:76px!important;height:76px!important;border-radius:23px!important;
+  font-size:41px!important;box-shadow:0 13px 28px rgba(226,87,124,.19),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
 
 .vocabulary-plan-options--v2{
   display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0 0 16px!important;
@@ -2939,13 +2947,18 @@ body.vocabulary-word-lassoing *{
 .vocabulary-plan-options--v2>button>span:last-child{display:flex;flex-direction:column;gap:5px;margin:0}
 .vocabulary-plan-options--v2 strong{color:#17365f!important;font-size:17px!important;line-height:1.15!important}
 .vocabulary-plan-options--v2 small{color:#75859d!important;font-size:12px!important;line-height:1.4!important;font-weight:500!important}
-.vocabulary-plan-mode-icon-v2{
-  display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;margin:0!important;
-  border-radius:50%;background:linear-gradient(145deg,#fde8ee,#f9dbe4);color:#e84f7b;
+.vocabulary-plan-options--v2>button>.vocabulary-plan-mode-icon-v2{
+  display:grid!important;place-items:center!important;width:58px!important;height:58px!important;
+  flex:0 0 58px!important;margin:0!important;padding:0!important;border:0;border-radius:50%;
+  background:linear-gradient(145deg,#fde8ee,#f9dbe4);color:#e84f7b;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
 }
-.vocabulary-plan-mode-icon-v2.outline{border:1px solid rgba(76,104,142,.14);background:rgba(255,255,255,.82)}
-.vocabulary-plan-mode-icon-v2 svg{width:27px;height:27px}
+.vocabulary-plan-options--v2>button>.vocabulary-plan-mode-icon-v2.outline{
+  border:1px solid rgba(76,104,142,.14);background:rgba(255,255,255,.82);
+}
+.vocabulary-plan-options--v2>button>.vocabulary-plan-mode-icon-v2 svg{
+  display:block;width:27px!important;height:27px!important;margin:0!important;transform:none!important;
+}
 
 .vocabulary-plan-section-v2{
   position:relative;margin-top:14px;padding:18px 22px 21px;
@@ -2964,7 +2977,7 @@ body.vocabulary-word-lassoing *{
 .vocabulary-plan-section-title-v2.has-copy p{margin:4px 0 0!important;color:#75859d!important;font-size:12px!important;line-height:1.45!important}
 
 .vocabulary-plan-schedule-v2{display:grid;grid-template-columns:minmax(245px,.9fr) minmax(440px,1.35fr);gap:28px;align-items:end}
-.vocabulary-plan-schedule-v2:has(#vocabularyDeadlineField:not(.hidden)){grid-template-columns:minmax(210px,.72fr) minmax(210px,.72fr) minmax(390px,1.2fr);gap:18px}
+.vocabulary-plan-schedule-v2:has(#vocabularyDeadlineField:not(.hidden)){grid-template-columns:minmax(185px,.68fr) minmax(185px,.68fr) minmax(350px,1.25fr);gap:16px}
 .vocabulary-plan-date-block-v2{display:flex!important;flex-direction:column;gap:8px}
 .vocabulary-plan-date-block-v2>b,.vocabulary-plan-days legend{margin:0!important;color:#607492!important;font-size:12px!important;line-height:1.2!important;font-weight:800!important}
 .vocabulary-plan-date-wrap-v2{
@@ -2980,15 +2993,18 @@ body.vocabulary-word-lassoing *{
   background:transparent!important;color:#17365f!important;font-size:15px!important;font-weight:700!important;box-shadow:none!important;
 }
 
-.vocabulary-plan-days{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;border:0!important}
-.vocabulary-plan-days legend{width:100%;margin-bottom:2px!important}
-.vocabulary-plan-days label{margin:0!important;cursor:pointer}
+.vocabulary-plan-days{
+  display:grid!important;grid-template-columns:repeat(7,minmax(40px,1fr))!important;
+  align-items:end!important;gap:7px!important;margin:0!important;padding:0!important;border:0!important;
+}
+.vocabulary-plan-days legend{grid-column:1/-1;width:100%;margin-bottom:2px!important}
+.vocabulary-plan-days label{display:grid!important;place-items:center;margin:0!important;cursor:pointer}
 .vocabulary-plan-days input{position:absolute!important;opacity:0!important;pointer-events:none!important}
 .vocabulary-plan-days label>span{
-  display:grid!important;place-items:center!important;width:48px!important;height:48px!important;
-  border:1px solid rgba(68,96,132,.18)!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;width:43px!important;height:43px!important;
+  margin:0!important;border:1px solid rgba(68,96,132,.18)!important;border-radius:50%!important;
   background:rgba(255,255,255,.85)!important;color:#5b7090!important;
-  font-size:13px!important;font-weight:800!important;
+  font-size:10.5px!important;font-weight:850!important;
   transition:transform .16s ease,border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease!important;
 }
 .vocabulary-plan-days label:hover>span{transform:translateY(-2px);border-color:rgba(232,91,131,.42)!important}
@@ -3018,17 +3034,21 @@ body.vocabulary-word-lassoing *{
 .vocabulary-plan-stepper-v2 input::-webkit-inner-spin-button,.vocabulary-plan-stepper-v2 input::-webkit-outer-spin-button{appearance:none;margin:0}
 .vocabulary-plan-stepper-v2>b{margin-left:14px;color:#6d809c;font-size:13px;white-space:nowrap}
 .vocabulary-plan-tip-v2{
-  display:flex;align-items:flex-start;gap:13px;min-height:96px;padding:17px 18px;
-  border:1px solid rgba(236,167,184,.12);border-radius:17px;
-  background:linear-gradient(135deg,rgba(255,248,241,.9),rgba(255,241,246,.9));
+  position:relative;display:flex;flex-direction:column;justify-content:center;min-height:96px;
+  padding:17px 24px 17px 31px;overflow:hidden;border:1px solid rgba(236,167,184,.13);
+  border-radius:17px;background:linear-gradient(135deg,rgba(255,249,244,.94),rgba(255,240,246,.9));
 }
-.vocabulary-plan-tip-v2>span{
-  display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;margin:0!important;
-  border-radius:50%;background:#fff0dd;color:#e99a28;
+.vocabulary-plan-tip-v2::before{
+  position:absolute;left:15px;top:17px;color:rgba(222,77,119,.22);
+  font:700 44px/1 var(--vl-display);content:"“";
 }
-.vocabulary-plan-tip-v2>span svg{width:22px;height:22px}
-.vocabulary-plan-tip-v2 strong{display:block;margin:1px 0 5px;color:#ad3f60;font-size:14px}
-.vocabulary-plan-tip-v2 p{margin:0!important;color:#71829b!important;font-size:11.5px!important;line-height:1.5!important}
+.vocabulary-plan-tip-v2 p{
+  position:relative;margin:0!important;color:#a63f5f!important;
+  font:italic 600 21px/1.25 var(--vl-display)!important;letter-spacing:-.015em;
+}
+.vocabulary-plan-tip-v2 small{
+  display:block;margin-top:7px;color:#8a7890;font-size:10px;font-weight:750;letter-spacing:.08em;
+}
 
 .vocabulary-plan-preview--v2{
   position:relative;display:flex!important;align-items:flex-start!important;gap:15px!important;
@@ -3048,6 +3068,10 @@ body.vocabulary-word-lassoing *{
 .vocabulary-plan-preview--v2 strong{color:#173965!important;font-size:15px!important;line-height:1.3!important}
 .vocabulary-plan-preview--v2 p{display:flex;align-items:center;gap:6px;margin:5px 0 0!important;color:#71839e!important;font-size:12px!important}
 .vocabulary-plan-preview--v2 p svg{width:17px;height:17px;color:#7189aa}
+#vocabularyPlanSummaryDate{
+  display:inline!important;margin:0!important;color:inherit!important;
+  font:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;
+}
 
 .vocabulary-plan-actions--v2{display:flex!important;justify-content:flex-end!important;gap:11px!important;margin-top:15px!important}
 .vocabulary-plan-actions--v2>button{
@@ -3065,7 +3089,7 @@ body.vocabulary-word-lassoing *{
 
 @media(max-width:1060px){
   #vocabularyPlanForm.vocabulary-plan-dialog--v2{padding:31px 28px 25px!important}
-  .vocabulary-plan-bird{display:none}
+  .vocabulary-plan-brand{display:none}
   .vocabulary-plan-hero-v2{min-height:0;padding-right:42px}
   .vocabulary-plan-schedule-v2,
   .vocabulary-plan-schedule-v2:has(#vocabularyDeadlineField:not(.hidden)),
@@ -3081,9 +3105,10 @@ body.vocabulary-word-lassoing *{
   .vocabulary-plan-hero-copy p{font-size:12px!important}
   .vocabulary-plan-options--v2{grid-template-columns:1fr!important}
   .vocabulary-plan-options--v2>button{min-height:76px!important;padding:12px 14px!important}
-  .vocabulary-plan-mode-icon-v2{width:50px;height:50px;flex-basis:50px}
+  .vocabulary-plan-options--v2>button>.vocabulary-plan-mode-icon-v2{width:50px!important;height:50px!important;flex-basis:50px!important}
   .vocabulary-plan-section-v2{padding:16px 14px 18px}
-  .vocabulary-plan-days label>span{width:43px!important;height:43px!important;font-size:12px!important}
+  .vocabulary-plan-days{grid-template-columns:repeat(7,1fr)!important;gap:4px!important}
+  .vocabulary-plan-days label>span{width:37px!important;height:37px!important;font-size:9px!important}
   .vocabulary-plan-stepper-v2{flex-wrap:wrap}
   .vocabulary-plan-stepper-v2>b{width:100%;margin:9px 0 0;text-align:left}
   .vocabulary-plan-actions--v2{flex-direction:column-reverse}

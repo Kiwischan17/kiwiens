@@ -268,16 +268,16 @@ vocabularyUpdatePlanSummary=function(){
   const summary=vocabularyElement("#vocabularyPlanSummary");
   const date=vocabularyElement("#vocabularyPlanSummaryDate");
   if(!values.weekdays.length){
-    if(summary)summary.textContent="Chọn ít nhất một ngày học để tiếp tục.";
+    if(summary)summary.textContent="Choose at least one study day to continue.";
     if(date)date.textContent="—";
     return
   }
   const sessions=vocabularyBuildSessions(values);
   const last=sessions.at(-1);
-  const labels={0:"CN",1:"T2",2:"T3",3:"T4",4:"T5",5:"T6",6:"T7"};
+  const labels={0:"Sun",1:"Mon",2:"Tue",3:"Wed",4:"Thu",5:"Fri",6:"Sat"};
   const ordered=[1,2,3,4,5,6,0].filter(day=>values.weekdays.includes(day));
-  const range=ordered.length===1?labels[ordered[0]]:(ordered.length>1?labels[ordered[0]]+" – "+labels[ordered[ordered.length-1]]:"");
-  if(summary)summary.textContent=(range?range+" · ":"")+values.pace+" từ mới mỗi buổi";
+  const range=ordered.map(day=>labels[day]).join(", ");
+  if(summary)summary.textContent=(range?range+" · ":"")+values.pace+" new words per session";
   if(date)date.textContent=last?vocabularyParseDate(last.date).toLocaleDateString("vi-VN"):"—"
 };
 vocabularySubmitPlan=async function(event){event.preventDefault();const set=vocabularyGetSet(vocabularyPlanSetId);if(!set)return;const values=vocabularyPlanValues();if(!values.weekdays.length){vocabularyUpdatePlanSummary();return}set.plan={mode:vocabularyPlanMode,pace:values.pace,weekdays:values.weekdays,sessions:vocabularyBuildSessions(values),learned:set.plan?.learned||0,status:"active",createdAt:Date.now()};set.updatedAt=Date.now();await saveVocabularySet(set);vocabularyClosePlan();await vocabularyRefresh()};
