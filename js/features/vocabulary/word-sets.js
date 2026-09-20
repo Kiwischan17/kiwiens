@@ -101,20 +101,41 @@ function vocabularyFolderMarkup(set,index=0){
 
 function vocabularyRenderFolders(){
   const grid=vocabularyElement("#vocabularyFolderGrid");if(!grid)return;
-  const detail=vocabularyElement("#vocabularySetDetail");const view=vocabularyElement("#vocabularyWordSetsView");grid.classList.toggle("hidden",Boolean(vocabularyOpenSetId));detail?.classList.toggle("hidden",!vocabularyOpenSetId);view?.classList.toggle("set-open",Boolean(vocabularyOpenSetId));
-  if(!vocabularySets.length){grid.innerHTML='<div class="vocabulary-folder-empty"><span>▱</span><h2>Chưa có Word Set</h2><p>Tạo Word Set đầu tiên để tổ chức từ vựng và thiết lập kế hoạch học riêng.</p><button type="button" id="vocabularyEmptyCreateSet">Tạo Word Set</button></div>';return}
-  grid.innerHTML=vocabularySets.map((set,index)=>vocabularyFolderMarkup(set,index)).join("")+ '<div class="vocabulary-lasso" id="vocabularySetLasso"></div>';
+  const detail=vocabularyElement("#vocabularySetDetail");const view=vocabularyElement("#vocabularyWordSetsView");
+  grid.classList.toggle("hidden",Boolean(vocabularyOpenSetId));detail?.classList.toggle("hidden",!vocabularyOpenSetId);view?.classList.toggle("set-open",Boolean(vocabularyOpenSetId));
+  if(vocabularyOpenSetId)return;
+  const roots=vocabularySetChildren(null);
+  if(!roots.length){grid.innerHTML='<div class="vocabulary-folder-empty"><span>▱</span><h2>Chưa có Word Set</h2><p>Tạo Word Set hoặc Folder đầu tiên để tổ chức từ vựng.</p><button type="button" id="vocabularyEmptyCreateSet">Tạo mới</button></div>';return}
+  grid.innerHTML=roots.map((set,index)=>vocabularyFolderMarkup(set,index)).join("")+ '<div class="vocabulary-lasso" id="vocabularySetLasso"></div>';
 }
-
 
 function vocabularyOpenSet(id){vocabularyOpenSetId=id;vocabularySelectedWordIds.clear();vocabularyRenderFolders();vocabularyRenderSetDetail(id)}
 function vocabularyCloseSet(){vocabularyOpenSetId="";vocabularySelectedWordIds.clear();vocabularyRenderFolders()}
 
 function vocabularyRenderSetDetail(id){
   const set=vocabularyGetSet(id);if(!set){vocabularyCloseSet();return}
-  vocabularyElement("#vocabularySetDetailName").textContent=set.name;vocabularyElement("#vocabularySetDetailMeta").textContent=`${(set.wordIds||[]).length} từ · ${set.plan?.sessions?.length?"Đã thiết lập kế hoạch":"Chưa có kế hoạch học"}`;vocabularyElement("#vocabularySetDetailMark").style.background=vocabularyPastels[set.color]||vocabularyPastels.strawberry;
-  const grid=vocabularyElement("#vocabularySetWordGrid");const words=vocabularySetWords(set);
-  if(!words.length){grid.innerHTML='<div class="vocabulary-set-empty vocabulary-set-empty-simple"><h2>Word Set này đang trống</h2><p>Nhấn + để thêm từ đầu tiên.</p></div>'}else{grid.innerHTML=words.map(word=>`<article class="vocabulary-set-word ${vocabularySelectedWordIds.has(word.id)?"selected":""}" data-word-id="${word.id}"><span>${vocabularyEscape(word.word)}</span><strong>${vocabularyEscape(word.meaning)}</strong>${word.example?`<p>${vocabularyEscape(word.example)}</p>`:""}</article>`).join("")}
+  const children=vocabularySetChildren(id);
+  vocabularyElement("#vocabularySetDetailName").textContent=set.name;
+  vocabularyElement("#vocabularySetDetailType").textContent=set.kind==="folder"?"FOLDER":"WORD SET";
+  vocabularyElement("#vocabularySetDetailMeta").textContent=set.kind==="folder"?children.length+" mục bên trong":((set.wordIds||[]).length+" từ · "+(set.plan?.sessions?.length?"Đã thiết lập kế hoạch":"Chưa có kế hoạch học"));
+  vocabularyElement("#vocabularySetDetailMark").style.background=vocabularyPastels[set.color]||vocabularyPastels.strawberry;
+  const crumb=vocabularyElement("#vocabularySetBreadcrumb");
+  if(crumb){
+    const path=[];let current=set;
+    while(current){path.unshift(current);current=vocabularyGetSet(current.parentId)}
+    crumb.innerHTML='<button type="button" data-set-breadcrumb-root>Word Sets</button>'+path.map((item,index)=>'<span>›</span><button type="button" data-set-breadcrumb="'+item.id+'" '+(index===path.length-1?'aria-current="page"':'')+'>'+vocabularyEscape(item.name)+'</button>').join("");
+  }
+  const childGrid=vocabularyElement("#vocabularyChildFolderGrid");
+  if(childGrid)childGrid.innerHTML=children.map((child,index)=>vocabularyFolderMarkup(child,index)).join("");
+  const grid=vocabularyElement("#vocabularySetWordGrid");
+  const words=set.kind==="folder"?[]:vocabularySetWords(set);
+  if(set.kind==="folder"){
+    grid.innerHTML=children.length?'':'<div class="vocabulary-set-empty vocabulary-set-empty-simple"><h2>Folder này đang trống</h2><p>Nhấn + để tạo Word Set hoặc Folder bên trong.</p></div>';
+  }else if(!words.length){
+    grid.innerHTML='<div class="vocabulary-set-empty vocabulary-set-empty-simple"><h2>Word Set này đang trống</h2><p>Nhấn + để thêm từ hoặc tạo folder con.</p></div>';
+  }else{
+    grid.innerHTML=words.map(word=>'<article class="vocabulary-set-word '+(vocabularySelectedWordIds.has(word.id)?"selected":"")+'" data-word-id="'+word.id+'"><span>'+vocabularyEscape(word.word)+'</span><strong>'+vocabularyEscape(word.meaning)+'</strong>'+(word.example?'<p>'+vocabularyEscape(word.example)+'</p>':'')+'</article>').join("");
+  }
   vocabularyRenderMoveTargets();
 }
 
