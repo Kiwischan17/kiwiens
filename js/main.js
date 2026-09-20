@@ -492,13 +492,41 @@ function kiwiUpgradeDropdownChevrons(root=document) {
 
 kiwiUpgradeDropdownChevrons();
 
+/* Global KIWI close buttons --------------------------------------------- */
+function kiwiUpgradeCloseButtons(root=document) {
+  const scope=root?.querySelectorAll ? root : document;
+  const buttons=new Set([
+    ...scope.querySelectorAll('button[aria-label*="Đóng" i],button[aria-label*="Close" i],button[data-close-vocabulary-modal],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2'),
+    ...(scope.matches?.('button[aria-label*="Đóng" i],button[aria-label*="Close" i],button[data-close-vocabulary-modal],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2')?[scope]:[])
+  ]);
+
+  scope.querySelectorAll("button").forEach(button=>{
+    const text=(button.textContent||"").trim();
+    if(["×","✕","✖","X"].includes(text))buttons.add(button);
+  });
+
+  buttons.forEach(button=>{
+    if(button.classList.contains("kiwi-close-button"))return;
+    button.classList.add("kiwi-close-button");
+    button.textContent="×";
+    if(!button.getAttribute("aria-label"))button.setAttribute("aria-label","Close");
+  });
+}
+
+kiwiUpgradeCloseButtons();
+
+
 const kiwiChevronObserver=new MutationObserver(records=>{
   for(const record of records){
     record.addedNodes.forEach(node=>{
       if(node.nodeType!==1)return;
       kiwiUpgradeDropdownChevrons(node);
+      kiwiUpgradeCloseButtons(node);
       if(node.matches?.("select,details,summary,.recorder-arrow,[data-kiwi-dropdown],[data-dropdown-trigger],.dropdown-trigger,.select-trigger")){
         kiwiUpgradeDropdownChevrons(node.parentElement||document);
+      }
+      if(node.matches?.('button[aria-label*="Đóng" i],button[aria-label*="Close" i],button[data-close-vocabulary-modal],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2')){
+        kiwiUpgradeCloseButtons(node.parentElement||document);
       }
     });
   }
