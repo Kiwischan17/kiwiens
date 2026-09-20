@@ -285,6 +285,16 @@ async function vocabularyMoveSets(ids,targetParentId){
 }
 
 function vocabularySiblingOrder(parentId){return vocabularySetChildren(parentId||null)}
+function vocabularySetDropParentFromElement(element){
+  if(!element)return undefined;
+  if(element.matches("[data-set-breadcrumb-root]"))return null;
+  if(element.matches("[data-set-breadcrumb]"))return element.dataset.setBreadcrumb||null;
+  if(element.matches("#closeVocabularySetDetail")){
+    const current=vocabularyGetSet(vocabularyOpenSetId);
+    return current?.parentId||null;
+  }
+  return undefined;
+}
 async function vocabularyMoveSetRelative(id,targetId,mode){
   const moving=vocabularyGetSet(id),target=vocabularyGetSet(targetId);if(!moving||!target||id===targetId)return;
   if(mode==="inside"){
@@ -327,7 +337,7 @@ function vocabularyBindSetEvents(){
     const wordSetsView=vocabularyElement("#vocabularyWordSetsView");
     const screen=vocabularyElement("#screenVocabulary");
     if(!wordSetsView?.classList.contains("set-open")||!screen?.classList.contains("active"))return false;
-    if(target.closest("button,a,input,select,textarea,label"))return false;
+    if(target.closest("button,a,input,select,textarea,label,[data-set-id]"))return false;
     if(target.closest(".vocabulary-context-menu,.vocabulary-modal,.vocabulary-plan-overlay,.vocabulary-add-direct-overlay,.vocabulary-add-fab,.topbar,.vocabulary-lab-sidebar"))return false;
     return true;
   }
@@ -509,21 +519,47 @@ function vocabularyBindSetEvents(){
   document.addEventListener("dragend",event=>{
     event.target.closest("[data-set-id]")?.classList.remove("dragging");
     vocabularyDraggedSetId="";
-    document.querySelectorAll(".vocabulary-folder.drag-before,.vocabulary-folder.drag-after,.vocabulary-folder.drag-inside").forEach(el=>el.classList.remove("drag-before","drag-after","drag-inside"));
+    document.querySelectorAll(".vocabulary-folder.drag-before,.vocabulary-folder.drag-after,.vocabulary-folder.drag-inside").forEach(el=>el.classList.remove("drag-before","drag-after","drag-inside"));document.querySelectorAll(".vocabulary-drop-parent-active").forEach(el=>el.classList.remove("vocabulary-drop-parent-active"));
   });
   document.addEventListener("dragover",event=>{
-    const target=event.target.closest("[data-set-id]");if(!target||!vocabularyDraggedSetId||target.dataset.setId===vocabularyDraggedSetId)return;
+    if(!vocabularyDraggedSetId)return;
+
+    const breadcrumbTarget=event.target.closest("[data-set-breadcrumb-root],[data-set-breadcrumb],#closeVocabularySetDetail");
+    if(breadcrumbTarget){
+      const parentId=vocabularySetDropParentFromElement(breadcrumbTarget);
+      if(parentId===undefined||!vocabularyCanMoveSet(vocabularyDraggedSetId,parentId))return;
+      event.preventDefault();
+      document.querySelectorAll(".vocabulary-folder.drag-before,.vocabulary-folder.drag-after,.vocabulary-folder.drag-inside").forEach(el=>el.classList.remove("drag-before","drag-after","drag-inside"));
+      document.querySelectorAll(".vocabulary-drop-parent-active").forEach(el=>el.classList.remove("vocabulary-drop-parent-active"));
+      breadcrumbTarget.classList.add("vocabulary-drop-parent-active");
+      return;
+    }
+
+    const target=event.target.closest("[data-set-id]");if(!target||target.dataset.setId===vocabularyDraggedSetId)return;
     const targetSet=vocabularyGetSet(target.dataset.setId);if(!targetSet)return;
     const box=target.getBoundingClientRect();const ratio=(event.clientX-box.left)/Math.max(1,box.width);
     const mode=ratio>.28&&ratio<.72?"inside":(ratio<=.5?"before":"after");
     const parentId=mode==="inside"?targetSet.id:(targetSet.parentId||null);
     if(!vocabularyCanMoveSet(vocabularyDraggedSetId,parentId))return;
     event.preventDefault();
+    document.querySelectorAll(".vocabulary-drop-parent-active").forEach(el=>el.classList.remove("vocabulary-drop-parent-active"));
     document.querySelectorAll(".vocabulary-folder.drag-before,.vocabulary-folder.drag-after,.vocabulary-folder.drag-inside").forEach(el=>el.classList.remove("drag-before","drag-after","drag-inside"));
     target.classList.add("drag-"+mode);target.dataset.dropMode=mode;
   });
   document.addEventListener("drop",event=>{
-    const target=event.target.closest("[data-set-id]");if(!target||!vocabularyDraggedSetId)return;
+    if(!vocabularyDraggedSetId)return;
+
+    const breadcrumbTarget=event.target.closest("[data-set-breadcrumb-root],[data-set-breadcrumb],#closeVocabularySetDetail");
+    if(breadcrumbTarget){
+      const parentId=vocabularySetDropParentFromElement(breadcrumbTarget);
+      if(parentId===undefined||!vocabularyCanMoveSet(vocabularyDraggedSetId,parentId))return;
+      event.preventDefault();
+      breadcrumbTarget.classList.remove("vocabulary-drop-parent-active");
+      vocabularyMoveSets([vocabularyDraggedSetId],parentId);
+      return;
+    }
+
+    const target=event.target.closest("[data-set-id]");if(!target)return;
     event.preventDefault();const mode=target.dataset.dropMode||"after";target.classList.remove("drag-before","drag-after","drag-inside");delete target.dataset.dropMode;
     vocabularyMoveSetRelative(vocabularyDraggedSetId,target.dataset.setId,mode)
   });
