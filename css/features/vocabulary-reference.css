@@ -3038,10 +3038,6 @@ body.vocabulary-word-lassoing *{
   padding:17px 24px 17px 31px;overflow:hidden;border:1px solid rgba(236,167,184,.13);
   border-radius:17px;background:linear-gradient(135deg,rgba(255,249,244,.94),rgba(255,240,246,.9));
 }
-.vocabulary-plan-tip-v2::before{
-  position:absolute;left:15px;top:17px;color:rgba(222,77,119,.22);
-  font:700 44px/1 var(--vl-display);content:"“";
-}
 .vocabulary-plan-tip-v2 p{
   position:relative;margin:0!important;color:#a63f5f!important;
   font:italic 600 21px/1.25 var(--vl-display)!important;letter-spacing:-.015em;
@@ -3160,18 +3156,6 @@ body.vocabulary-word-lassoing *{
   color:#d95e84;
   font-style:italic;
   font-weight:650;
-}
-
-.vocabulary-plan-tip-typographic .vocabulary-plan-tip-quote em::after{
-  position:absolute;
-  z-index:-1;
-  right:-2px;
-  bottom:.06em;
-  left:-2px;
-  height:.28em;
-  border-radius:999px;
-  background:rgba(244,183,202,.42);
-  content:"";
 }
 
 .vocabulary-plan-tip-typographic small{
