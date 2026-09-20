@@ -26,6 +26,13 @@ function vocabularyCanMoveSet(id,targetParentId){if(!targetParentId)return true;
 function vocabularySetWords(set){const ids=new Set(set?.wordIds||[]);return vocabularyWords.filter(word=>ids.has(word.id))}
 function vocabularyActivePlans(){return vocabularySets.filter(set=>set.plan?.sessions?.length&&set.plan.status!=="paused")}
 
+function vocabularyWordCompletedForPlan(word,set){
+  const last=vocabularyFlashcardMemory(word).lastReviewed;
+  if(!last)return false;
+  const reviewedAt=new Date(last).getTime();const planStarted=Number(set.plan?.createdAt)||0;
+  return Number.isFinite(reviewedAt)&&reviewedAt>=planStarted;
+}
+
 function vocabularyScheduleWordsForSet(set,date){
   const key=vocabularyDateKey(date);
   const sessions=set.plan?.sessions||[];
@@ -39,10 +46,10 @@ function vocabularyScheduleWordsForSet(set,date){
   };
   const carryover=[];for(let index=0;index<currentIndex;index++){
     assigned(index).forEach(word=>{
-      if(vocabularyFlashcardMemory(word).reviewCount===0&&!dueIds.has(word.id)&&!carryover.some(item=>item.id===word.id))carryover.push(word)
+      if(!vocabularyWordCompletedForPlan(word,set)&&!dueIds.has(word.id)&&!carryover.some(item=>item.id===word.id))carryover.push(word)
     })
   }
-  const fresh=assigned(currentIndex).filter(word=>vocabularyFlashcardMemory(word).reviewCount===0&&!dueIds.has(word.id));
+  const fresh=assigned(currentIndex).filter(word=>!vocabularyWordCompletedForPlan(word,set)&&!dueIds.has(word.id));
   const review=setWords.filter(word=>dueIds.has(word.id));
   return {carryover,fresh,review};
 }
@@ -312,7 +319,7 @@ vocabularyUpdatePlanSummary=function(){
   if(summary)summary.textContent=(range?range+" · ":"")+values.pace+" new words per session";
   if(date)date.textContent=last?vocabularyParseDate(last.date).toLocaleDateString("vi-VN"):"—"
 };
-vocabularySubmitPlan=async function(event){event.preventDefault();const set=vocabularyGetSet(vocabularyPlanSetId);if(!set)return;const values=vocabularyPlanValues();if(!values.weekdays.length){vocabularyUpdatePlanSummary();return}set.plan={mode:vocabularyPlanMode,pace:values.pace,weekdays:values.weekdays,sessions:vocabularyBuildSessions(values),learned:set.plan?.learned||0,status:"active",createdAt:Date.now()};set.updatedAt=Date.now();await saveVocabularySet(set);vocabularyClosePlan();await vocabularyRefresh()};
+vocabularySubmitPlan=async function(event){event.preventDefault();const set=vocabularyGetSet(vocabularyPlanSetId);if(!set)return;const values=vocabularyPlanValues();if(!values.weekdays.length){vocabularyUpdatePlanSummary();return}const sessions=vocabularyBuildSessions(values);set.plan={mode:vocabularyPlanMode,pace:values.pace,weekdays:values.weekdays,sessions,learned:0,status:"active",createdAt:Date.now()};set.updatedAt=Date.now();await saveVocabularySet(set);const first=sessions[0];if(first){vocabularySelectedDate=vocabularyParseDate(first.date);vocabularyCalendarCursor=new Date(vocabularySelectedDate);vocabularyCalendarCursor.setDate(1)}vocabularyClosePlan();await vocabularyRefresh()};
 
 function vocabularyHandleContextAction(action){
   const id=vocabularyContextSetId;const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[id];
