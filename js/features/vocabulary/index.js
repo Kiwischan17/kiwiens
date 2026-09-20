@@ -557,11 +557,14 @@ function initVocabulary(){
     if(event.target.closest("[data-fc-record-delete]")){vocabularyDeleteFlashcardRecording();return}
     if(event.target.closest("[data-fc-speak]")){vocabularyTrySpeaking(false);return}
     const flipCard=event.target.closest("[data-vocabulary-flip]");if(flipCard){
+      if(flipCard.classList.contains("is-flipping"))return;
       vocabularyCardFlipped=!vocabularyCardFlipped;
-      flipCard.classList.toggle("flipped",vocabularyCardFlipped);
+      flipCard.classList.add("is-flipping");
+      requestAnimationFrame(()=>flipCard.classList.toggle("flipped",vocabularyCardFlipped));
       flipCard.setAttribute("aria-pressed",String(vocabularyCardFlipped));
       if(vocabularyCardFlipped)vocabularyFlashcardAnswered=true;
       vocabularySetFlashcardAnswered(vocabularyFlashcardAnswered);
+      window.setTimeout(()=>flipCard.classList.remove("is-flipping"),520);
       return
     }
     const cardAction=event.target.closest("[data-vocabulary-card-action]");if(!cardAction)return;const action=cardAction.dataset.vocabularyCardAction;if(action==="previous")vocabularyMoveCard(-1);if(action==="next")vocabularyMoveCard(1);if(action==="shuffle")vocabularyPrepareCards(true);if(action==="speak"){const item=vocabularyCurrentWord();if(item)vocabularySpeak(item.word)}
