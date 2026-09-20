@@ -259,10 +259,27 @@ async function vocabularyImportCsv(file){const set=vocabularyGetSet(vocabularyOp
 async function vocabularyMoveSelectedWords(removeSource=true){const source=vocabularyGetSet(vocabularyOpenSetId);const target=vocabularyGetSet(vocabularyElement("#vocabularyMoveTarget")?.value);if(!source||!target||!vocabularySelectedWordIds.size)return;target.wordIds=[...new Set([...(target.wordIds||[]),...vocabularySelectedWordIds])];target.updatedAt=Date.now();if(removeSource){source.wordIds=(source.wordIds||[]).filter(id=>!vocabularySelectedWordIds.has(id));source.updatedAt=Date.now()}await Promise.all([saveVocabularySet(source),saveVocabularySet(target)]);vocabularySelectedWordIds.clear();await vocabularyRefresh()}
 async function vocabularyRemoveSelectedWords(){const set=vocabularyGetSet(vocabularyOpenSetId);if(!set)return;set.wordIds=(set.wordIds||[]).filter(id=>!vocabularySelectedWordIds.has(id));set.updatedAt=Date.now();await saveVocabularySet(set);vocabularySelectedWordIds.clear();await vocabularyRefresh()}
 
-function vocabularyOpenPlanForSet(id){const set=vocabularyGetSet(id);if(!set)return;vocabularyPlanSetId=id;vocabularyElement("#vocabularyPlanTitle").textContent="Study Plan · "+set.name;vocabularyElement("#vocabularyPlanPace").max=String(Math.max(1,(set.wordIds||[]).length));vocabularyOpenPlan()}
+function vocabularyOpenPlanForSet(id){const set=vocabularyGetSet(id);if(!set)return;vocabularyPlanSetId=id;vocabularyElement("#vocabularyPlanPace").max=String(Math.max(1,(set.wordIds||[]).length));vocabularyOpenPlan()}
 vocabularyPlanValues=function(){const start=vocabularyParseDate(vocabularyElement("#vocabularyPlanStart").value);const weekdays=vocabularySelectedWeekdays();const deadline=vocabularyParseDate(vocabularyElement("#vocabularyPlanDeadline").value);const set=vocabularyGetSet(vocabularyPlanSetId);const total=Math.max(1,(set?.wordIds||[]).length);let pace=Math.max(1,Math.min(total,Number(vocabularyElement("#vocabularyPlanPace").value)||8));if(vocabularyPlanMode==="deadline"&&weekdays.length){let sessions=0;const cursor=new Date(start);while(cursor<=deadline&&sessions<370){if(weekdays.includes(cursor.getDay()))sessions++;cursor.setDate(cursor.getDate()+1)}pace=Math.ceil(total/Math.max(1,sessions))}return {start,weekdays,deadline,pace}};
 vocabularyBuildSessions=function(values){const set=vocabularyGetSet(vocabularyPlanSetId);const total=Math.max(1,(set?.wordIds||[]).length);const sessions=[];let remaining=total;const cursor=new Date(values.start);let guard=0;while(remaining>0&&guard<370){if(values.weekdays.includes(cursor.getDay())){const count=Math.min(values.pace,remaining);sessions.push({date:vocabularyDateKey(cursor),count});remaining-=count}cursor.setDate(cursor.getDate()+1);guard++}return sessions};
-vocabularyUpdatePlanSummary=function(){if(!vocabularyPlanSetId)return;const values=vocabularyPlanValues();const summary=vocabularyElement("#vocabularyPlanSummary");if(!values.weekdays.length){summary.textContent="Chọn ít nhất một ngày học để tiếp tục.";return}const sessions=vocabularyBuildSessions(values);const last=sessions.at(-1);summary.textContent=`${sessions.length} buổi học · ${values.pace} từ mới mỗi buổi${last?` · hoàn thành ${vocabularyParseDate(last.date).toLocaleDateString("vi-VN")}`:""}`};
+vocabularyUpdatePlanSummary=function(){
+  if(!vocabularyPlanSetId)return;
+  const values=vocabularyPlanValues();
+  const summary=vocabularyElement("#vocabularyPlanSummary");
+  const date=vocabularyElement("#vocabularyPlanSummaryDate");
+  if(!values.weekdays.length){
+    if(summary)summary.textContent="Chọn ít nhất một ngày học để tiếp tục.";
+    if(date)date.textContent="—";
+    return
+  }
+  const sessions=vocabularyBuildSessions(values);
+  const last=sessions.at(-1);
+  const labels={0:"CN",1:"T2",2:"T3",3:"T4",4:"T5",5:"T6",6:"T7"};
+  const ordered=[1,2,3,4,5,6,0].filter(day=>values.weekdays.includes(day));
+  const range=ordered.length===1?labels[ordered[0]]:(ordered.length>1?labels[ordered[0]]+" – "+labels[ordered[ordered.length-1]]:"");
+  if(summary)summary.textContent=(range?range+" · ":"")+values.pace+" từ mới mỗi buổi";
+  if(date)date.textContent=last?vocabularyParseDate(last.date).toLocaleDateString("vi-VN"):"—"
+};
 vocabularySubmitPlan=async function(event){event.preventDefault();const set=vocabularyGetSet(vocabularyPlanSetId);if(!set)return;const values=vocabularyPlanValues();if(!values.weekdays.length){vocabularyUpdatePlanSummary();return}set.plan={mode:vocabularyPlanMode,pace:values.pace,weekdays:values.weekdays,sessions:vocabularyBuildSessions(values),learned:set.plan?.learned||0,status:"active",createdAt:Date.now()};set.updatedAt=Date.now();await saveVocabularySet(set);vocabularyClosePlan();await vocabularyRefresh()};
 
 function vocabularyHandleContextAction(action){
@@ -486,6 +503,15 @@ function vocabularyBindSetEvents(){
   document.addEventListener("click",event=>{
     if(suppressFolderGridClick&&event.target.closest("#vocabularyFolderGrid")){event.preventDefault();suppressFolderGridClick=false;return}
     if(suppressWordGridClick&&event.target.closest("#vocabularySetWordGrid")){event.preventDefault();suppressWordGridClick=false;return}
+    const planStep=event.target.closest("[data-plan-step]");if(planStep){
+      const input=vocabularyElement("#vocabularyPlanPace");
+      if(input){
+        const next=Math.max(Number(input.min)||1,Math.min(Number(input.max)||100,(Number(input.value)||8)+Number(planStep.dataset.planStep||0)));
+        input.value=String(next);
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+      return
+    }
     const fabAction=event.target.closest("[data-vocabulary-fab-action]");if(fabAction){event.stopPropagation();vocabularyHandleFabAction(fabAction.dataset.vocabularyFabAction);return}
     const createKind=event.target.closest("[data-set-create-kind]");if(createKind){event.stopPropagation();vocabularyToggleSetAddFab(false);vocabularyOpenSetModal("",createKind.dataset.setCreateKind,vocabularyOpenSetId||null);return}
     const setMoveTarget=event.target.closest("[data-set-move-target]");if(setMoveTarget){event.stopPropagation();const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[vocabularyContextSetId];vocabularyMoveSets(ids,setMoveTarget.dataset.setMoveTarget||null);return}
