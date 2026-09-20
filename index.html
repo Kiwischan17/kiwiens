@@ -10,7 +10,7 @@
 >
 <title>Kiwi's English · Learning Workspace</title>
 
-<link rel="stylesheet" href="/css/main.css?v=20260920-word-lasso-5">
+<link rel="stylesheet" href="/css/main.css?v=20260920-nested-1">
 
 </head>
 
@@ -386,23 +386,31 @@
             <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">COLLECTIONS</span><h1>Word Sets</h1><p>Tổ chức từ vựng theo bài học, chủ đề hoặc mục tiêu học tập.</p></div></div>
             <div class="vocabulary-folder-grid" id="vocabularyFolderGrid" aria-label="Danh sách Word Sets"></div>
 
-            <div class="vocabulary-set-add-fab" id="vocabularySetAddFab">
-              <button class="vocabulary-add-fab-button" id="openCreateVocabularySet" type="button" aria-label="Tạo Word Set">＋</button>
+            <div class="vocabulary-set-add-fab vocabulary-add-fab" id="vocabularySetAddFab">
+              <div class="vocabulary-add-fab-menu hidden" id="vocabularySetAddFabMenu" role="menu" aria-label="Tạo mới">
+                <button type="button" data-set-create-kind="set"><span>Aa</span><b>New Word Set</b></button>
+                <button type="button" data-set-create-kind="folder"><span>▱</span><b>New Folder</b></button>
+              </div>
+              <button class="vocabulary-add-fab-button" id="openCreateVocabularySet" type="button" aria-label="Tạo mới" aria-expanded="false">＋</button>
             </div>
 
             <section class="vocabulary-set-detail hidden" id="vocabularySetDetail">
               <div class="vocabulary-set-detail-head">
-                <button class="vocabulary-detail-back" id="closeVocabularySetDetail" type="button">← Word Sets</button>
-                <div class="vocabulary-set-title-row"><span class="vocabulary-folder-mark" id="vocabularySetDetailMark"></span><div><span>WORD SET</span><h2 id="vocabularySetDetailName"></h2><p id="vocabularySetDetailMeta"></p></div></div>
+                <button class="vocabulary-detail-back" id="closeVocabularySetDetail" type="button">← Back</button>
+                <nav class="vocabulary-set-breadcrumb" id="vocabularySetBreadcrumb" aria-label="Word Set path"></nav>
+                <div class="vocabulary-set-title-row"><span class="vocabulary-folder-mark" id="vocabularySetDetailMark"></span><div><span id="vocabularySetDetailType">WORD SET</span><h2 id="vocabularySetDetailName"></h2><p id="vocabularySetDetailMeta"></p></div></div>
                 <div class="vocabulary-drop-targets" id="vocabularySetDropTargets"></div>
               </div>
+              <div class="vocabulary-child-folder-grid" id="vocabularyChildFolderGrid"></div>
               <div class="vocabulary-set-word-grid" id="vocabularySetWordGrid"></div>
 
               <div class="vocabulary-add-fab" id="vocabularyAddFab">
-                <div class="vocabulary-add-fab-menu hidden" id="vocabularyAddFabMenu" role="menu" aria-label="Thêm từ">
+                <div class="vocabulary-add-fab-menu hidden" id="vocabularyAddFabMenu" role="menu" aria-label="Thêm nội dung">
                   <button type="button" data-vocabulary-fab-action="csv"><span>⇧</span><b>Import CSV</b></button>
                   <button type="button" data-vocabulary-fab-action="bank"><span>Aa</span><b>From Word Bank</b></button>
                   <button type="button" data-vocabulary-fab-action="manual"><span>＋</span><b>Add manually</b></button>
+                  <button type="button" data-vocabulary-fab-action="set"><span>Aa</span><b>New Word Set</b></button>
+                  <button type="button" data-vocabulary-fab-action="folder"><span>▱</span><b>New Folder</b></button>
                 </div>
                 <button class="vocabulary-add-fab-button" id="openAddWordsMenu" type="button" aria-label="Thêm từ" aria-expanded="false">＋</button>
               </div>
@@ -537,10 +545,10 @@
     
       <div class="vocabulary-modal-overlay hidden" id="vocabularySetModal" role="dialog" aria-modal="true" aria-labelledby="vocabularySetModalTitle">
         <form class="vocabulary-compact-dialog" id="vocabularySetForm">
-          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">WORD SET</span><h2 id="vocabularySetModalTitle">Create a Word Set</h2></div></div>
+          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow" id="vocabularySetModalEyebrow">WORD SET</span><h2 id="vocabularySetModalTitle">Create a Word Set</h2></div></div>
           <label class="vocabulary-dialog-field"><input id="vocabularySetName" type="text" maxlength="60" placeholder="Ví dụ: Academic Writing" aria-label="Tên Word Set" required></label>
           <fieldset class="vocabulary-color-picker"><legend>Màu folder</legend><label><input type="radio" name="setColor" value="strawberry" checked><span class="strawberry"></span></label><label><input type="radio" name="setColor" value="peach"><span class="peach"></span></label><label><input type="radio" name="setColor" value="butter"><span class="butter"></span></label><label><input type="radio" name="setColor" value="pistachio"><span class="pistachio"></span></label><label><input type="radio" name="setColor" value="mint"><span class="mint"></span></label><label><input type="radio" name="setColor" value="sky"><span class="sky"></span></label><label><input type="radio" name="setColor" value="lavender"><span class="lavender"></span></label><label><input type="radio" name="setColor" value="cotton"><span class="cotton"></span></label></fieldset>
-          <div class="vocabulary-plan-actions"><button class="btn" type="button" data-close-vocabulary-modal="vocabularySetModal">Hủy</button><button class="vocabulary-start-session" type="submit">Tạo Word Set</button></div>
+          <div class="vocabulary-plan-actions"><button class="btn" type="button" data-close-vocabulary-modal="vocabularySetModal">Hủy</button><button class="vocabulary-start-session" id="vocabularySetSubmit" type="submit">Tạo Word Set</button></div>
         </form>
       </div>
 
@@ -575,7 +583,8 @@
         <button type="button" data-set-menu-action="review" data-single-set-action>Review</button>
         <button type="button" data-set-menu-action="plan" data-single-set-action>Thiết lập kế hoạch</button>
         <button type="button" data-set-menu-action="rename" data-single-set-action>Đổi tên</button>
-        <button type="button" data-set-menu-action="color">Đổi màu</button>
+        <button type="button" data-set-menu-action="move">Di chuyển</button>
+        <div class="vocabulary-set-context-targets hidden" id="vocabularySetContextTargets"></div>
         <button type="button" data-set-menu-action="delete" class="danger" id="vocabularySetContextDelete">Xóa Word Set</button>
         <button type="button" data-set-menu-action="clear">Bỏ chọn</button>
       </div>
@@ -1544,7 +1553,7 @@
 <script src="/js/features/read-aloud/shadowing.js"></script>
 <script src="/js/features/vocabulary/storage.js?v=20260920-sets-context-2"></script>
 <script src="/js/features/vocabulary/index.js?v=20260920-sets-context-2"></script>
-<script src="/js/features/vocabulary/word-sets.js?v=20260920-word-lasso-5"></script>
+<script src="/js/features/vocabulary/word-sets.js?v=20260920-nested-1"></script>
 <script src="/js/main.js"></script>
 
 </body>
