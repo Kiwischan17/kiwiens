@@ -3277,33 +3277,9 @@ body.vocabulary-word-lassoing *{
 .vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar-thumb{border-radius:999px;background:#e6a0b1}
 
 
-/* V8.3 — Word Bank multi-select + lasso */
-.vocabulary-bank-batch-bar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  margin:10px 0 12px;
-  padding:10px 12px;
-  border:1px solid #eaded8;
-  border-radius:14px;
-  background:#fffaf8;
-}
-.vocabulary-bank-batch-bar.hidden{display:none!important}
-.vocabulary-bank-batch-bar strong{color:#17345f;font-size:13px}
-.vocabulary-bank-batch-bar>div{display:flex;gap:8px;flex-wrap:wrap}
-.vocabulary-bank-batch-bar button{
-  min-height:34px;
-  padding:0 11px;
-  border:1px solid #e7d9d4;
-  border-radius:10px;
-  background:#fff;
-  color:#5f708a;
-  font-size:12px;
-  font-weight:800;
-  cursor:pointer;
-}
-.vocabulary-bank-batch-bar button.danger{color:#c14c68;border-color:#f0ccd5;background:#fff7f9}
+
+
+/* V8.5 — Word Bank global lasso, same interaction model as Word Sets */
 #vocabularyWordList .vocabulary-word-card{position:relative}
 #vocabularyWordList .vocabulary-word-card.selected{
   border-color:#e87896;
@@ -3330,9 +3306,6 @@ body.vocabulary-word-lassoing *{
   border-color:#df5f82;
   background:#df5f82;
 }
-
-
-/* V8.4 — reliable Word Bank drag-selection overlay */
 .vocabulary-bank-lasso-global{
   position:fixed;
   z-index:12000;
@@ -3347,14 +3320,9 @@ body.vocabulary-bank-lassoing{
   user-select:none;
   cursor:crosshair;
 }
-#vocabularyWordList{
-  position:relative;
-  cursor:crosshair;
+.vocabulary-bank-context-menu{
+  position:fixed;
+  z-index:12010;
+  min-width:160px;
 }
-#vocabularyWordList .vocabulary-word-card,
-#vocabularyWordList .vocabulary-word-card *{
-  user-select:none;
-}
-#vocabularyWordList .vocabulary-word-card button{
-  cursor:pointer;
-}
+.vocabulary-bank-context-menu button:first-child{color:#c34e69}
