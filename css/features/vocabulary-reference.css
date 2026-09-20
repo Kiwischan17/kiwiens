@@ -2568,3 +2568,74 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   position:fixed;
   z-index:280;
 }
+
+
+/* V5.10 — cross-browser folder alignment + Chrome-safe word lasso */
+#vocabularyWordSetsView .vocabulary-folder{
+  overflow:visible;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-copy{
+  top:48px;
+  right:14px;
+  bottom:10px;
+  left:15px;
+  inset:auto 14px 10px 15px;
+  min-height:0;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-tools{
+  min-height:24px;
+  flex:0 0 24px;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-copy h2{
+  min-height:20px;
+  margin:5px 0 0;
+  font-size:18px;
+  line-height:1.08;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-copy p{
+  margin:4px 0 0;
+  font-size:8.5px;
+  line-height:1.25;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-progress{
+  flex:0 0 4px;
+  height:4px;
+  margin-top:7px;
+}
+
+#vocabularyWordSetsView .vocabulary-folder-next{
+  display:block;
+  margin-top:5px;
+  overflow:hidden;
+  color:#748096;
+  font-size:8px;
+  line-height:1.2;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+#vocabularySetWordGrid{
+  position:relative;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
+
+#vocabularySetWordGrid .vocabulary-set-word{
+  user-select:none!important;
+  -webkit-user-select:none!important;
+  -webkit-user-drag:none!important;
+}
+
+#vocabularySetWordGrid.is-lassoing,
+#vocabularySetWordGrid.is-lassoing *{
+  cursor:crosshair!important;
+}
+
+.vocabulary-word-lasso{
+  z-index:40!important;
+}
