@@ -304,7 +304,7 @@ function vocabularyRenderSetDropRail(draggedId){
   const rail=vocabularyElement("#vocabularySetDropRail");if(!rail)return;
   const invalid=new Set([draggedId]);vocabularySetDescendantIds(draggedId).forEach(id=>invalid.add(id));
   const options=vocabularySets.filter(set=>!invalid.has(set.id));
-  rail.innerHTML='<span>Thả vào:</span><button type="button" data-set-drop-parent-root>Word Sets</button>'+options.map(set=>'<button type="button" data-set-drop-parent="'+set.id+'">'+vocabularyEscape(vocabularySetPathLabel(set))+'</button>').join("");
+  rail.innerHTML='<span>Đến:</span><button type="button" data-set-drop-parent-root>Word Sets</button>'+options.map(set=>'<button type="button" data-set-drop-parent="'+set.id+'">'+vocabularyEscape(vocabularySetPathLabel(set))+'</button>').join("");
   rail.classList.remove("hidden");
 }
 async function vocabularyMoveSetRelative(id,targetId,mode){
