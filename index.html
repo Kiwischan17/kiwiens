@@ -10,7 +10,7 @@
 >
 <title>Kiwi's English · Learning Workspace</title>
 
-<link rel="stylesheet" href="/css/main.css?v=20260920-folder-icon-1">
+<link rel="stylesheet" href="/css/main.css?v=20260920-plan-v2-1">
 
 </head>
 
@@ -597,13 +597,130 @@
       </div>
 
       <div class="vocabulary-plan-overlay hidden" id="vocabularyPlanOverlay" role="dialog" aria-modal="true" aria-labelledby="vocabularyPlanTitle">
-        <form class="vocabulary-plan-dialog" id="vocabularyPlanForm">
-          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow">STUDY PLAN</span><h2 id="vocabularyPlanTitle">Study Plan</h2><p>Thiết lập nhịp học phù hợp; lịch ôn sẽ được cập nhật sau mỗi buổi.</p></div><button type="button" id="closeVocabularyPlan" aria-label="Đóng">×</button></div>
-          <div class="vocabulary-plan-options"><button class="active" type="button" data-plan-mode="pace"><strong>Theo nhịp học</strong><span>Chọn số từ mới cho mỗi buổi</span></button><button type="button" data-plan-mode="deadline"><strong>Theo hạn hoàn thành</strong><span>Tự động phân bổ số từ mỗi buổi</span></button></div>
-          <div class="vocabulary-plan-fields"><label><span>Ngày bắt đầu</span><input id="vocabularyPlanStart" type="date" required></label><label id="vocabularyPaceField"><span>Số từ mới mỗi buổi</span><input id="vocabularyPlanPace" type="number" min="1" max="100" value="8"></label><label class="hidden" id="vocabularyDeadlineField"><span>Hoàn thành trước</span><input id="vocabularyPlanDeadline" type="date"></label></div>
-          <fieldset class="vocabulary-plan-days"><legend>Ngày học trong tuần</legend><label><input type="checkbox" value="1" checked><span>T2</span></label><label><input type="checkbox" value="2" checked><span>T3</span></label><label><input type="checkbox" value="3" checked><span>T4</span></label><label><input type="checkbox" value="4" checked><span>T5</span></label><label><input type="checkbox" value="5" checked><span>T6</span></label><label><input type="checkbox" value="6"><span>T7</span></label><label><input type="checkbox" value="0"><span>CN</span></label></fieldset>
-          <div class="vocabulary-plan-preview"><span>Kế hoạch dự kiến</span><strong id="vocabularyPlanSummary">5 buổi học · 8 từ mới mỗi buổi</strong><p>Các buổi chưa hoàn thành có thể được điều chỉnh mà không làm quá tải ngày học kế tiếp.</p></div>
-          <div class="vocabulary-plan-actions"><button class="btn" type="button" id="cancelVocabularyPlan">Hủy</button><button class="vocabulary-start-session" type="submit">Tạo kế hoạch</button></div>
+        <form class="vocabulary-plan-dialog vocabulary-plan-dialog--v2" id="vocabularyPlanForm">
+          <button class="vocabulary-plan-close-v2" type="button" id="closeVocabularyPlan" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+
+          <header class="vocabulary-plan-hero-v2">
+            <div class="vocabulary-plan-hero-copy">
+              <span class="vocabulary-plan-kicker">KẾ HOẠCH HỌC</span>
+              <h2 id="vocabularyPlanTitle">Tạo nhịp học phù hợp với bạn</h2>
+              <p>Chọn cách học, thời gian và số từ mỗi buổi. Lịch ôn sẽ được sắp xếp dựa trên tiến độ của bạn.</p>
+            </div>
+            <div class="vocabulary-plan-bird" aria-hidden="true">
+              <svg viewBox="0 0 220 140">
+                <g transform="translate(180 69)">
+                  <path d="M10 31C6 13 12 4 27 1C26 18 21 27 10 31Z" fill="#a4b579"/>
+                  <path d="M12 31C16 18 22 8 27 1" fill="none" stroke="#7f9567" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(145 31)" stroke="#f16a95" stroke-width="4" stroke-linecap="round">
+                  <path d="M0 10l8-8"/><path d="M13 0l2-10"/>
+                </g>
+                <ellipse cx="126" cy="79" rx="34" ry="36" fill="#d9a66d"/>
+                <ellipse cx="126" cy="86" rx="26" ry="24" fill="#e9bc83"/>
+                <path d="M115 86c-7 0-12 6-12 12c8 0 15-4 18-12Z" fill="#c98a52"/>
+                <path d="M154 79l20 6l-20 6c2-4 2-8 0-12Z" fill="#e29849"/>
+                <circle cx="139" cy="72" r="3.4" fill="#29313a"/>
+                <circle cx="144" cy="84" r="4.6" fill="#f59bb3" opacity=".58"/>
+                <g transform="translate(116 79)">
+                  <rect x="-20" y="-10" width="34" height="24" rx="6" fill="#f59db7"/>
+                  <path d="M-3 -10v24" stroke="#e46d95" stroke-width="2"/>
+                  <path d="M-13 -2h7M-13 3h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <path d="M96 82c0-24 14-43 30-43c19 0 35 17 35 39c0 23-16 41-36 41c-16 0-29-14-29-37Z" fill="none" stroke="#6d4d35" stroke-width="2.2"/>
+              </svg>
+            </div>
+          </header>
+
+          <div class="vocabulary-plan-options vocabulary-plan-options--v2">
+            <button class="active" type="button" data-plan-mode="pace">
+              <span class="vocabulary-plan-mode-icon-v2">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21c-1.2-4.1-7.2-5.2-7.2-10.6c0-3.1 2.1-5.5 5.3-5.5c1.1 0 2 .3 2.9 1c.9-.7 1.9-1 3-1c3.1 0 5.2 2.4 5.2 5.5C21.2 15.8 15.2 16.9 14 21h-2Z"/></svg>
+              </span>
+              <span><strong>Theo nhịp học</strong><small>Chọn số từ mới cho mỗi buổi</small></span>
+            </button>
+            <button type="button" data-plan-mode="deadline">
+              <span class="vocabulary-plan-mode-icon-v2 outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7 3.8v3.3M17 3.8v3.3M3.5 10.2h17"/></svg>
+              </span>
+              <span><strong>Theo thời hạn</strong><small>Đặt ngày hoàn thành, hệ thống sẽ chia lịch học phù hợp</small></span>
+            </button>
+          </div>
+
+          <section class="vocabulary-plan-section-v2">
+            <div class="vocabulary-plan-section-title-v2">
+              <span>1</span>
+              <h3>Lịch học</h3>
+            </div>
+            <div class="vocabulary-plan-schedule-v2">
+              <label class="vocabulary-plan-date-block-v2">
+                <b>Ngày bắt đầu</b>
+                <span class="vocabulary-plan-date-wrap-v2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7 3.8v3.3M17 3.8v3.3M3.5 10.2h17"/></svg>
+                  <input id="vocabularyPlanStart" type="date" required>
+                </span>
+              </label>
+
+              <label class="vocabulary-plan-date-block-v2 hidden" id="vocabularyDeadlineField">
+                <b>Hoàn thành trước</b>
+                <span class="vocabulary-plan-date-wrap-v2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7 3.8v3.3M17 3.8v3.3M3.5 10.2h17"/></svg>
+                  <input id="vocabularyPlanDeadline" type="date">
+                </span>
+              </label>
+
+              <fieldset class="vocabulary-plan-days">
+                <legend>Ngày học trong tuần</legend>
+                <label><input type="checkbox" value="1" checked><span>T2</span></label>
+                <label><input type="checkbox" value="2" checked><span>T3</span></label>
+                <label><input type="checkbox" value="3" checked><span>T4</span></label>
+                <label><input type="checkbox" value="4" checked><span>T5</span></label>
+                <label><input type="checkbox" value="5" checked><span>T6</span></label>
+                <label><input type="checkbox" value="6"><span>T7</span></label>
+                <label><input type="checkbox" value="0"><span>CN</span></label>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="vocabulary-plan-section-v2" id="vocabularyPaceField">
+            <div class="vocabulary-plan-section-title-v2 has-copy">
+              <span>2</span>
+              <div><h3>Mục tiêu mỗi buổi</h3><p>Chọn lượng từ vừa sức để duy trì đều đặn.</p></div>
+            </div>
+            <div class="vocabulary-plan-target-v2">
+              <div class="vocabulary-plan-stepper-v2">
+                <button type="button" data-plan-step="-1" aria-label="Giảm số từ">−</button>
+                <input id="vocabularyPlanPace" type="number" min="1" max="100" value="8" aria-label="Số từ mới mỗi buổi">
+                <button type="button" data-plan-step="1" aria-label="Tăng số từ">＋</button>
+                <b>từ mới / buổi</b>
+              </div>
+              <aside class="vocabulary-plan-tip-v2">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M8.8 14.5c-.9-.9-1.8-2.1-1.8-4.1c0-3 2.4-5.4 5.4-5.4s5.4 2.4 5.4 5.4c0 2-.8 3.2-1.8 4.1c-.7.6-1.1 1.3-1.2 2h-4.8c-.1-.7-.5-1.4-1.2-2Z"/></svg>
+                </span>
+                <div><strong>Một nhịp học vừa sức</strong><p>Khoảng 5–10 từ mới mỗi buổi thường đủ nhẹ để duy trì đều mà vẫn có thời gian ôn lại.</p></div>
+              </aside>
+            </div>
+          </section>
+
+          <div class="vocabulary-plan-preview vocabulary-plan-preview--v2">
+            <span class="vocabulary-plan-preview-icon-v2">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="10" width="4.3" height="10" rx="2.1" fill="currentColor"/><rect x="9.1" y="4" width="4.3" height="16" rx="2.1" fill="currentColor"/><rect x="16.2" y="7" width="4.3" height="13" rx="2.1" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <b>Kế hoạch dự kiến</b>
+              <strong id="vocabularyPlanSummary">T2 – T6 · 8 từ mới mỗi buổi</strong>
+              <p>Dự kiến hoàn thành vào <span id="vocabularyPlanSummaryDate">—</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 10.4v5.5" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg>
+              </p>
+            </div>
+          </div>
+
+          <div class="vocabulary-plan-actions vocabulary-plan-actions--v2">
+            <button class="btn" type="button" id="cancelVocabularyPlan">Hủy</button>
+            <button class="vocabulary-start-session" type="submit">Tạo kế hoạch</button>
+          </div>
         </form>
       </div>
     </section>
@@ -1552,7 +1669,7 @@
 <script src="/js/features/read-aloud/shadowing.js"></script>
 <script src="/js/features/vocabulary/storage.js?v=20260920-sets-context-2"></script>
 <script src="/js/features/vocabulary/index.js?v=20260920-sets-context-2"></script>
-<script src="/js/features/vocabulary/word-sets.js?v=20260920-nested-5"></script>
+<script src="/js/features/vocabulary/word-sets.js?v=20260920-plan-v2-1"></script>
 <script src="/js/main.js"></script>
 
 </body>
