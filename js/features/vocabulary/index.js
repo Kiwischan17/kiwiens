@@ -261,12 +261,16 @@ function vocabularyRenderFlashcard(){
 }
 async function vocabularyRateFlashcard(rating){
   if(!vocabularyFlashcardAnswered)return;
-  const item=vocabularyCurrentWord();if(!item)return;const now=new Date();const memory=vocabularyFlashcardMemory(item);const previous=Math.max(0,memory.intervalDays);
-  const interval=rating==="again"?0:rating==="hard"?Math.max(1,Math.ceil(previous*1.25)||1):rating==="good"?Math.max(3,Math.ceil(previous*2.2)||3):Math.max(7,Math.ceil(previous*3.6)||7);
-  const next=new Date(now);if(rating==="again")next.setMinutes(next.getMinutes()+20);else next.setDate(next.getDate()+Math.min(interval,180));
+  const item=vocabularyCurrentWord();if(!item)return;
+  const now=new Date();const memory=vocabularyFlashcardMemory(item);
+  const reviewIntervals=[1,2,3,7,14,30];
+  const previousReviews=Math.max(0,Number(memory.reviewCount)||0);
+  const step=rating==="again"?0:rating==="hard"?Math.max(0,previousReviews-1):rating==="easy"?Math.min(reviewIntervals.length-1,previousReviews+1):Math.min(reviewIntervals.length-1,previousReviews);
+  const interval=reviewIntervals[step];
+  const next=new Date(now);next.setDate(next.getDate()+interval);
   const streak=rating==="again"?0:memory.correctStreak+1;
   const status=rating==="again"||rating==="hard"?"learning":rating==="easy"&&streak>=3?"mastered":streak>=2?"familiar":"learning";
-  item.memory={...memory,status,lastReviewed:now.toISOString(),nextReview:next.toISOString(),difficulty:rating,reviewCount:memory.reviewCount+1,correctStreak:streak,intervalDays:interval};
+  item.memory={...memory,status,lastReviewed:now.toISOString(),nextReview:next.toISOString(),difficulty:rating,reviewCount:previousReviews+1,correctStreak:streak,intervalDays:interval};
   item.updatedAt=Date.now();await saveVocabularyWord(item);vocabularyFlashcardResults[rating]=(vocabularyFlashcardResults[rating]||0)+1;
   if(rating==="again"||rating==="hard")vocabularyFlashcardDifficultIds.push(item.id);
   vocabularyFlashcardSession[vocabularyCurrentCard].rating=rating;
