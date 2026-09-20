@@ -3171,3 +3171,30 @@ body.vocabulary-word-lassoing *{
   pointer-events:none!important;
   content:""!important;
 }
+
+
+/* V7.6 — real inner border element for Study Plan logo */
+.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+}
+
+.vocabulary-plan-brand-lockup .vocabulary-plan-logo-mark::after{
+  display:none!important;
+  content:none!important;
+}
+
+.vocabulary-plan-logo-inner{
+  position:relative;
+  z-index:2;
+  display:grid;
+  width:calc(100% - 12px);
+  height:calc(100% - 12px);
+  place-items:center;
+  border:1.5px solid rgba(255,255,255,.82);
+  border-radius:10px;
+  color:#fff;
+  font:800 29px/1 Georgia,serif;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
