@@ -712,3 +712,130 @@ input[type="number"]:focus {
   }
 }
 
+
+
+/* Global KIWI dropdown chevron system */
+:root{
+  --kiwi-chevron-color:#7b8494;
+  --kiwi-chevron-active:#4e5f78;
+  --kiwi-chevron-motion:220ms cubic-bezier(.22,1,.36,1);
+}
+
+.kiwi-chevron{
+  position:relative;
+  display:inline-block;
+  width:14px;
+  height:14px;
+  flex:0 0 14px;
+  margin:0;
+  color:var(--kiwi-chevron-color);
+  opacity:.9;
+  pointer-events:none;
+  transform:rotate(0deg);
+  transform-origin:50% 50%;
+  transition:
+    transform var(--kiwi-chevron-motion),
+    color .18s ease,
+    opacity .18s ease;
+}
+
+.kiwi-chevron::before,
+.kiwi-chevron::after{
+  position:absolute;
+  top:6px;
+  width:7px;
+  height:1.5px;
+  border-radius:999px;
+  background:currentColor;
+  content:"";
+}
+
+.kiwi-chevron::before{
+  left:1px;
+  transform:rotate(42deg);
+  transform-origin:right center;
+}
+
+.kiwi-chevron::after{
+  right:1px;
+  transform:rotate(-42deg);
+  transform-origin:left center;
+}
+
+[aria-expanded="true"] > .kiwi-chevron,
+[aria-expanded="true"] .kiwi-chevron,
+details[open] > summary > .kiwi-chevron,
+.kiwi-select-shell.is-open > .kiwi-chevron,
+.is-open > .kiwi-chevron,
+.dropdown-open > .kiwi-chevron{
+  color:var(--kiwi-chevron-active);
+  transform:rotate(180deg);
+}
+
+button:hover .kiwi-chevron,
+summary:hover > .kiwi-chevron,
+.kiwi-select-shell:hover > .kiwi-chevron{
+  color:var(--kiwi-chevron-active);
+  opacity:1;
+}
+
+/* Native selects keep their behavior but use the same KIWI arrow. */
+.kiwi-select-shell{
+  position:relative;
+  display:inline-block;
+  width:100%;
+  min-width:0;
+}
+
+.kiwi-select-shell > select.kiwi-native-select{
+  width:100%;
+  padding-right:38px!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  -moz-appearance:none!important;
+  background-image:none!important;
+}
+
+.kiwi-select-shell > .kiwi-chevron{
+  position:absolute;
+  z-index:2;
+  top:50%;
+  right:13px;
+  transform:translateY(-50%);
+}
+
+.kiwi-select-shell.is-open > .kiwi-chevron{
+  transform:translateY(-50%) rotate(180deg);
+}
+
+/* Match the Record & Compare reference exactly. */
+.recorder-arrow.kiwi-chevron{
+  width:14px!important;
+  height:14px!important;
+  background:none!important;
+  border:0!important;
+}
+
+/* Details/accordion arrows use the same geometry and motion. */
+details > summary{
+  list-style:none;
+}
+details > summary::-webkit-details-marker{
+  display:none;
+}
+details > summary > .kiwi-chevron{
+  margin-left:auto;
+}
+
+/* Neutralize old text-icon styling where it used to size the glyph itself. */
+.vocabulary-plan-history-dropdown summary > i.kiwi-chevron{
+  width:14px;
+  height:14px;
+  color:var(--kiwi-chevron-color);
+  font-size:0!important;
+  font-style:normal;
+  transform:none;
+}
+.vocabulary-plan-history-dropdown[open] summary > i.kiwi-chevron{
+  transform:rotate(180deg);
+}
