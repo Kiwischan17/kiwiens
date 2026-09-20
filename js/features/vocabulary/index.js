@@ -6,7 +6,11 @@ let vocabularyCardFlipped=false;
 let vocabularyFlashcardSource={type:"word-bank",id:"all",label:"Word Bank"};
 let vocabularyFlashcardFocus="all";
 let vocabularyFlashcardMode="mixed";
+let vocabularyFlashcardModes=new Set(["flip","listen","spell","speak"]);
 let vocabularyFlashcardSize=10;
+let vocabularyRecipeBuilderActive=false;
+let vocabularyRecipeSelectedWordIds=new Set();
+let vocabularyRecipeWordPickerOpen=false;
 let vocabularyFlashcardSession=[];
 let vocabularyFlashcardResults={again:0,hard:0,good:0,easy:0};
 let vocabularyFlashcardSessionStartedAt=0;
@@ -24,6 +28,8 @@ let vocabularySelectedDate=new Date();
 let vocabularyPlanMode="pace";
 let vocabularyPlan=null;
 const VOCABULARY_PLAN_KEY="kiwi-vocabulary-plan-v1";
+const VOCABULARY_RECIPE_KEY="kiwi-vocabulary-recipes-v1";
+const VOCABULARY_DAILY_STUDY_KEY="kiwi-vocabulary-daily-study-v1";
 
 function vocabularyElement(selector){return document.querySelector(selector)}
 function vocabularyEscape(value){return escapeHtml(String(value??""))}
@@ -36,6 +42,24 @@ function vocabularyFormatMonth(date){const value=new Intl.DateTimeFormat("vi-VN"
 
 function vocabularyLoadPlan(){try{vocabularyPlan=JSON.parse(localStorage.getItem(VOCABULARY_PLAN_KEY)||"null")}catch{vocabularyPlan=null}}
 function vocabularySavePlan(){localStorage.setItem(VOCABULARY_PLAN_KEY,JSON.stringify(vocabularyPlan))}
+function vocabularyDailyStudyLog(){
+  try{return JSON.parse(localStorage.getItem(VOCABULARY_DAILY_STUDY_KEY)||"{}")||{}}catch{return {}}
+}
+function vocabularyStudiedIdsForDate(date){
+  const log=vocabularyDailyStudyLog(),key=vocabularyDateKey(date);
+  return new Set(Array.isArray(log[key])?log[key]:[])
+}
+function vocabularyMarkWordStudied(wordId,date=new Date()){
+  if(!wordId)return;
+  const log=vocabularyDailyStudyLog(),key=vocabularyDateKey(date);
+  const ids=new Set(Array.isArray(log[key])?log[key]:[]);
+  ids.add(wordId);log[key]=[...ids];
+  localStorage.setItem(VOCABULARY_DAILY_STUDY_KEY,JSON.stringify(log))
+}
+function vocabularyStudiedWordsForDate(date){
+  const ids=vocabularyStudiedIdsForDate(date);
+  return vocabularyWords.filter(word=>ids.has(word.id))
+}
 function vocabularyScheduleFor(date){
   const key=vocabularyDateKey(date);
   const session=vocabularyPlan?.sessions?.find(item=>item.date===key);
@@ -130,10 +154,15 @@ function vocabularyFlashcardIsDue(word){
   const time=new Date(next).getTime();return Number.isFinite(time)&&time<=Date.now()
 }
 function vocabularyFlashcardSourceWords(){
-  if(vocabularyFlashcardSource.type==="calendar")return vocabularyFlashcardCalendarWords(vocabularyParseDate(vocabularyFlashcardSource.id)).all;
-  if(vocabularyFlashcardSource.type==="word-set"){const set=typeof vocabularyGetSet==="function"?vocabularyGetSet(vocabularyFlashcardSource.id):null;return set&&typeof vocabularySetWords==="function"?vocabularySetWords(set):[]}
-  if(vocabularyFlashcardSource.type==="topic")return vocabularyWords.filter(word=>(word.topic||"")===vocabularyFlashcardSource.id);
-  return [...vocabularyWords]
+  let words;
+  if(vocabularyFlashcardSource.type==="calendar")words=vocabularyFlashcardCalendarWords(vocabularyParseDate(vocabularyFlashcardSource.id)).all;
+  else if(vocabularyFlashcardSource.type==="word-set"){const set=typeof vocabularyGetSet==="function"?vocabularyGetSet(vocabularyFlashcardSource.id):null;words=set&&typeof vocabularySetWords==="function"?vocabularySetWords(set):[]}
+  else if(vocabularyFlashcardSource.type==="topic")words=vocabularyWords.filter(word=>(word.topic||"")===vocabularyFlashcardSource.id);
+  else words=[...vocabularyWords];
+  if(vocabularyRecipeBuilderActive&&vocabularyRecipeSelectedWordIds.size){
+    words=words.filter(word=>vocabularyRecipeSelectedWordIds.has(word.id))
+  }
+  return words
 }
 function vocabularyFlashcardFocusWords(words=vocabularyFlashcardSourceWords()){
   return words.filter(word=>{
@@ -160,18 +189,20 @@ function vocabularyFlashcardPlannedWordsForDate(date){
 }
 function vocabularyFlashcardPlannedWordsForToday(){return vocabularyFlashcardPlannedWordsForDate(new Date())}
 function vocabularyFlashcardDueWordsForDate(date){
-  const key=vocabularyDateKey(date);
+  const end=new Date(date);end.setHours(23,59,59,999);
   return vocabularyWords.filter(word=>{
     const next=vocabularyFlashcardMemory(word).nextReview;if(!next)return false;
-    const parsed=new Date(next);return Number.isFinite(parsed.getTime())&&vocabularyDateKey(parsed)===key
+    const parsed=new Date(next);return Number.isFinite(parsed.getTime())&&parsed.getTime()<=end.getTime()
   })
 }
 function vocabularyFlashcardCalendarWords(date){
-  const review=vocabularyFlashcardDueWordsForDate(date);
+  const studied=vocabularyStudiedWordsForDate(date);
+  const studiedIds=new Set(studied.map(word=>word.id));
+  const review=vocabularyFlashcardDueWordsForDate(date).filter(word=>!studiedIds.has(word.id));
   const reviewIds=new Set(review.map(word=>word.id));
   const planned=vocabularyFlashcardPlannedWordsForDate(date);
-  const fresh=planned.filter(word=>!reviewIds.has(word.id)&&vocabularyFlashcardMemory(word).reviewCount===0);
-  return {review,fresh,all:[...new Map([...review,...fresh].map(word=>[word.id,word])).values()]}
+  const fresh=planned.filter(word=>!reviewIds.has(word.id)&&!studiedIds.has(word.id)&&vocabularyFlashcardMemory(word).reviewCount===0);
+  return {review,fresh,studied,all:[...new Map([...review,...fresh].map(word=>[word.id,word])).values()]}
 }
 function vocabularyFlashcardOpenSingleWord(wordId){
   const word=vocabularyWords.find(item=>item.id===wordId);if(!word)return;
@@ -202,8 +233,8 @@ function vocabularyRenderFlashcardsHome(){
   if(status)status.innerHTML=due.length?'<b id="vocabularyTodayReviewCount">'+due.length+'</b> words are ready':'You’re all caught up for today.';
   if(start){start.disabled=!due.length;start.innerHTML=due.length?'Start Review <span>→</span>':'Nothing due today'}
   const recipes=vocabularyElement("#vocabularyFlashcardRecipes");if(recipes){
-    let saved=[];try{saved=JSON.parse(localStorage.getItem("kiwi-vocabulary-recipes-v1")||"[]")}catch{}
-    recipes.innerHTML=saved.length?saved.map((recipe,index)=>'<button type="button" data-fc-recipe="'+index+'"><span>'+vocabularyFlashcardIcon("bookmark")+'</span><div><strong>'+vocabularyEscape(recipe.name||"Practice recipe")+'</strong><small>'+vocabularyEscape(recipe.summary||"Saved practice")+'</small></div><i>›</i></button>').join(""):'<div class="vocabulary-fc-empty-recipe"><strong>No recipes yet</strong><span>Save a setup to begin faster next time.</span></div>'
+    let saved=[];try{saved=JSON.parse(localStorage.getItem(VOCABULARY_RECIPE_KEY)||"[]")}catch{}
+    recipes.innerHTML=saved.length?saved.map((recipe,index)=>'<button type="button" data-fc-recipe="'+index+'" data-recipe-color="'+vocabularyEscape(recipe.color||"strawberry")+'"><span>'+vocabularyFlashcardIcon("bookmark")+'</span><div><strong>'+vocabularyEscape(recipe.name||"Practice recipe")+'</strong><small>'+vocabularyEscape(recipe.summary||"Saved practice")+'</small></div><i>›</i></button>').join(""):'<div class="vocabulary-fc-empty-recipe"><strong>No recipes yet</strong><span>Save a setup to begin faster next time.</span></div>'
   }
 }
 function vocabularyFlashcardSourceOptions(type){
@@ -212,31 +243,55 @@ function vocabularyFlashcardSourceOptions(type){
   if(type==="topic")return [...new Set(vocabularyWords.map(word=>word.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"en")).map(topic=>({id:topic,label:topic,count:vocabularyWords.filter(word=>word.topic===topic).length}));
   return [{id:"all",label:"Word Bank",count:vocabularyWords.length}]
 }
-function vocabularyOpenFlashcardSetup(type="word-bank",id=null){
+function vocabularyOpenFlashcardSetup(type="word-bank",id=null,{recipe=false}={}){
   const options=vocabularyFlashcardSourceOptions(type);const selected=options.find(option=>option.id===id)||options[0]||{id:"all",label:type==="topic"?"Topic":type==="word-set"?"Word Set":"Word Bank",count:0};
-  vocabularyFlashcardSource={type,id:selected.id,label:selected.label};vocabularyFlashcardFocus="all";vocabularyFlashcardMode="mixed";vocabularyFlashcardSize=10;vocabularyFlashcardShow("setup");vocabularyRenderFlashcardSetup()
+  vocabularyRecipeBuilderActive=Boolean(recipe);
+  vocabularyRecipeSelectedWordIds.clear();
+  vocabularyRecipeWordPickerOpen=false;
+  vocabularyFlashcardSource={type,id:selected.id,label:selected.label};
+  vocabularyFlashcardFocus="all";
+  vocabularyFlashcardModes=new Set(["flip","listen","spell","speak"]);
+  vocabularyFlashcardMode="mixed";
+  vocabularyFlashcardSize=10;
+  vocabularyFlashcardShow("setup");vocabularyRenderFlashcardSetup()
 }
 function vocabularyRenderFlashcardSetup(){
   const options=vocabularyFlashcardSourceOptions(vocabularyFlashcardSource.type);
   const selected=options.find(option=>option.id===vocabularyFlashcardSource.id)||options[0];if(selected){vocabularyFlashcardSource.id=selected.id;vocabularyFlashcardSource.label=selected.label}
   const name=vocabularyElement("#vocabularyFlashcardSourceName");const count=vocabularyElement("#vocabularyFlashcardSourceCount");const sourceIcon=vocabularyElement("#vocabularyFlashcardSourceIcon");
   if(name)name.textContent=selected?.label||"No source";if(count)count.textContent=(selected?.count||0)+" words";if(sourceIcon)sourceIcon.innerHTML=vocabularyFlashcardIcon(vocabularyFlashcardSource.type==="word-set"?"folder":vocabularyFlashcardSource.type==="topic"?"leaf":"cards");
+  const recipeBuilder=vocabularyElement("#vocabularyRecipeBuilder"),chooseWords=vocabularyElement("#vocabularyRecipeChooseWords"),picker=vocabularyElement("#vocabularyRecipeWordPicker"),wordGrid=vocabularyElement("#vocabularyRecipeWordGrid");
+  recipeBuilder?.classList.toggle("hidden",!vocabularyRecipeBuilderActive);
+  chooseWords?.classList.toggle("hidden",!(vocabularyRecipeBuilderActive&&vocabularyFlashcardSource.type==="word-bank"));
+  if(picker)picker.classList.toggle("hidden",!(vocabularyRecipeBuilderActive&&vocabularyRecipeWordPickerOpen));
+  if(wordGrid&&vocabularyRecipeBuilderActive){
+    const sourcePool=vocabularyWords;
+    wordGrid.innerHTML=sourcePool.map(word=>'<button type="button" class="vocabulary-recipe-word-card '+(vocabularyRecipeSelectedWordIds.has(word.id)?"selected":"")+'" data-recipe-word-id="'+word.id+'"><span class="vocabulary-recipe-word-check">'+(vocabularyRecipeSelectedWordIds.has(word.id)?"✓":"")+'</span><b>'+vocabularyEscape(word.word)+'</b><small>'+vocabularyEscape(word.meaning||"")+'</small></button>').join("");
+  }
   const words=vocabularyFlashcardSourceWords();const counts={all:words.length,due:words.filter(vocabularyFlashcardIsDue).length,new:words.filter(word=>vocabularyFlashcardMemory(word).reviewCount===0).length,difficult:words.filter(word=>["hard","again"].includes(vocabularyFlashcardMemory(word).difficulty)).length};
   const focus=vocabularyElement("#vocabularyFlashcardFocusChoices");if(focus)focus.innerHTML=[["due","Due"],["new","New"],["difficult","Difficult"],["all","All"]].map(([key,label])=>'<button type="button" data-fc-focus="'+key+'" class="'+(vocabularyFlashcardFocus===key?"active":"")+'" '+(counts[key]===0&&key!=="all"?"disabled":"")+'><b>'+label+'</b><span>'+counts[key]+'</span></button>').join("");
-  document.querySelectorAll("[data-fc-mode]").forEach(button=>button.classList.toggle("active",button.dataset.fcMode===vocabularyFlashcardMode));
+  document.querySelectorAll("[data-fc-mode]").forEach(button=>{
+    const mode=button.dataset.fcMode;
+    const active=mode==="mixed"?vocabularyFlashcardModes.size===4:vocabularyFlashcardModes.has(mode);
+    button.classList.toggle("active",active)
+  });
   document.querySelectorAll("[data-fc-size]").forEach(button=>button.classList.toggle("active",String(button.dataset.fcSize)===String(vocabularyFlashcardSize)));
+  if(count)count.textContent=(vocabularyRecipeSelectedWordIds.size?vocabularyRecipeSelectedWordIds.size:(selected?.count||0))+" words";
   const start=vocabularyElement("[data-fc-start]");if(start)start.disabled=!vocabularyFlashcardFocusWords().length
 }
 function vocabularyFlashcardMixedMode(word,index){
-  const memory=vocabularyFlashcardMemory(word);if(["again","hard"].includes(memory.difficulty))return index%2?"spell":"speak";
-  return ["flip","listen","spell","speak"][index%4]
+  const modes=[...vocabularyFlashcardModes];
+  if(!modes.length)return "flip";
+  const memory=vocabularyFlashcardMemory(word);
+  if(modes.length===4&&["again","hard"].includes(memory.difficulty))return index%2?"spell":"speak";
+  return modes[index%modes.length]
 }
 function vocabularyPrepareCards(shuffle=false,words=null){
   vocabularyFlashcardCleanupRecording(true);
   let source=words?[...words]:vocabularyFlashcardFocusWords();
-  if(shuffle||vocabularyFlashcardMode==="mixed"){for(let index=source.length-1;index>0;index--){const target=Math.floor(Math.random()*(index+1));[source[index],source[target]]=[source[target],source[index]]}}
+  if(shuffle||vocabularyFlashcardModes.size>1){for(let index=source.length-1;index>0;index--){const target=Math.floor(Math.random()*(index+1));[source[index],source[target]]=[source[target],source[index]]}}
   const limit=vocabularyFlashcardSize==="all"?source.length:Math.min(Number(vocabularyFlashcardSize)||10,source.length);
-  vocabularyFlashcardSession=source.slice(0,limit).map((word,index)=>({id:word.id,mode:vocabularyFlashcardMode==="mixed"?vocabularyFlashcardMixedMode(word,index):vocabularyFlashcardMode,rating:null}));
+  vocabularyFlashcardSession=source.slice(0,limit).map((word,index)=>({id:word.id,mode:vocabularyFlashcardMixedMode(word,index),rating:null}));
   vocabularyCardOrder=vocabularyFlashcardSession.map(item=>item.id);vocabularyCurrentCard=0;vocabularyCardFlipped=false;vocabularyFlashcardAnswered=false;
   vocabularyFlashcardResults={again:0,hard:0,good:0,easy:0};vocabularyFlashcardDifficultIds=[];vocabularyFlashcardSessionStartedAt=Date.now();
   if(vocabularyFlashcardSession.length){vocabularyFlashcardShow("session");vocabularyRenderFlashcard()}else vocabularyRenderFlashcardSetup()
@@ -272,7 +327,7 @@ async function vocabularyRateFlashcard(rating){
   const streak=rating==="again"?0:memory.correctStreak+1;
   const status=rating==="again"||rating==="hard"?"learning":rating==="easy"&&streak>=3?"mastered":streak>=2?"familiar":"learning";
   item.memory={...memory,status,lastReviewed:now.toISOString(),nextReview:next.toISOString(),difficulty:rating,reviewCount:previousReviews+1,correctStreak:streak,intervalDays:interval};
-  item.updatedAt=Date.now();await saveVocabularyWord(item);vocabularyFlashcardResults[rating]=(vocabularyFlashcardResults[rating]||0)+1;
+  item.updatedAt=Date.now();await saveVocabularyWord(item);vocabularyMarkWordStudied(item.id,new Date());vocabularyFlashcardResults[rating]=(vocabularyFlashcardResults[rating]||0)+1;
   if(rating==="again"||rating==="hard")vocabularyFlashcardDifficultIds.push(item.id);
   vocabularyFlashcardSession[vocabularyCurrentCard].rating=rating;
   vocabularyFlashcardCleanupRecording(true);
@@ -417,16 +472,31 @@ function vocabularyDeleteFlashcardRecording(){
 }
 
 function vocabularySaveFlashcardRecipe(){
-  let recipes=[];try{recipes=JSON.parse(localStorage.getItem("kiwi-vocabulary-recipes-v1")||"[]")}catch{}
-  const source=vocabularyFlashcardSource.label||"Word Bank";const mode=vocabularyFlashcardMode;const size=vocabularyFlashcardSize;
-  const recipe={name:source+" Practice",summary:String(size)+" words · "+mode,source:{...vocabularyFlashcardSource},focus:vocabularyFlashcardFocus,mode,size};
-  recipes.unshift(recipe);localStorage.setItem("kiwi-vocabulary-recipes-v1",JSON.stringify(recipes.slice(0,6)));vocabularyRenderFlashcardsHome()
+  let recipes=[];try{recipes=JSON.parse(localStorage.getItem(VOCABULARY_RECIPE_KEY)||"[]")}catch{}
+  const source=vocabularyFlashcardSource.label||"Word Bank";
+  const size=vocabularyFlashcardSize;
+  const name=(vocabularyElement("#vocabularyRecipeName")?.value||"").trim()||source+" Practice";
+  const color=document.querySelector('input[name="vocabularyRecipeColor"]:checked')?.value||"strawberry";
+  const modes=[...vocabularyFlashcardModes];
+  const wordIds=vocabularyRecipeSelectedWordIds.size?[...vocabularyRecipeSelectedWordIds]:[];
+  const recipe={id:"recipe-"+Date.now(),name,color,summary:(wordIds.length||String(size))+" words · "+modes.map(mode=>mode[0].toUpperCase()+mode.slice(1)).join(" + "),source:{...vocabularyFlashcardSource},wordIds,focus:vocabularyFlashcardFocus,modes,size,createdAt:Date.now()};
+  recipes.unshift(recipe);localStorage.setItem(VOCABULARY_RECIPE_KEY,JSON.stringify(recipes.slice(0,12)));vocabularyRecipeBuilderActive=false;vocabularyRenderFlashcardsHome()
 }
 function vocabularyLoadFlashcardRecipe(index){
-  let recipes=[];try{recipes=JSON.parse(localStorage.getItem("kiwi-vocabulary-recipes-v1")||"[]")}catch{}const recipe=recipes[index];if(!recipe)return;
-  vocabularyFlashcardSource=recipe.source||{type:"word-bank",id:"all",label:"Word Bank"};vocabularyFlashcardFocus=["due","new","difficult","all"].includes(recipe.focus)?recipe.focus:"all";
-  vocabularyFlashcardMode=["flip","listen","spell","speak","mixed"].includes(recipe.mode)?recipe.mode:"mixed";vocabularyFlashcardSize=recipe.size||10;
-  vocabularyFlashcardShow("setup");vocabularyRenderFlashcardSetup()
+  let recipes=[];try{recipes=JSON.parse(localStorage.getItem(VOCABULARY_RECIPE_KEY)||"[]")}catch{}const recipe=recipes[index];if(!recipe)return;
+  vocabularyRecipeBuilderActive=true;
+  vocabularyRecipeWordPickerOpen=false;
+  vocabularyRecipeSelectedWordIds=new Set((recipe.wordIds||[]).filter(id=>vocabularyWords.some(word=>word.id===id)));
+  vocabularyFlashcardSource=recipe.source||{type:"word-bank",id:"all",label:"Word Bank"};
+  vocabularyFlashcardFocus=["due","new","difficult","all"].includes(recipe.focus)?recipe.focus:"all";
+  const legacy=recipe.mode&&recipe.mode!=="mixed"?[recipe.mode]:["flip","listen","spell","speak"];
+  vocabularyFlashcardModes=new Set((recipe.modes||legacy).filter(mode=>["flip","listen","spell","speak"].includes(mode)));
+  if(!vocabularyFlashcardModes.size)vocabularyFlashcardModes.add("flip");
+  vocabularyFlashcardMode=vocabularyFlashcardModes.size===4?"mixed":[...vocabularyFlashcardModes][0];
+  vocabularyFlashcardSize=recipe.size||10;
+  vocabularyFlashcardShow("setup");vocabularyRenderFlashcardSetup();
+  const name=vocabularyElement("#vocabularyRecipeName");if(name)name.value=recipe.name||"";
+  const color=document.querySelector('input[name="vocabularyRecipeColor"][value="'+(recipe.color||"strawberry")+'"]');if(color)color.checked=true
 }
 
 function vocabularyRenderCalendar(){
@@ -434,7 +504,7 @@ function vocabularyRenderCalendar(){
   monthLabel.textContent=vocabularyFormatMonth(vocabularyCalendarCursor);
   const first=new Date(vocabularyCalendarCursor.getFullYear(),vocabularyCalendarCursor.getMonth(),1);const offset=(first.getDay()+6)%7;const start=new Date(first);start.setDate(1-offset);
   grid.innerHTML="";
-  for(let index=0;index<42;index++){const date=new Date(start);date.setDate(start.getDate()+index);const schedule=vocabularyScheduleFor(date);const button=document.createElement("button");button.type="button";button.className="vocabulary-calendar-day"+(date.getMonth()!==first.getMonth()?" outside":"")+(vocabularySameDate(date,vocabularySelectedDate)?" selected":"")+(vocabularySameDate(date,new Date())?" today":"");button.dataset.calendarDate=vocabularyDateKey(date);const tags=[];if(schedule.newWords)tags.push(`<span class="vocabulary-calendar-tag">${schedule.newWords} từ mới</span>`);if(schedule.reviews)tags.push(`<span class="vocabulary-calendar-tag review">${schedule.reviews} ôn lại</span>`);button.innerHTML=`<span class="vocabulary-day-number">${date.getDate()}</span><span class="vocabulary-calendar-tags">${tags.join("")}</span>`;grid.appendChild(button)}
+  for(let index=0;index<42;index++){const date=new Date(start);date.setDate(start.getDate()+index);const schedule=vocabularyScheduleFor(date);const button=document.createElement("button");button.type="button";button.className="vocabulary-calendar-day"+(date.getMonth()!==first.getMonth()?" outside":"")+(vocabularySameDate(date,vocabularySelectedDate)?" selected":"")+(vocabularySameDate(date,new Date())?" today":"");button.dataset.calendarDate=vocabularyDateKey(date);const tags=[];const studiedCount=vocabularyStudiedWordsForDate(date).length;if(schedule.newWords)tags.push(`<span class="vocabulary-calendar-tag">${schedule.newWords} từ mới</span>`);if(schedule.reviews)tags.push(`<span class="vocabulary-calendar-tag review">${schedule.reviews} ôn lại</span>`);if(studiedCount)tags.push(`<span class="vocabulary-calendar-tag studied">✓ ${studiedCount} đã học</span>`);button.innerHTML=`<span class="vocabulary-day-number">${date.getDate()}</span><span class="vocabulary-calendar-tags">${tags.join("")}</span>`;grid.appendChild(button)}
   vocabularyRenderSelectedDay();vocabularyRenderWeekOverview();vocabularyUpdateStats();
 }
 
@@ -465,7 +535,7 @@ function vocabularyRenderSelectedDay(){
   if(!groups.all.length&&!schedule.newWords&&!schedule.reviews){
     list.innerHTML='<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>Chưa có từ nào cho ngày này.</strong><span>Khi Study Plan hoặc lịch ôn tạo từ cho ngày này, chúng sẽ hiện rõ ở đây.</span></div></div>';
   }else{
-    list.innerHTML=renderWords("Từ mới",groups.fresh,"new","Không có từ mới cụ thể cho ngày này.")+renderWords("Ôn lại",groups.review,"review","Chưa có từ nào đến hạn ôn vào ngày này.");
+    list.innerHTML=renderWords("Từ mới",groups.fresh,"new","Không có từ mới cụ thể cho ngày này.")+renderWords("Ôn lại / còn sót",groups.review,"review","Chưa có từ nào cần ôn vào ngày này.")+renderWords("Đã học hôm nay",groups.studied,"studied","Chưa ghi nhận từ nào đã học.");
   }
 
   const start=vocabularyElement("#vocabularyStartSession");
@@ -521,13 +591,27 @@ function initVocabulary(){
     const editButton=event.target.closest("[data-vocabulary-edit]");if(editButton){vocabularyEditWord(editButton.dataset.vocabularyEdit);return}
     const deleteButton=event.target.closest("[data-vocabulary-delete]");if(deleteButton){vocabularyRemoveWord(deleteButton.dataset.vocabularyDelete);return}
     const speakButton=event.target.closest("[data-vocabulary-speak]");if(speakButton){vocabularySpeak(speakButton.dataset.vocabularySpeak);return}
-    const fcSource=event.target.closest("[data-fc-source]");if(fcSource){vocabularyOpenFlashcardSetup(fcSource.dataset.fcSource);return}
+    const fcSource=event.target.closest("[data-fc-source]");if(fcSource){vocabularyOpenFlashcardSetup(fcSource.dataset.fcSource,null,{recipe:false});return}
     if(event.target.closest("[data-fc-start-today]")){vocabularyStartTodayReview();return}
     if(event.target.closest("[data-fc-home]")){vocabularyRenderFlashcardsHome();return}
-    if(event.target.closest("[data-fc-open-setup]")){vocabularyOpenFlashcardSetup("word-bank");return}
+    if(event.target.closest("[data-fc-open-setup]")){vocabularyOpenFlashcardSetup("word-bank",null,{recipe:true});return}
     const fcFocus=event.target.closest("[data-fc-focus]");if(fcFocus){vocabularyFlashcardFocus=fcFocus.dataset.fcFocus;vocabularyRenderFlashcardSetup();return}
-    const fcMode=event.target.closest("[data-fc-mode]");if(fcMode){vocabularyFlashcardMode=fcMode.dataset.fcMode;vocabularyRenderFlashcardSetup();return}
-    const fcSize=event.target.closest("[data-fc-size]");if(fcSize){vocabularyFlashcardSize=fcSize.dataset.fcSize==="all"?"all":Number(fcSize.dataset.fcSize);vocabularyRenderFlashcardSetup();return}
+    const fcMode=event.target.closest("[data-fc-mode]");if(fcMode){
+      const mode=fcMode.dataset.fcMode;
+      if(mode==="mixed")vocabularyFlashcardModes=new Set(["flip","listen","spell","speak"]);
+      else if(vocabularyFlashcardModes.has(mode)){if(vocabularyFlashcardModes.size>1)vocabularyFlashcardModes.delete(mode)}
+      else vocabularyFlashcardModes.add(mode);
+      vocabularyFlashcardMode=vocabularyFlashcardModes.size===4?"mixed":[...vocabularyFlashcardModes][0];
+      vocabularyRenderFlashcardSetup();return
+    }
+    if(event.target.closest("#vocabularyRecipeChooseWords")){vocabularyRecipeWordPickerOpen=!vocabularyRecipeWordPickerOpen;vocabularyRenderFlashcardSetup();return}
+    if(event.target.closest("#vocabularyRecipeClearWords")){vocabularyRecipeSelectedWordIds.clear();vocabularyRenderFlashcardSetup();return}
+    const recipeWord=event.target.closest("[data-recipe-word-id]");if(recipeWord){
+      const id=recipeWord.dataset.recipeWordId;
+      vocabularyRecipeSelectedWordIds.has(id)?vocabularyRecipeSelectedWordIds.delete(id):vocabularyRecipeSelectedWordIds.add(id);
+      vocabularyRenderFlashcardSetup();return
+    }
+        const fcSize=event.target.closest("[data-fc-size]");if(fcSize){vocabularyFlashcardSize=fcSize.dataset.fcSize==="all"?"all":Number(fcSize.dataset.fcSize);vocabularyRenderFlashcardSetup();return}
     if(event.target.closest("[data-fc-start]")){vocabularyPrepareCards();return}
     if(event.target.closest("[data-fc-save-recipe]")){vocabularySaveFlashcardRecipe();return}
     const fcRecipe=event.target.closest("[data-fc-recipe]");if(fcRecipe){vocabularyLoadFlashcardRecipe(Number(fcRecipe.dataset.fcRecipe));return}
@@ -552,7 +636,48 @@ function initVocabulary(){
     }
     const cardAction=event.target.closest("[data-vocabulary-card-action]");if(!cardAction)return;const action=cardAction.dataset.vocabularyCardAction;if(action==="previous")vocabularyMoveCard(-1);if(action==="next")vocabularyMoveCard(1);if(action==="shuffle")vocabularyPrepareCards(true);if(action==="speak"){const item=vocabularyCurrentWord();if(item)vocabularySpeak(item.word)}
   });
-  document.addEventListener("submit",event=>{const form=event.target.closest("[data-fc-answer-form]");if(!form)return;event.preventDefault();vocabularyCheckFlashcardAnswer(form)});
+  let recipeLasso=null;
+  let recipeLassoOverlay=null;
+  function vocabularyRecipeLassoAllowed(target){
+    if(!vocabularyRecipeBuilderActive||!vocabularyRecipeWordPickerOpen)return false;
+    if(vocabularyElement("#vocabularyFlashcardsSetup")?.classList.contains("hidden"))return false;
+    if(target.closest("button,a,input,select,textarea,label,.vocabulary-context-menu"))return false;
+    return true
+  }
+  document.addEventListener("mousedown",event=>{
+    if(event.button!==0||!vocabularyRecipeLassoAllowed(event.target))return;
+    document.getSelection()?.removeAllRanges();
+    if(vocabularyRecipeSelectedWordIds.size){
+      const card=event.target.closest("[data-recipe-word-id]");
+      if(card&&vocabularyRecipeSelectedWordIds.has(card.dataset.recipeWordId)){
+        vocabularyRecipeSelectedWordIds.delete(card.dataset.recipeWordId);vocabularyRenderFlashcardSetup();return
+      }
+      vocabularyRecipeSelectedWordIds.clear();vocabularyRenderFlashcardSetup()
+    }
+    recipeLasso={x:event.clientX,y:event.clientY,active:false};
+    recipeLassoOverlay=document.createElement("div");recipeLassoOverlay.className="vocabulary-recipe-lasso";document.body.appendChild(recipeLassoOverlay)
+  },true);
+  window.addEventListener("mousemove",event=>{
+    if(!recipeLasso)return;
+    const dx=event.clientX-recipeLasso.x,dy=event.clientY-recipeLasso.y;
+    if(!recipeLasso.active&&Math.hypot(dx,dy)<5)return;
+    recipeLasso.active=true;event.preventDefault();
+    const left=Math.min(recipeLasso.x,event.clientX),top=Math.min(recipeLasso.y,event.clientY),right=Math.max(recipeLasso.x,event.clientX),bottom=Math.max(recipeLasso.y,event.clientY);
+    Object.assign(recipeLassoOverlay.style,{display:"block",left:left+"px",top:top+"px",width:(right-left)+"px",height:(bottom-top)+"px"});
+    vocabularyRecipeSelectedWordIds.clear();
+    document.querySelectorAll("[data-recipe-word-id]").forEach(card=>{
+      const box=card.getBoundingClientRect(),hit=box.left<right&&box.right>left&&box.top<bottom&&box.bottom>top;
+      if(hit)vocabularyRecipeSelectedWordIds.add(card.dataset.recipeWordId);
+      card.classList.toggle("selected",hit);
+      const check=card.querySelector(".vocabulary-recipe-word-check");if(check)check.textContent=hit?"✓":""
+    })
+  },{passive:false});
+  window.addEventListener("mouseup",()=>{
+    if(!recipeLasso)return;
+    const active=recipeLasso.active;recipeLasso=null;recipeLassoOverlay?.remove();recipeLassoOverlay=null;
+    if(active)vocabularyRenderFlashcardSetup()
+  });
+    document.addEventListener("submit",event=>{const form=event.target.closest("[data-fc-answer-form]");if(!form)return;event.preventDefault();vocabularyCheckFlashcardAnswer(form)});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"){vocabularyClosePlan();if(vocabularyElement("#vocabularyFlashcardsSession")&&!vocabularyElement("#vocabularyFlashcardsSession").classList.contains("hidden"))vocabularyRenderFlashcardsHome()}});
   vocabularyRenderCalendar();vocabularyRefresh().catch(error=>{console.error("Could not load vocabulary:",error);vocabularyShowMessage("Không thể tải dữ liệu Vocabulary Lab.")});
 }
