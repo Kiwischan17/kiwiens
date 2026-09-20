@@ -82,7 +82,7 @@ function vocabularyFolderMarkup(set,index=0){
   const progress=count?Math.round(learned/count*100):0;
   const selected=vocabularySelectedSetIds.has(set.id);
 
-  return `<article class="vocabulary-folder ${selected?"selected":""}" tabindex="0" data-set-id="${set.id}" style="--folder-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">
+  return `<article class="vocabulary-folder ${selected?"selected":""}" tabindex="0" draggable="true" data-set-id="${set.id}" style="--folder-color:${vocabularyPastels[set.color]||vocabularyPastels.strawberry}">
     <div class="vocabulary-folder-shape"></div>
     <div class="vocabulary-folder-copy">
       <div class="vocabulary-folder-tools">
@@ -92,7 +92,7 @@ function vocabularyFolderMarkup(set,index=0){
         </button>
       </div>
       <h2>${vocabularyEscape(set.name)}</h2>
-      <p class="vocabulary-folder-count">${count} từ</p>
+      <p class="vocabulary-folder-count">${set.kind==="folder"?vocabularySetChildren(set.id).length+" mục":count+" từ"}</p>
       <div class="vocabulary-folder-progress"><i style="width:${progress}%"></i></div>
       <span class="vocabulary-folder-next">${nextLabel}</span>
     </div>
@@ -110,7 +110,7 @@ function vocabularyRenderFolders(){
 }
 
 function vocabularyOpenSet(id){vocabularyOpenSetId=id;vocabularySelectedWordIds.clear();vocabularyRenderFolders();vocabularyRenderSetDetail(id)}
-function vocabularyCloseSet(){vocabularyOpenSetId="";vocabularySelectedWordIds.clear();vocabularyRenderFolders()}
+function vocabularyCloseSet(){const current=vocabularyGetSet(vocabularyOpenSetId);const parent=current?.parentId||"";vocabularyOpenSetId=parent;vocabularySelectedWordIds.clear();vocabularySelectedSetIds.clear();vocabularyRenderFolders();if(parent)vocabularyRenderSetDetail(parent)}
 
 function vocabularyRenderSetDetail(id){
   const set=vocabularyGetSet(id);if(!set){vocabularyCloseSet();return}
@@ -220,8 +220,14 @@ function vocabularyHandleWordContextAction(action){
 }
 
 async function vocabularyDeleteSets(ids){
-  const sets=ids.map(vocabularyGetSet).filter(Boolean);if(!sets.length||!window.confirm(`Xóa ${sets.length===1?'Word Set “'+sets[0].name+'”':sets.length+' Word Sets'}? Từ gốc trong Word Bank vẫn được giữ lại.`))return;
-  await Promise.all(sets.map(set=>deleteVocabularySet(set.id)));vocabularySelectedSetIds.clear();if(ids.includes(vocabularyOpenSetId))vocabularyOpenSetId="";await vocabularyRefresh();
+  const allIds=new Set(ids);
+  ids.forEach(id=>vocabularySetDescendantIds(id).forEach(child=>allIds.add(child)));
+  const sets=[...allIds].map(vocabularyGetSet).filter(Boolean);
+  if(!sets.length||!window.confirm(`Xóa ${sets.length===1?'“'+sets[0].name+'”':sets.length+' mục'}? Từ gốc trong Word Bank vẫn được giữ lại.`))return;
+  await Promise.all(sets.map(set=>deleteVocabularySet(set.id)));
+  vocabularySelectedSetIds.clear();
+  if(allIds.has(vocabularyOpenSetId))vocabularyOpenSetId="";
+  await vocabularyRefresh()
 }
 
 async function vocabularyCycleSetColor(ids){const names=Object.keys(vocabularyPastels);await Promise.all(ids.map(async id=>{const set=vocabularyGetSet(id);if(!set)return;set.color=names[(names.indexOf(set.color)+1)%names.length];set.updatedAt=Date.now();await saveVocabularySet(set)}));await vocabularyRefresh()}
@@ -274,6 +280,21 @@ async function vocabularyMoveSets(ids,targetParentId){
   const siblings=vocabularySetChildren(targetParentId||null).filter(set=>!ids.includes(set.id));let order=siblings.length;
   moving.forEach(set=>{set.parentId=targetParentId||null;set.order=order++;set.updatedAt=Date.now()});
   await Promise.all(moving.map(saveVocabularySet));vocabularySelectedSetIds.clear();vocabularyCloseContextMenu();await vocabularyRefresh()
+}
+
+function vocabularySiblingOrder(parentId){return vocabularySetChildren(parentId||null)}
+async function vocabularyMoveSetRelative(id,targetId,mode){
+  const moving=vocabularyGetSet(id),target=vocabularyGetSet(targetId);if(!moving||!target||id===targetId)return;
+  if(mode==="inside"){
+    if(!vocabularyCanMoveSet(id,target.id))return;
+    moving.parentId=target.id;moving.order=vocabularySetChildren(target.id).length;moving.updatedAt=Date.now();await saveVocabularySet(moving);await vocabularyRefresh();return
+  }
+  const parentId=target.parentId||null;if(!vocabularyCanMoveSet(id,parentId))return;
+  const siblings=vocabularySetChildren(parentId).filter(set=>set.id!==id);
+  const targetIndex=siblings.findIndex(set=>set.id===target.id);const insertAt=Math.max(0,targetIndex+(mode==="after"?1:0));
+  siblings.splice(insertAt,0,moving);
+  await Promise.all(siblings.map((set,index)=>{set.parentId=parentId;set.order=index;set.updatedAt=Date.now();return saveVocabularySet(set)}));
+  await vocabularyRefresh()
 }
 
 function vocabularyBindSetEvents(){
@@ -475,6 +496,36 @@ function vocabularyBindSetEvents(){
     const word=event.target.closest("[data-word-id]");if(word){event.preventDefault();vocabularyOpenWordContextMenu(word.dataset.wordId,event.clientX,event.clientY,vocabularySelectedWordIds.has(word.dataset.wordId));return}
     const folder=event.target.closest("[data-set-id]");if(!folder)return;event.preventDefault();vocabularyOpenContextMenu(folder.dataset.setId,event.clientX,event.clientY,false)
   });
+  let vocabularyDraggedSetId="";
+  document.addEventListener("dragstart",event=>{
+    const folder=event.target.closest("[data-set-id]");if(!folder)return;
+    vocabularyDraggedSetId=folder.dataset.setId;
+    event.dataTransfer.effectAllowed="move";
+    event.dataTransfer.setData("text/vocabulary-set",vocabularyDraggedSetId);
+    folder.classList.add("dragging");
+  });
+  document.addEventListener("dragend",event=>{
+    event.target.closest("[data-set-id]")?.classList.remove("dragging");
+    vocabularyDraggedSetId="";
+    document.querySelectorAll(".vocabulary-folder.drag-before,.vocabulary-folder.drag-after,.vocabulary-folder.drag-inside").forEach(el=>el.classList.remove("drag-before","drag-after","drag-inside"));
+  });
+  document.addEventListener("dragover",event=>{
+    const target=event.target.closest("[data-set-id]");if(!target||!vocabularyDraggedSetId||target.dataset.setId===vocabularyDraggedSetId)return;
+    const targetSet=vocabularyGetSet(target.dataset.setId);if(!targetSet)return;
+    const box=target.getBoundingClientRect();const ratio=(event.clientX-box.left)/Math.max(1,box.width);
+    const mode=targetSet.kind==="folder"&&ratio>.28&&ratio<.72?"inside":(ratio<=.5?"before":"after");
+    const parentId=mode==="inside"?targetSet.id:(targetSet.parentId||null);
+    if(!vocabularyCanMoveSet(vocabularyDraggedSetId,parentId))return;
+    event.preventDefault();
+    document.querySelectorAll(".vocabulary-folder.drag-before,.vocabulary-folder.drag-after,.vocabulary-folder.drag-inside").forEach(el=>el.classList.remove("drag-before","drag-after","drag-inside"));
+    target.classList.add("drag-"+mode);target.dataset.dropMode=mode;
+  });
+  document.addEventListener("drop",event=>{
+    const target=event.target.closest("[data-set-id]");if(!target||!vocabularyDraggedSetId)return;
+    event.preventDefault();const mode=target.dataset.dropMode||"after";target.classList.remove("drag-before","drag-after","drag-inside");delete target.dataset.dropMode;
+    vocabularyMoveSetRelative(vocabularyDraggedSetId,target.dataset.setId,mode)
+  });
+
 }
 
 initVocabulary=function(){vocabularyLegacyInit();vocabularyBindSetEvents();vocabularyRefresh().catch(error=>console.error("Could not load Word Sets:",error))};
