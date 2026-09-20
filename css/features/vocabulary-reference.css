@@ -3329,112 +3329,6 @@ body.vocabulary-bank-lassoing{
 .vocabulary-bank-context-menu button:first-child{color:#c34e69}
 
 
-/* V8.6 — Flashcard source picker is one cohesive accordion card */
-.vocabulary-fc-source-card.vocabulary-fc-source-accordion{
-  display:block!important;
-  overflow:hidden;
-  padding:0!important;
-  border:1px solid #eaded8!important;
-  border-radius:18px!important;
-  background:linear-gradient(110deg,#fff6f7,#fffdfa)!important;
-  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
-}
-.vocabulary-fc-source-card.vocabulary-fc-source-accordion.open{
-  border-color:#edb7c4!important;
-  box-shadow:0 10px 26px rgba(71,51,60,.065);
-}
-.vocabulary-fc-source-trigger{
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
-  align-items:center;
-  gap:13px;
-  width:100%;
-  min-height:76px;
-  padding:13px 16px;
-  border:0;
-  background:transparent;
-  color:inherit;
-  text-align:left;
-  cursor:pointer;
-}
-.vocabulary-fc-source-trigger:hover{background:rgba(255,255,255,.28)}
-.vocabulary-fc-source-icon{
-  display:grid!important;
-  place-items:center!important;
-  width:48px!important;
-  height:48px!important;
-  border-radius:14px!important;
-  color:#d55578!important;
-  background:#ffe8ee!important;
-}
-.vocabulary-fc-source-icon svg{display:block;width:25px;height:25px}
-.vocabulary-fc-source-copy{
-  display:grid;
-  gap:4px;
-  min-width:0;
-}
-.vocabulary-fc-source-copy strong{
-  overflow:hidden;
-  color:var(--fc-navy);
-  font-family:var(--vl-display,Georgia,serif);
-  font-size:18px;
-  line-height:1.1;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.vocabulary-fc-source-copy small{
-  color:var(--fc-muted);
-  font-size:12px;
-}
-.vocabulary-fc-source-chevron{margin-right:3px}
-.vocabulary-fc-source-options{
-  display:grid;
-  border-top:1px solid rgba(226,209,204,.82);
-  background:rgba(255,255,255,.7);
-}
-.vocabulary-fc-source-options.hidden{display:none!important}
-.vocabulary-fc-source-options button{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  width:100%;
-  min-height:54px;
-  padding:10px 17px 10px 77px;
-  border:0;
-  border-bottom:1px solid rgba(231,220,215,.68);
-  background:transparent;
-  color:#17355e;
-  text-align:left;
-  cursor:pointer;
-  transition:background .16s ease;
-}
-.vocabulary-fc-source-options button:last-child{border-bottom:0}
-.vocabulary-fc-source-options button:hover{background:#fff8fa}
-.vocabulary-fc-source-options button[aria-selected="true"]{background:rgba(255,240,244,.72)}
-.vocabulary-fc-source-options button span{display:grid;gap:2px}
-.vocabulary-fc-source-options button b{font-size:13px}
-.vocabulary-fc-source-options button small{color:#8390a2;font-size:10px}
-.vocabulary-fc-source-options button i{
-  width:20px;
-  color:#dc6682;
-  font-size:13px;
-  font-style:normal;
-  text-align:center;
-}
-.vocabulary-fc-source-options-empty{
-  padding:16px 17px 16px 77px;
-  color:#8d98a7;
-  font-size:12px;
-}
-@media(max-width:680px){
-  .vocabulary-fc-source-trigger{min-height:70px;padding:11px 13px}
-  .vocabulary-fc-source-options button{padding-left:73px}
-}
-
-
-
-
 /* V8.8 — Quizlet-like whole-card flip */
 .vocabulary-fc-flip-card{
   position:relative!important;
@@ -3522,4 +3416,51 @@ body.vocabulary-bank-lassoing{
   .vocabulary-fc-flip-card .vocabulary-flashcard-side{
     transition:none!important;
   }
+}
+
+
+/* V8.6b — Flashcard setup source is display-only */
+.vocabulary-fc-source-card.vocabulary-fc-source-static{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:13px!important;
+  min-height:76px;
+  padding:13px 16px!important;
+  border:1px solid #eaded8!important;
+  border-radius:18px!important;
+  background:linear-gradient(110deg,#fff6f7,#fffdfa)!important;
+  box-shadow:none!important;
+}
+.vocabulary-fc-source-static .vocabulary-fc-source-icon{
+  display:grid!important;
+  place-items:center!important;
+  width:48px!important;
+  height:48px!important;
+  border-radius:14px!important;
+  color:#d55578!important;
+  background:#ffe8ee!important;
+}
+.vocabulary-fc-source-static .vocabulary-fc-source-icon svg{
+  display:block;
+  width:25px;
+  height:25px;
+}
+.vocabulary-fc-source-static .vocabulary-fc-source-copy{
+  display:grid;
+  gap:4px;
+  min-width:0;
+}
+.vocabulary-fc-source-static .vocabulary-fc-source-copy strong{
+  overflow:hidden;
+  color:var(--fc-navy);
+  font-family:var(--vl-display,Georgia,serif);
+  font-size:18px;
+  line-height:1.1;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.vocabulary-fc-source-static .vocabulary-fc-source-copy small{
+  color:var(--fc-muted);
+  font-size:12px;
 }
