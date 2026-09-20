@@ -327,7 +327,7 @@ async function vocabularyRateFlashcard(rating){
   const streak=rating==="again"?0:memory.correctStreak+1;
   const status=rating==="again"||rating==="hard"?"learning":rating==="easy"&&streak>=3?"mastered":streak>=2?"familiar":"learning";
   item.memory={...memory,status,lastReviewed:now.toISOString(),nextReview:next.toISOString(),difficulty:rating,reviewCount:previousReviews+1,correctStreak:streak,intervalDays:interval};
-  item.updatedAt=Date.now();await saveVocabularyWord(item);vocabularyMarkWordStudied(item.id,new Date());vocabularyFlashcardResults[rating]=(vocabularyFlashcardResults[rating]||0)+1;
+  item.updatedAt=Date.now();await saveVocabularyWord(item);vocabularyMarkWordStudied(item.id,new Date());vocabularyRenderCalendar();vocabularyFlashcardResults[rating]=(vocabularyFlashcardResults[rating]||0)+1;
   if(rating==="again"||rating==="hard")vocabularyFlashcardDifficultIds.push(item.id);
   vocabularyFlashcardSession[vocabularyCurrentCard].rating=rating;
   vocabularyFlashcardCleanupRecording(true);
@@ -532,7 +532,7 @@ function vocabularyRenderSelectedDay(){
     return '<section class="vocabulary-calendar-word-group '+type+'"><div class="vocabulary-calendar-word-head"><div><span class="vocabulary-calendar-word-dot"></span><strong>'+title+'</strong></div><em>'+words.length+'</em></div>'+wordMarkup+'</section>'
   };
 
-  if(!groups.all.length&&!schedule.newWords&&!schedule.reviews){
+  if(!groups.all.length&&!groups.studied.length&&!schedule.newWords&&!schedule.reviews){
     list.innerHTML='<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>Chưa có từ nào cho ngày này.</strong><span>Khi Study Plan hoặc lịch ôn tạo từ cho ngày này, chúng sẽ hiện rõ ở đây.</span></div></div>';
   }else{
     list.innerHTML=renderWords("Từ mới",groups.fresh,"new","Không có từ mới cụ thể cho ngày này.")+renderWords("Ôn lại / còn sót",groups.review,"review","Chưa có từ nào cần ôn vào ngày này.")+renderWords("Đã học hôm nay",groups.studied,"studied","Chưa ghi nhận từ nào đã học.");
@@ -547,15 +547,15 @@ function vocabularyRenderSelectedDay(){
 function vocabularyRenderWeekOverview(){
   const bars=vocabularyElement("#vocabularyWeekBars");const title=vocabularyElement("#vocabularyWeekTitle");if(!bars||!title)return;
   const start=new Date(vocabularySelectedDate);start.setDate(start.getDate()-((start.getDay()+6)%7));
-  const days=[];for(let index=0;index<7;index++){const date=new Date(start);date.setDate(start.getDate()+index);const schedule=vocabularyScheduleFor(date);days.push({date,schedule,active:(schedule.newWords+schedule.reviews+Number(Boolean(schedule.practice)))>0})}
-  const completed=days.filter(day=>day.active&&day.date<=new Date()).length;
+  const days=[];for(let index=0;index<7;index++){const date=new Date(start);date.setDate(start.getDate()+index);const studied=vocabularyStudiedWordsForDate(date);days.push({date,studied,active:studied.length>0})}
+  const completed=days.filter(day=>day.active).length;
   const ring=vocabularyElement("#vocabularyWeekRingProgress");const count=vocabularyElement("#vocabularyWeekProgressCount");const message=vocabularyElement("#vocabularyWeekProgressMessage");
   if(count)count.textContent=`${completed}/7`;
   if(message)message.textContent=completed>0?"Bạn đang đi đúng hướng!":"Bắt đầu nhịp học tuần này";
   if(ring){const circumference=138.23;ring.style.strokeDasharray=String(circumference);ring.style.strokeDashoffset=String(circumference*(1-completed/7))}
   title.textContent="Weekly Progress";
   const labels=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-  bars.innerHTML=days.map((day,index)=>`<div class="vocabulary-week-day ${day.active?"active":""}"><span class="vocabulary-week-dot">${day.active?"✓":""}</span><b>${labels[index]}</b></div>`).join("");
+  bars.innerHTML=days.map((day,index)=>`<div class="vocabulary-week-day ${day.active?"active":""}" title="${day.studied.length} word${day.studied.length===1?"":"s"} studied"><span class="vocabulary-week-dot">${day.active?"✓":""}</span><b>${labels[index]}</b></div>`).join("");
 }
 
 
@@ -607,6 +607,7 @@ function initVocabulary(){
     if(event.target.closest("#vocabularyRecipeChooseWords")){vocabularyRecipeWordPickerOpen=!vocabularyRecipeWordPickerOpen;vocabularyRenderFlashcardSetup();return}
     if(event.target.closest("#vocabularyRecipeClearWords")){vocabularyRecipeSelectedWordIds.clear();vocabularyRenderFlashcardSetup();return}
     const recipeWord=event.target.closest("[data-recipe-word-id]");if(recipeWord){
+      if(recipeSuppressClick){recipeSuppressClick=false;event.preventDefault();return}
       const id=recipeWord.dataset.recipeWordId;
       vocabularyRecipeSelectedWordIds.has(id)?vocabularyRecipeSelectedWordIds.delete(id):vocabularyRecipeSelectedWordIds.add(id);
       vocabularyRenderFlashcardSetup();return
@@ -638,6 +639,7 @@ function initVocabulary(){
   });
   let recipeLasso=null;
   let recipeLassoOverlay=null;
+  let recipeSuppressClick=false;
   function vocabularyRecipeLassoAllowed(target){
     if(!vocabularyRecipeBuilderActive||!vocabularyRecipeWordPickerOpen)return false;
     if(vocabularyElement("#vocabularyFlashcardsSetup")?.classList.contains("hidden"))return false;
@@ -650,7 +652,10 @@ function initVocabulary(){
     if(vocabularyRecipeSelectedWordIds.size){
       const card=event.target.closest("[data-recipe-word-id]");
       if(card&&vocabularyRecipeSelectedWordIds.has(card.dataset.recipeWordId)){
-        vocabularyRecipeSelectedWordIds.delete(card.dataset.recipeWordId);vocabularyRenderFlashcardSetup();return
+        vocabularyRecipeSelectedWordIds.delete(card.dataset.recipeWordId);
+        recipeSuppressClick=true;
+        vocabularyRenderFlashcardSetup();
+        return
       }
       vocabularyRecipeSelectedWordIds.clear();vocabularyRenderFlashcardSetup()
     }
