@@ -534,11 +534,26 @@ function vocabularyBindSetEvents(){
 
   document.addEventListener("mousedown",event=>{
     if(event.button!==0)return;
+
+    const bankCard=event.target.closest("[data-bank-word-id]");
+    const clickedCardBody=bankCard&&!event.target.closest("button,a,input,select,textarea,label");
+    const clickedSelectedCard=clickedCardBody&&vocabularySelectedBankWordIds?.has(bankCard.dataset.bankWordId);
+
+    if(clickedSelectedCard){
+      vocabularySelectedBankWordIds.delete(bankCard.dataset.bankWordId);
+      vocabularyCloseBankContextMenu();
+      vocabularyRenderWordBank();
+      bankSuppressClick=true;
+      setTimeout(()=>{bankSuppressClick=false},0);
+      return
+    }
+
     if(vocabularySelectedBankWordIds?.size&&!event.target.closest("#vocabularyBankContextMenu")){
       vocabularySelectedBankWordIds.clear();
       vocabularyCloseBankContextMenu();
       vocabularyRenderWordBank();
     }
+
     if(!vocabularyBankLassoAllowedTarget(event.target))return;
     document.getSelection()?.removeAllRanges();
     vocabularyCloseBankContextMenu();
@@ -712,7 +727,7 @@ function vocabularyBindSetEvents(){
   document.addEventListener("click",event=>{
     const bankDelete=event.target.closest("[data-bank-selection-delete]");if(bankDelete){event.preventDefault();event.stopPropagation();vocabularyDeleteSelectedBankWords();return}
     const bankClear=event.target.closest("[data-bank-selection-clear]");if(bankClear){event.preventDefault();event.stopPropagation();vocabularyClearBankSelection();return}
-    if(bankSuppressClick){event.preventDefault();bankSuppressClick=false;return}
+    if(bankSuppressClick){event.preventDefault();event.stopPropagation();bankSuppressClick=false;return}
     if(event.button===0&&vocabularySelectedBankWordIds?.size&&!event.target.closest("#vocabularyBankContextMenu")){
       vocabularyClearBankSelection();
       return
