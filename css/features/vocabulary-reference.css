@@ -3275,3 +3275,67 @@ body.vocabulary-word-lassoing *{
 .vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar{width:6px}
 .vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar-track{background:transparent}
 .vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar-thumb{border-radius:999px;background:#e6a0b1}
+
+
+/* V8.3 — Word Bank multi-select + lasso */
+.vocabulary-bank-batch-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin:10px 0 12px;
+  padding:10px 12px;
+  border:1px solid #eaded8;
+  border-radius:14px;
+  background:#fffaf8;
+}
+.vocabulary-bank-batch-bar.hidden{display:none!important}
+.vocabulary-bank-batch-bar strong{color:#17345f;font-size:13px}
+.vocabulary-bank-batch-bar>div{display:flex;gap:8px;flex-wrap:wrap}
+.vocabulary-bank-batch-bar button{
+  min-height:34px;
+  padding:0 11px;
+  border:1px solid #e7d9d4;
+  border-radius:10px;
+  background:#fff;
+  color:#5f708a;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.vocabulary-bank-batch-bar button.danger{color:#c14c68;border-color:#f0ccd5;background:#fff7f9}
+#vocabularyWordList .vocabulary-word-card{position:relative}
+#vocabularyWordList .vocabulary-word-card.selected{
+  border-color:#e87896;
+  box-shadow:0 0 0 3px rgba(232,120,150,.11),0 10px 22px rgba(52,44,48,.06);
+  background:#fffafb;
+}
+.vocabulary-bank-select-mark{
+  position:absolute;
+  top:10px;
+  right:10px;
+  display:grid;
+  width:22px;
+  height:22px;
+  place-items:center;
+  border:1px solid #ead9de;
+  border-radius:7px;
+  background:#fff;
+  color:#fff;
+  font-size:12px;
+  font-weight:900;
+  pointer-events:none;
+}
+.vocabulary-word-card.selected .vocabulary-bank-select-mark{
+  border-color:#df5f82;
+  background:#df5f82;
+}
+#vocabularyBankLassoGlobal{
+  position:fixed!important;
+  z-index:9999!important;
+  display:none;
+  pointer-events:none;
+  border:1px solid rgba(222,82,119,.58);
+  background:rgba(239,132,160,.12);
+  border-radius:8px;
+}
