@@ -28,21 +28,38 @@ function vocabularyActivePlans(){return vocabularySets.filter(set=>set.plan?.ses
 
 function vocabularyScheduleWordsForSet(set,date){
   const key=vocabularyDateKey(date);
-  const session=(set.plan?.sessions||[]).find(item=>item.date===key);
-  if(!session)return {fresh:[],review:[]};
-  const sessions=set.plan.sessions||[];const index=sessions.indexOf(session);
-  const offset=sessions.slice(0,Math.max(0,index)).reduce((sum,item)=>sum+Number(item.count||0),0);
+  const sessions=set.plan?.sessions||[];
+  const currentIndex=sessions.findIndex(item=>item.date===key);
+  if(currentIndex<0)return {carryover:[],fresh:[],review:[]};
   const setWords=vocabularySetWords(set);
   const dueIds=new Set(vocabularyFlashcardDueWordsForDate(date).map(word=>word.id));
-  const fresh=setWords.slice(offset,offset+Number(session.count||0)).filter(word=>vocabularyFlashcardMemory(word).reviewCount===0&&!dueIds.has(word.id));
+  const assigned=(index)=>{
+    const offset=sessions.slice(0,index).reduce((sum,item)=>sum+Number(item.count||0),0);
+    return setWords.slice(offset,offset+Number(sessions[index]?.count||0));
+  };
+  const carryover=[];for(let index=0;index<currentIndex;index++){
+    assigned(index).forEach(word=>{
+      if(vocabularyFlashcardMemory(word).reviewCount===0&&!dueIds.has(word.id)&&!carryover.some(item=>item.id===word.id))carryover.push(word)
+    })
+  }
+  const fresh=assigned(currentIndex).filter(word=>vocabularyFlashcardMemory(word).reviewCount===0&&!dueIds.has(word.id));
   const review=setWords.filter(word=>dueIds.has(word.id));
-  return {fresh,review};
+  return {carryover,fresh,review};
+}
+
+vocabularyFlashcardPlannedWordsForDate=function(date){
+  const planned=[];
+  vocabularyActivePlans().forEach(set=>{
+    const words=vocabularyScheduleWordsForSet(set,date);
+    planned.push(...words.carryover,...words.fresh);
+  });
+  return [...new Map(planned.map(word=>[word.id,word])).values()];
 }
 
 vocabularyScheduleFor=function(date){
   let newWords=0;let reviews=0;
   vocabularyActivePlans().filter(set=>vocabularyCalendarFilter==="all"||set.id===vocabularyCalendarFilter).forEach(set=>{
-    const words=vocabularyScheduleWordsForSet(set,date);newWords+=words.fresh.length;reviews+=words.review.length;
+    const words=vocabularyScheduleWordsForSet(set,date);newWords+=words.carryover.length+words.fresh.length;reviews+=words.review.length;
   });
   return {newWords,reviews,practice:0};
 };
@@ -50,7 +67,7 @@ vocabularyScheduleFor=function(date){
 function vocabularyScheduleGroups(date){
   return vocabularyActivePlans().filter(set=>vocabularyCalendarFilter==="all"||set.id===vocabularyCalendarFilter).map(set=>{
     const words=vocabularyScheduleWordsForSet(set,date);
-    return {set,newWords:words.fresh.length,reviews:words.review.length,practice:0,freshWords:words.fresh,reviewWords:words.review};
+    return {set,newWords:words.carryover.length+words.fresh.length,reviews:words.review.length,practice:0,carryoverWords:words.carryover,freshWords:words.fresh,reviewWords:words.review};
   }).filter(group=>group.newWords||group.reviews);
 }
 
@@ -63,11 +80,9 @@ vocabularyRenderSelectedDay=function(){
   const renderWords=(title,words,type,emptyCopy)=>'<section class="vocabulary-calendar-word-group '+type+'"><div class="vocabulary-calendar-word-head"><div><span class="vocabulary-calendar-word-dot"></span><strong>'+title+'</strong></div><em>'+words.length+'</em></div>'+(words.length?'<div class="vocabulary-calendar-word-list">'+words.map(word=>'<button type="button" class="vocabulary-calendar-word '+type+'" data-calendar-word="'+word.id+'"><b>'+vocabularyEscape(word.word)+'</b><small>'+vocabularyEscape(word.meaning||"")+'</small><span>›</span></button>').join("")+'</div>':'<p class="vocabulary-calendar-word-empty">'+emptyCopy+'</p>')+'</section>';
   const html=[];
   groups.forEach(group=>{
-    const setWords=vocabularySetWords(group.set);const sessionIndex=group.set.plan.sessions.findIndex(item=>item.date===vocabularyDateKey(vocabularySelectedDate));const offset=group.set.plan.sessions.slice(0,Math.max(0,sessionIndex)).reduce((sum,item)=>sum+Number(item.count||0),0);
-    const fresh=setWords.slice(offset,offset+Number(group.newWords||0)).filter(word=>vocabularyFlashcardMemory(word).reviewCount===0&&!dueIds.has(word.id));
-    const review=setWords.filter(word=>dueIds.has(word.id));
-    total+=fresh.length?Math.max(5,fresh.length):0;total+=review.length?Math.max(4,Math.ceil(review.length*.7)):0;
-    html.push('<section class="vocabulary-agenda-group"><header><i style="background:'+(vocabularyPastels[group.set.color]||vocabularyPastels.strawberry)+'"></i><b>'+vocabularyEscape(group.set.name)+'</b></header>'+renderWords("New words",fresh,"new","No new words in this session.")+renderWords("Due for review",review,"review","No words are due today.")+'</section>');
+    const carryover=group.carryoverWords||[];const fresh=group.freshWords||[];const review=group.reviewWords||[];
+    total+=carryover.length?Math.max(5,carryover.length):0;total+=fresh.length?Math.max(5,fresh.length):0;total+=review.length?Math.max(4,Math.ceil(review.length*.7)):0;
+    html.push('<section class="vocabulary-agenda-group"><header><i style="background:'+(vocabularyPastels[group.set.color]||vocabularyPastels.strawberry)+'"></i><b>'+vocabularyEscape(group.set.name)+'</b></header>'+renderWords("Carry-over",carryover,"carryover","No unfinished words from earlier sessions.")+renderWords("New words",fresh,"new","No new words in this session.")+renderWords("Due for review",review,"review","No words are due today.")+'</section>');
   });
   vocabularyElement("#vocabularyTotalTime").textContent=total+" phút";
   list.innerHTML=html.length?html.join(""):'<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>No review scheduled for this day.</strong><span>Add words to a Word Set or create a plan to see them here.</span></div></div>';
