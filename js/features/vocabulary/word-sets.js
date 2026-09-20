@@ -3,6 +3,8 @@ let vocabularyOpenSetId="";
 let vocabularyPlanSetId="";
 let vocabularyContextSetId="";
 let vocabularyEditingSetId="";
+let vocabularyCreatingKind="set";
+let vocabularyCreatingParentId=null;
 let vocabularySelectedSetIds=new Set();
 let vocabularySelectedWordIds=new Set();
 let vocabularyContextWordId="";
@@ -18,6 +20,9 @@ vocabularyLoadPlan=function(){vocabularyPlan=null};
 vocabularySavePlan=function(){};
 
 function vocabularyGetSet(id){return vocabularySets.find(set=>set.id===id)}
+function vocabularySetChildren(parentId=null){return vocabularySets.filter(set=>(set.parentId??null)===(parentId??null)).sort((a,b)=>Number(a.order??0)-Number(b.order??0)||Number(a.createdAt??0)-Number(b.createdAt??0))}
+function vocabularySetDescendantIds(id){const found=new Set();const stack=[id];while(stack.length){const current=stack.pop();vocabularySets.filter(set=>set.parentId===current).forEach(child=>{if(!found.has(child.id)){found.add(child.id);stack.push(child.id)}})}return found}
+function vocabularyCanMoveSet(id,targetParentId){if(!targetParentId)return true;if(id===targetParentId)return false;return !vocabularySetDescendantIds(id).has(targetParentId)}
 function vocabularySetWords(set){const ids=new Set(set?.wordIds||[]);return vocabularyWords.filter(word=>ids.has(word.id))}
 function vocabularyActivePlans(){return vocabularySets.filter(set=>set.plan?.sessions?.length&&set.plan.status!=="paused")}
 
