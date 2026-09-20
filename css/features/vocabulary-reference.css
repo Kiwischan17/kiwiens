@@ -3330,12 +3330,31 @@ body.vocabulary-word-lassoing *{
   border-color:#df5f82;
   background:#df5f82;
 }
-#vocabularyBankLassoGlobal{
-  position:fixed!important;
-  z-index:9999!important;
+
+
+/* V8.4 — reliable Word Bank drag-selection overlay */
+.vocabulary-bank-lasso-global{
+  position:fixed;
+  z-index:12000;
   display:none;
   pointer-events:none;
-  border:1px solid rgba(222,82,119,.58);
-  background:rgba(239,132,160,.12);
+  border:1.5px solid rgba(222,82,119,.72);
   border-radius:8px;
+  background:rgba(239,132,160,.16);
+  box-shadow:0 0 0 1px rgba(255,255,255,.65) inset;
+}
+body.vocabulary-bank-lassoing{
+  user-select:none;
+  cursor:crosshair;
+}
+#vocabularyWordList{
+  position:relative;
+  cursor:crosshair;
+}
+#vocabularyWordList .vocabulary-word-card,
+#vocabularyWordList .vocabulary-word-card *{
+  user-select:none;
+}
+#vocabularyWordList .vocabulary-word-card button{
+  cursor:pointer;
 }
