@@ -217,9 +217,12 @@ function vocabularyOpenFlashcardSetup(type="word-bank",id=null){
   vocabularyFlashcardSource={type,id:selected.id,label:selected.label};vocabularyFlashcardFocus="all";vocabularyFlashcardMode="mixed";vocabularyFlashcardSize=10;vocabularyFlashcardShow("setup");vocabularyRenderFlashcardSetup()
 }
 function vocabularyRenderFlashcardSetup(){
-  const options=vocabularyFlashcardSourceOptions(vocabularyFlashcardSource.type);const select=vocabularyElement("#vocabularyFlashcardSourceSelect");
-  if(select){select.innerHTML=options.length?options.map(option=>'<option value="'+vocabularyEscape(option.id)+'">'+vocabularyEscape(option.label)+'</option>').join(""):'<option value="">No words available</option>';if(options.some(option=>option.id===vocabularyFlashcardSource.id))select.value=vocabularyFlashcardSource.id}
+  const options=vocabularyFlashcardSourceOptions(vocabularyFlashcardSource.type);
   const selected=options.find(option=>option.id===vocabularyFlashcardSource.id)||options[0];if(selected){vocabularyFlashcardSource.id=selected.id;vocabularyFlashcardSource.label=selected.label}
+  const optionHost=vocabularyElement("#vocabularyFlashcardSourceOptions");
+  if(optionHost){
+    optionHost.innerHTML=options.length?options.map(option=>'<button type="button" role="option" aria-selected="'+(option.id===vocabularyFlashcardSource.id?"true":"false")+'" data-fc-source-option="'+vocabularyEscape(option.id)+'"><span><b>'+vocabularyEscape(option.label)+'</b><small>'+Number(option.count||0)+' words</small></span><i>'+(option.id===vocabularyFlashcardSource.id?'✓':'')+'</i></button>').join(""):'<div class="vocabulary-fc-source-options-empty">No words available</div>';
+  }
   const name=vocabularyElement("#vocabularyFlashcardSourceName");const count=vocabularyElement("#vocabularyFlashcardSourceCount");const sourceIcon=vocabularyElement("#vocabularyFlashcardSourceIcon");
   if(name)name.textContent=selected?.label||"No source";if(count)count.textContent=(selected?.count||0)+" words";if(sourceIcon)sourceIcon.innerHTML=vocabularyFlashcardIcon(vocabularyFlashcardSource.type==="word-set"?"folder":vocabularyFlashcardSource.type==="topic"?"leaf":"cards");
   const words=vocabularyFlashcardSourceWords();const counts={all:words.length,due:words.filter(vocabularyFlashcardIsDue).length,new:words.filter(word=>vocabularyFlashcardMemory(word).reviewCount===0).length,difficult:words.filter(word=>["hard","again"].includes(vocabularyFlashcardMemory(word).difficulty)).length};
@@ -522,6 +525,19 @@ function initVocabulary(){
     const editButton=event.target.closest("[data-vocabulary-edit]");if(editButton){vocabularyEditWord(editButton.dataset.vocabularyEdit);return}
     const deleteButton=event.target.closest("[data-vocabulary-delete]");if(deleteButton){vocabularyRemoveWord(deleteButton.dataset.vocabularyDelete);return}
     const speakButton=event.target.closest("[data-vocabulary-speak]");if(speakButton){vocabularySpeak(speakButton.dataset.vocabularySpeak);return}
+    const fcSourceOption=event.target.closest("[data-fc-source-option]");if(fcSourceOption){
+      vocabularyFlashcardSource.id=fcSourceOption.dataset.fcSourceOption;
+      const option=vocabularyFlashcardSourceOptions(vocabularyFlashcardSource.type).find(item=>item.id===vocabularyFlashcardSource.id);
+      if(option)vocabularyFlashcardSource.label=option.label;
+      vocabularyFlashcardFocus="all";
+      const trigger=vocabularyElement("#vocabularyFlashcardSourceTrigger"),panel=vocabularyElement("#vocabularyFlashcardSourceOptions"),card=vocabularyElement("#vocabularyFlashcardSourceCard");
+      trigger?.setAttribute("aria-expanded","false");panel?.classList.add("hidden");card?.classList.remove("open");
+      vocabularyRenderFlashcardSetup();return
+    }
+    if(!event.target.closest("#vocabularyFlashcardSourceCard")){
+      const trigger=vocabularyElement("#vocabularyFlashcardSourceTrigger"),panel=vocabularyElement("#vocabularyFlashcardSourceOptions"),card=vocabularyElement("#vocabularyFlashcardSourceCard");
+      trigger?.setAttribute("aria-expanded","false");panel?.classList.add("hidden");card?.classList.remove("open");
+    }
     const fcSource=event.target.closest("[data-fc-source]");if(fcSource){vocabularyOpenFlashcardSetup(fcSource.dataset.fcSource);return}
     if(event.target.closest("[data-fc-start-today]")){vocabularyStartTodayReview();return}
     if(event.target.closest("[data-fc-home]")){vocabularyRenderFlashcardsHome();return}
@@ -544,7 +560,13 @@ function initVocabulary(){
     const cardAction=event.target.closest("[data-vocabulary-card-action]");if(!cardAction)return;const action=cardAction.dataset.vocabularyCardAction;if(action==="previous")vocabularyMoveCard(-1);if(action==="next")vocabularyMoveCard(1);if(action==="shuffle")vocabularyPrepareCards(true);if(action==="speak"){const item=vocabularyCurrentWord();if(item)vocabularySpeak(item.word)}
   });
   document.addEventListener("submit",event=>{const form=event.target.closest("[data-fc-answer-form]");if(!form)return;event.preventDefault();vocabularyCheckFlashcardAnswer(form)});
-  vocabularyElement("#vocabularyFlashcardSourceSelect")?.addEventListener("change",event=>{vocabularyFlashcardSource.id=event.target.value;const option=vocabularyFlashcardSourceOptions(vocabularyFlashcardSource.type).find(item=>item.id===event.target.value);if(option)vocabularyFlashcardSource.label=option.label;vocabularyFlashcardFocus="all";vocabularyRenderFlashcardSetup()});
+  vocabularyElement("#vocabularyFlashcardSourceTrigger")?.addEventListener("click",()=>{
+    const trigger=vocabularyElement("#vocabularyFlashcardSourceTrigger"),panel=vocabularyElement("#vocabularyFlashcardSourceOptions"),card=vocabularyElement("#vocabularyFlashcardSourceCard");
+    const open=trigger?.getAttribute("aria-expanded")==="true";
+    trigger?.setAttribute("aria-expanded",String(!open));
+    panel?.classList.toggle("hidden",open);
+    card?.classList.toggle("open",!open);
+  });
   document.addEventListener("keydown",event=>{if(event.key==="Escape"){vocabularyClosePlan();if(vocabularyElement("#vocabularyFlashcardsSession")&&!vocabularyElement("#vocabularyFlashcardsSession").classList.contains("hidden"))vocabularyRenderFlashcardsHome()}});
   vocabularyRenderCalendar();vocabularyRefresh().catch(error=>{console.error("Could not load vocabulary:",error);vocabularyShowMessage("Không thể tải dữ liệu Vocabulary Lab.")});
 }
