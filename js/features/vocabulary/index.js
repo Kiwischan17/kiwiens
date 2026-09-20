@@ -12,6 +12,7 @@ let vocabularyFlashcardResults={again:0,hard:0,good:0,easy:0};
 let vocabularyFlashcardSessionStartedAt=0;
 let vocabularyFlashcardDifficultIds=[];
 let vocabularyFlashcardAnswered=false;
+let vocabularySelectedBankWordIds=new Set();
 let vocabularyFlashcardRecorder=null;
 let vocabularyFlashcardRecorderStream=null;
 let vocabularyFlashcardRecorderChunks=[];
@@ -71,7 +72,8 @@ function vocabularyRenderWordBank(){
   const list=vocabularyElement("#vocabularyWordList");if(!list)return;
   const words=vocabularyFilteredWords();
   if(!words.length){list.innerHTML=`<div class="vocabulary-empty"><span aria-hidden="true">Aa</span><strong>${vocabularyWords.length?"Không tìm thấy từ phù hợp":"Word Bank chưa có từ nào"}</strong><p>${vocabularyWords.length?"Hãy thử một từ khóa khác hoặc thay đổi bộ lọc chủ đề.":"Thêm từ đầu tiên để bắt đầu xây dựng bộ flashcards và lịch ôn tập."}</p></div>`;return}
-  list.innerHTML=words.map(item=>`<article class="vocabulary-word-card"><div class="vocabulary-word-main"><div class="vocabulary-word-heading"><h3>${vocabularyEscape(item.word)}</h3>${item.topic?`<span>${vocabularyEscape(item.topic)}</span>`:""}</div><p class="vocabulary-meaning">${vocabularyEscape(item.meaning)}</p>${item.example?`<p class="vocabulary-example">“${vocabularyEscape(item.example)}”</p>`:""}</div><div class="vocabulary-word-actions"><button class="vocabulary-icon-button" type="button" data-vocabulary-speak="${vocabularyEscape(item.word)}" aria-label="Nghe phát âm ${vocabularyEscape(item.word)}">▶</button><button class="vocabulary-text-button" type="button" data-vocabulary-edit="${item.id}">Sửa</button><button class="vocabulary-text-button danger" type="button" data-vocabulary-delete="${item.id}">Xóa</button></div></article>`).join("");
+  list.innerHTML=words.map(item=>`<article class="vocabulary-word-card ${vocabularySelectedBankWordIds.has(item.id)?"selected":""}" data-bank-word-id="${item.id}"><span class="vocabulary-bank-select-mark" aria-hidden="true">${vocabularySelectedBankWordIds.has(item.id)?"✓":""}</span><div class="vocabulary-word-main"><div class="vocabulary-word-heading"><h3>${vocabularyEscape(item.word)}</h3>${item.topic?`<span>${vocabularyEscape(item.topic)}</span>`:""}</div><p class="vocabulary-meaning">${vocabularyEscape(item.meaning)}</p>${item.example?`<p class="vocabulary-example">“${vocabularyEscape(item.example)}”</p>`:""}</div><div class="vocabulary-word-actions"><button class="vocabulary-icon-button" type="button" data-vocabulary-speak="${vocabularyEscape(item.word)}" aria-label="Nghe phát âm ${vocabularyEscape(item.word)}">▶</button><button class="vocabulary-text-button" type="button" data-vocabulary-edit="${item.id}">Sửa</button><button class="vocabulary-text-button danger" type="button" data-vocabulary-delete="${item.id}">Xóa</button></div></article>`).join("");
+  if(typeof vocabularyUpdateBankBatchBar==="function")vocabularyUpdateBankBatchBar();
 }
 
 function vocabularyResetForm(){vocabularyElement("#vocabularyForm")?.reset();vocabularyEditingId="";const submit=vocabularyElement("#vocabularySubmit");if(submit)submit.textContent="Thêm vào Word Bank";vocabularyElement("#vocabularyCancelEdit")?.classList.add("hidden")}
@@ -100,6 +102,7 @@ function vocabularyFocusView(view){
 }
 
 function vocabularySwitchView(view){
+  if(view!=="word-bank"&&vocabularySelectedBankWordIds?.size){vocabularySelectedBankWordIds.clear()}
   const labels={calendar:"Calendar","word-bank":"Word Bank","word-sets":"Word Sets",flashcards:"Flashcards",practice:"Practice",progress:"Progress"};
   document.querySelectorAll("[data-vocabulary-panel]").forEach(panel=>panel.classList.toggle("active",panel.dataset.vocabularyPanel===view));
   document.querySelectorAll(".vocabulary-nav-item").forEach(button=>{const active=button.dataset.vocabularyView===view;button.classList.toggle("active",active);button.setAttribute("aria-current",active?"page":"false")});
