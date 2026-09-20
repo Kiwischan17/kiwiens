@@ -839,3 +839,64 @@ details > summary > .kiwi-chevron{
 .vocabulary-plan-history-dropdown[open] summary > i.kiwi-chevron{
   transform:rotate(180deg);
 }
+
+
+/* Global KIWI close-button system — matches the New Word reference */
+button.kiwi-close-button,
+.kiwi-close-button{
+  display:grid!important;
+  place-items:center!important;
+  width:28px!important;
+  height:28px!important;
+  min-width:28px!important;
+  min-height:28px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#7f90a8!important;
+  box-shadow:none!important;
+  font-family:Arial,sans-serif!important;
+  font-size:17px!important;
+  font-weight:400!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  text-indent:0!important;
+  cursor:pointer!important;
+  opacity:.92;
+  transform:none!important;
+  transition:
+    color .16s ease,
+    background .16s ease,
+    opacity .16s ease!important;
+}
+
+button.kiwi-close-button:hover,
+.kiwi-close-button:hover{
+  background:rgba(126,145,169,.08)!important;
+  color:#526983!important;
+  opacity:1;
+  transform:none!important;
+  box-shadow:none!important;
+}
+
+button.kiwi-close-button:active,
+.kiwi-close-button:active{
+  background:rgba(126,145,169,.13)!important;
+  transform:scale(.94)!important;
+}
+
+button.kiwi-close-button:focus-visible,
+.kiwi-close-button:focus-visible{
+  outline:2px solid rgba(126,145,169,.22)!important;
+  outline-offset:2px!important;
+  box-shadow:none!important;
+}
+
+/* Kill legacy circle/SVG close treatments once the global close style is applied. */
+.kiwi-close-button svg,
+.kiwi-close-button::before,
+.kiwi-close-button::after{
+  display:none!important;
+  content:none!important;
+}
