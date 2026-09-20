@@ -109,7 +109,7 @@ function vocabularyRenderSetDetail(id){
   const set=vocabularyGetSet(id);if(!set){vocabularyCloseSet();return}
   vocabularyElement("#vocabularySetDetailName").textContent=set.name;vocabularyElement("#vocabularySetDetailMeta").textContent=`${(set.wordIds||[]).length} từ · ${set.plan?.sessions?.length?"Đã thiết lập kế hoạch":"Chưa có kế hoạch học"}`;vocabularyElement("#vocabularySetDetailMark").style.background=vocabularyPastels[set.color]||vocabularyPastels.strawberry;
   const grid=vocabularyElement("#vocabularySetWordGrid");const words=vocabularySetWords(set);
-  if(!words.length){grid.innerHTML='<div class="vocabulary-set-empty vocabulary-set-empty-simple"><h2>Word Set này đang trống</h2><p>Nhấn + để thêm từ đầu tiên.</p></div><div class="vocabulary-lasso vocabulary-word-lasso" id="vocabularyWordLasso"></div>'}else{grid.innerHTML=words.map(word=>`<article class="vocabulary-set-word ${vocabularySelectedWordIds.has(word.id)?"selected":""}" data-word-id="${word.id}" draggable="true"><span>${vocabularyEscape(word.word)}</span><strong>${vocabularyEscape(word.meaning)}</strong>${word.example?`<p>${vocabularyEscape(word.example)}</p>`:""}</article>`).join("")+'<div class="vocabulary-lasso vocabulary-word-lasso" id="vocabularyWordLasso"></div>'}
+  if(!words.length){grid.innerHTML='<div class="vocabulary-set-empty vocabulary-set-empty-simple"><h2>Word Set này đang trống</h2><p>Nhấn + để thêm từ đầu tiên.</p></div><div class="vocabulary-lasso vocabulary-word-lasso" id="vocabularyWordLasso"></div>'}else{grid.innerHTML=words.map(word=>`<article class="vocabulary-set-word ${vocabularySelectedWordIds.has(word.id)?"selected":""}" data-word-id="${word.id}"><span>${vocabularyEscape(word.word)}</span><strong>${vocabularyEscape(word.meaning)}</strong>${word.example?`<p>${vocabularyEscape(word.example)}</p>`:""}</article>`).join("")+'<div class="vocabulary-lasso vocabulary-word-lasso" id="vocabularyWordLasso"></div>'}
   vocabularyRenderMoveTargets();
 }
 
@@ -215,6 +215,7 @@ function vocabularyHandleContextAction(action){
 
 function vocabularyBindSetEvents(){
   const wordGrid=vocabularyElement("#vocabularySetWordGrid");
+  wordGrid?.addEventListener("dragstart",event=>event.preventDefault(),true);
   wordGrid?.addEventListener("contextmenu",event=>{
     const word=event.target.closest("[data-word-id]");if(!word)return;
     event.preventDefault();event.stopPropagation();
