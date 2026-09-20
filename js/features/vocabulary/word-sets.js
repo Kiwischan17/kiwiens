@@ -186,7 +186,7 @@ function vocabularyRenderSetContextTargets(){
   const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[vocabularyContextSetId];
   const invalid=new Set(ids);ids.forEach(id=>vocabularySetDescendantIds(id).forEach(child=>invalid.add(child)));
   const options=vocabularySets.filter(set=>!invalid.has(set.id));
-  box.innerHTML='<button type="button" data-set-move-target="">Ra ngoài cùng</button>'+options.map(set=>'<button type="button" data-set-move-target="'+set.id+'">'+vocabularyEscape(set.name)+'</button>').join("");
+  box.innerHTML='<button type="button" data-set-move-target="">Word Sets</button>'+options.map(set=>'<button type="button" data-set-move-target="'+set.id+'">'+vocabularyEscape(set.name)+'</button>').join("");
 }
 
 function vocabularyOpenWordContextMenu(id,x,y,preserveSelection=false){
