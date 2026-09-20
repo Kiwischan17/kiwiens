@@ -3433,25 +3433,47 @@ body.vocabulary-bank-lassoing{
 }
 
 
-/* V8.7 — true 3D Flip flashcard animation */
+
+
+/* V8.8 — Quizlet-like whole-card flip */
 .vocabulary-fc-flip-card{
   position:relative!important;
   padding:0!important;
-  perspective:1200px!important;
-  transform-style:preserve-3d!important;
-  cursor:pointer;
   background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  perspective:1400px!important;
   overflow:visible!important;
+  cursor:pointer;
+}
+
+.vocabulary-fc-flip-card::before{
+  display:none!important;
+  content:none!important;
 }
 
 .vocabulary-fc-flip-card .vocabulary-flashcard-side{
-  position:absolute;
-  inset:0;
+  position:absolute!important;
+  inset:0!important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+  border:1px solid #eaded8;
+  border-radius:22px;
+  background:#fff;
+  box-shadow:
+    0 16px 36px rgba(36,47,65,.08),
+    0 3px 9px rgba(36,47,65,.035);
   transform-style:preserve-3d;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
-  will-change:transform;
-  transition:transform .62s cubic-bezier(.2,.7,.2,1),box-shadow .62s ease;
+  transform-origin:center center;
+  will-change:transform,box-shadow;
+  transition:
+    transform .48s cubic-bezier(.2,.65,.2,1),
+    box-shadow .48s ease;
 }
 
 .vocabulary-fc-flip-card .front{
@@ -3462,6 +3484,7 @@ body.vocabulary-bank-lassoing{
 .vocabulary-fc-flip-card .back{
   transform:rotateY(180deg);
   z-index:1;
+  background:linear-gradient(145deg,#fffafb,#fffdf9);
 }
 
 .vocabulary-fc-flip-card.flipped .front{
@@ -3474,8 +3497,25 @@ body.vocabulary-bank-lassoing{
   z-index:2;
 }
 
-.vocabulary-fc-flip-card:active .vocabulary-flashcard-side{
-  box-shadow:0 14px 34px rgba(37,48,68,.09);
+/* tiny physical lift like Quizlet */
+.vocabulary-fc-flip-card:not(.flipped):hover .front,
+.vocabulary-fc-flip-card.flipped:hover .back{
+  transform:translateY(-2px) scale(1.006) rotateY(0deg);
+  box-shadow:
+    0 22px 44px rgba(36,47,65,.11),
+    0 5px 12px rgba(36,47,65,.04);
+}
+
+.vocabulary-fc-flip-card.is-flipping .front,
+.vocabulary-fc-flip-card.is-flipping .back{
+  box-shadow:
+    0 24px 52px rgba(36,47,65,.14),
+    0 8px 18px rgba(36,47,65,.05);
+}
+
+/* preserve direction while hovered after flip */
+.vocabulary-fc-flip-card.flipped:hover .front{
+  transform:rotateY(-180deg);
 }
 
 @media(prefers-reduced-motion:reduce){
