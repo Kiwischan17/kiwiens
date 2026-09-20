@@ -2773,3 +2773,17 @@ body.vocabulary-word-lassoing *{
 @media(max-width:440px){
   .vocabulary-child-folder-grid{grid-template-columns:1fr}
 }
+
+
+/* V6.1 — drag nested Word Sets back out through breadcrumb/back */
+.vocabulary-set-breadcrumb button.vocabulary-drop-parent-active,
+#closeVocabularySetDetail.vocabulary-drop-parent-active{
+  border-radius:9px!important;
+  background:rgba(217,95,121,.11)!important;
+  color:#b8445e!important;
+  box-shadow:0 0 0 2px rgba(217,95,121,.12);
+}
+
+.vocabulary-set-breadcrumb button{
+  transition:background-color .14s ease,color .14s ease,box-shadow .14s ease;
+}
