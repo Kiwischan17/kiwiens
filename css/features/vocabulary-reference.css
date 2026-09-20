@@ -3119,3 +3119,53 @@ body.vocabulary-word-lassoing *{
 @media(max-width:1060px){
   .vocabulary-plan-brand-lockup{display:none!important}
 }
+
+
+/* V8 — Flashcard Speak recorder: replay, delete, retake */
+.vocabulary-fc-mic.recording{
+  animation:vocabularySpeakPulse 1.05s ease-in-out infinite;
+  background:linear-gradient(145deg,#ed668d,#c93665);
+  box-shadow:0 0 0 10px rgba(237,102,141,.12),0 14px 30px rgba(201,54,101,.25);
+}
+@keyframes vocabularySpeakPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.055)}
+}
+
+.vocabulary-fc-recording{
+  max-width:470px;
+  margin:18px auto 0;
+  padding:14px 15px;
+  border:1px solid #eadfd9;
+  border-radius:16px;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 8px 22px rgba(50,43,47,.045);
+}
+.vocabulary-fc-recording.hidden{display:none!important}
+.vocabulary-fc-recording audio{
+  display:block;
+  width:100%;
+  height:38px;
+}
+.vocabulary-fc-recording-actions{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  margin-top:11px;
+}
+.vocabulary-fc-recording-actions button{
+  min-height:36px;
+  padding:0 13px;
+  border:1px solid #eaded8;
+  border-radius:11px;
+  background:#fff;
+  color:#5d7192;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.vocabulary-fc-recording-actions button[data-fc-record-delete]{
+  color:#c34e69;
+  border-color:#f0d0d7;
+  background:#fff8fa;
+}
