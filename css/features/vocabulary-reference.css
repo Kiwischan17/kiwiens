@@ -3183,3 +3183,31 @@ body.vocabulary-word-lassoing *{
   font-weight:600!important;
   letter-spacing:.01em;
 }
+
+
+/* V7.2 — clean Study Plan logo corners */
+.vocabulary-plan-logo-mark{
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#ef8ea0,#df6f83)!important;
+  box-shadow:0 9px 20px rgba(223,110,130,.18)!important;
+  filter:none!important;
+  transform:none!important;
+}
+
+.vocabulary-plan-logo-mark::before{
+  display:none!important;
+  content:none!important;
+}
+
+.vocabulary-plan-logo-mark::after{
+  inset:6px!important;
+  border:1px solid rgba(255,255,255,.34)!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+}
+
+.vocabulary-plan-brand::before{
+  background:radial-gradient(circle,rgba(248,218,226,.42),rgba(248,218,226,0) 70%)!important;
+}
