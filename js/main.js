@@ -430,3 +430,77 @@ showScreen(
   window.location.hash.slice(1) || "home",
   false
 );
+
+
+/* Global KIWI dropdown chevrons ------------------------------------------ */
+function kiwiMakeChevron() {
+  const icon=document.createElement("span");
+  icon.className="kiwi-chevron";
+  icon.setAttribute("aria-hidden","true");
+  return icon;
+}
+
+function kiwiUpgradeDropdownChevrons(root=document) {
+  const scope=root?.querySelectorAll ? root : document;
+
+  scope.querySelectorAll("select").forEach(select=>{
+    if(select.closest(".kiwi-select-shell"))return;
+    const shell=document.createElement("span");
+    shell.className="kiwi-select-shell";
+    select.parentNode.insertBefore(shell,select);
+    shell.appendChild(select);
+    select.classList.add("kiwi-native-select");
+    shell.appendChild(kiwiMakeChevron());
+    select.addEventListener("focus",()=>shell.classList.add("is-open"));
+    select.addEventListener("blur",()=>shell.classList.remove("is-open"));
+    select.addEventListener("change",()=>shell.classList.remove("is-open"));
+  });
+
+  scope.querySelectorAll("details > summary").forEach(summary=>{
+    const oldIcon=[...summary.children].find(node=>
+      node.matches?.("i,.chevron,.caret,.arrow") &&
+      /^[⌄▼▾∨vV]?\s*$/.test((node.textContent||"").trim())
+    );
+    if(oldIcon){
+      oldIcon.textContent="";
+      oldIcon.classList.add("kiwi-chevron");
+      oldIcon.setAttribute("aria-hidden","true");
+      return;
+    }
+    if(!summary.querySelector(":scope > .kiwi-chevron"))summary.appendChild(kiwiMakeChevron());
+  });
+
+  scope.querySelectorAll(".recorder-arrow").forEach(icon=>{
+    icon.classList.add("kiwi-chevron");
+    icon.setAttribute("aria-hidden","true");
+  });
+
+  scope.querySelectorAll("[data-kiwi-dropdown],[data-dropdown-trigger],.dropdown-trigger,.select-trigger").forEach(trigger=>{
+    if(!trigger.querySelector(".kiwi-chevron"))trigger.appendChild(kiwiMakeChevron());
+  });
+
+  scope.querySelectorAll("button,span,i").forEach(node=>{
+    if(node.classList.contains("kiwi-chevron"))return;
+    const text=(node.textContent||"").trim();
+    if(!["⌄","▼","▾","∨"].includes(text))return;
+    if(node.children.length)return;
+    node.textContent="";
+    node.classList.add("kiwi-chevron");
+    node.setAttribute("aria-hidden","true");
+  });
+}
+
+kiwiUpgradeDropdownChevrons();
+
+const kiwiChevronObserver=new MutationObserver(records=>{
+  for(const record of records){
+    record.addedNodes.forEach(node=>{
+      if(node.nodeType!==1)return;
+      kiwiUpgradeDropdownChevrons(node);
+      if(node.matches?.("select,details,summary,.recorder-arrow,[data-kiwi-dropdown],[data-dropdown-trigger],.dropdown-trigger,.select-trigger")){
+        kiwiUpgradeDropdownChevrons(node.parentElement||document);
+      }
+    });
+  }
+});
+kiwiChevronObserver.observe(document.body,{childList:true,subtree:true});
