@@ -2830,3 +2830,21 @@ body.vocabulary-word-lassoing *{
   color:#b8445e;
   box-shadow:0 0 0 2px rgba(217,95,121,.08);
 }
+
+
+/* V6.3 — simple folder SVG for New Word Set */
+.vocabulary-simple-folder-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+  color:#d45d77;
+}
+
+.vocabulary-simple-folder-icon svg{
+  display:block;
+  width:18px;
+  height:18px;
+}
