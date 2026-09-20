@@ -3706,3 +3706,21 @@ body.vocabulary-bank-lassoing{
   display:none!important;
   content:none!important;
 }
+
+
+/* V9.3 — align Choose words to the far right of Word Bank source card */
+.vocabulary-fc-source-static-row{
+  display:flex!important;
+  align-items:center!important;
+  gap:13px!important;
+  width:100%!important;
+}
+.vocabulary-fc-source-static-row .vocabulary-fc-source-copy{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.vocabulary-fc-source-static-row .vocabulary-fc-choose-words{
+  margin-left:auto!important;
+  flex:0 0 auto!important;
+  justify-self:auto!important;
+}
