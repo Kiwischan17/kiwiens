@@ -178,7 +178,14 @@ function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+vocabularySelectedSetIds.size+" Word Sets":"Xóa Word Set";
   vocabularyPositionContextMenu(vocabularyElement("#vocabularySetContextMenu"),x,y)
 }
-function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden")}
+function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden");vocabularyElement("#vocabularySetContextTargets")?.classList.add("hidden")}
+function vocabularyRenderSetContextTargets(){
+  const box=vocabularyElement("#vocabularySetContextTargets");if(!box)return;
+  const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[vocabularyContextSetId];
+  const invalid=new Set(ids);ids.forEach(id=>vocabularySetDescendantIds(id).forEach(child=>invalid.add(child)));
+  const options=vocabularySets.filter(set=>set.kind==="folder"&&!invalid.has(set.id));
+  box.innerHTML='<button type="button" data-set-move-target="">Ra ngoài cùng</button>'+options.map(set=>'<button type="button" data-set-move-target="'+set.id+'">'+vocabularyEscape(set.name)+'</button>').join("");
+}
 
 function vocabularyOpenWordContextMenu(id,x,y,preserveSelection=false){
   vocabularyContextWordId=id;
@@ -245,14 +252,22 @@ vocabularyUpdatePlanSummary=function(){if(!vocabularyPlanSetId)return;const valu
 vocabularySubmitPlan=async function(event){event.preventDefault();const set=vocabularyGetSet(vocabularyPlanSetId);if(!set)return;const values=vocabularyPlanValues();if(!values.weekdays.length){vocabularyUpdatePlanSummary();return}set.plan={mode:vocabularyPlanMode,pace:values.pace,weekdays:values.weekdays,sessions:vocabularyBuildSessions(values),learned:set.plan?.learned||0,status:"active",createdAt:Date.now()};set.updatedAt=Date.now();await saveVocabularySet(set);vocabularyClosePlan();await vocabularyRefresh()};
 
 function vocabularyHandleContextAction(action){
-  const id=vocabularyContextSetId;const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[id];vocabularyCloseContextMenu();
+  const id=vocabularyContextSetId;const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[id];
+  if(action==="move"){vocabularyRenderSetContextTargets();vocabularyElement("#vocabularySetContextTargets")?.classList.toggle("hidden");return}
+  vocabularyCloseContextMenu();
   if(action==="open")vocabularyOpenSet(id);
   if(action==="review"){vocabularySwitchView("flashcards");vocabularyOpenFlashcardSetup("word-set",id)}
   if(action==="plan")vocabularyOpenPlanForSet(id);
   if(action==="rename")vocabularyOpenSetModal(id);
-  if(action==="color")vocabularyCycleSetColor(ids);
-  if(action==="delete")vocabularyDeleteSets(ids)
-  if(action==="clear"){vocabularySelectedSetIds.clear();vocabularyRenderFolders()}
+  if(action==="delete")vocabularyDeleteSets(ids);
+  if(action==="clear"){vocabularySelectedSetIds.clear();vocabularyRenderFolders();if(vocabularyOpenSetId)vocabularyRenderSetDetail(vocabularyOpenSetId)}
+}
+async function vocabularyMoveSets(ids,targetParentId){
+  const moving=ids.map(vocabularyGetSet).filter(Boolean);if(!moving.length)return;
+  if(moving.some(set=>!vocabularyCanMoveSet(set.id,targetParentId||null)))return;
+  const siblings=vocabularySetChildren(targetParentId||null).filter(set=>!ids.includes(set.id));let order=siblings.length;
+  moving.forEach(set=>{set.parentId=targetParentId||null;set.order=order++;set.updatedAt=Date.now()});
+  await Promise.all(moving.map(saveVocabularySet));vocabularySelectedSetIds.clear();vocabularyCloseContextMenu();await vocabularyRefresh()
 }
 
 function vocabularyBindSetEvents(){
