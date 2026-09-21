@@ -82,7 +82,6 @@
 }
 .vocabulary-nav-item.active::before {top:11px;bottom:11px;width:3px;background:#dc6680}
 .vocabulary-content {min-width:0;padding:0 36px 72px}
-.vocabulary-topbar {top:25px;right:34px}
 .vocabulary-set-picker span {font-size:9px;color:#748197}
 .vocabulary-set-picker select {
   min-height:39px;border:1px solid rgba(22,43,75,.09);border-radius:12px;
@@ -269,62 +268,23 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-week-track {height:7px;background:#eeece9}
 
 .vocabulary-calendar-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
 }
-
-.vocabulary-calendar-tag::before {
-  content: "";
-  display: block;
-  width: 6px;
-  height: 6px;
-  flex: 0 0 6px;
-  min-width: 6px;
-  min-height: 6px;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50%;
-  background: currentColor;
-  transform: none !important;
+.vocabulary-calendar-tag::before {display:none}
+.vocabulary-calendar-tag-dot {
+  display:block;
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  color:inherit;
 }
-
-/* Study */
-.vocabulary-calendar-tag.study {
-  background: #fde8ee !important;
-  color: #c95774 !important;
-}
-.vocabulary-calendar-tag.study::before {
-  background: #c95774 !important;
-}
-
-/* Carry */
-.vocabulary-calendar-tag.carry {
-  background: #fff1d9 !important;
-  color: #a86e19 !important;
-}
-.vocabulary-calendar-tag.carry::before {
-  background: #a86e19 !important;
-}
-
-/* Review */
-.vocabulary-calendar-tag.review {
-  background: #e7f0fb !important;
-  color: #53749a !important;
-}
-.vocabulary-calendar-tag.review::before {
-  background: #53749a !important;
-}
-
-/* Studied */
-.vocabulary-calendar-tag.studied {
-  background: #e7f3ea !important;
-  color: #4d7b5b !important;
-}
-.vocabulary-calendar-tag.studied::before {
-  background: #4d7b5b !important;
-}
+.vocabulary-calendar-tag-dot circle {fill:currentColor}
+.vocabulary-calendar-tag.study {background:#fde8ee;color:#c95774}
+.vocabulary-calendar-tag.carry {background:#fff1d9;color:#a86e19}
+.vocabulary-calendar-tag.review {background:#e7f0fb;color:#53749a}
+.vocabulary-calendar-tag.studied {background:#e7f3ea;color:#4d7b5b}
 
 /* Word Sets */
 #vocabularyWordSetsView .vocabulary-page-heading {
@@ -641,16 +601,11 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   .vocabulary-leaf {right:168px}
 }
 @media(max-width:1060px){
-  #screenVocabulary .vocabulary-topbar {margin-top:10px}
   .vocabulary-calendar-heading {grid-template-columns:1fr}
   .vocabulary-heading-note {width:100%;max-width:none}
   .vocabulary-week-overview {grid-template-columns:1fr}
 }
 @media(max-width:820px){
-  #screenVocabulary .vocabulary-topbar {
-    min-height:auto;
-    margin:14px 0 0;
-  }
   #screenVocabulary .vocabulary-set-picker {
     width:100%;
     grid-template-columns:1fr;
@@ -948,8 +903,6 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
     top:48px;
   }
 }
-
-
 
 
 /* V4.3 — restore original soft highlight + decorative circle only */
@@ -2289,8 +2242,6 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 }
 
 
-
-
 /* Lasso selection: one lightweight overlay shared by all Word Set selection flows. */
 #vocabularyFolderGrid{
   touch-action:pan-y;
@@ -3079,8 +3030,6 @@ body.vocabulary-word-lassoing *{
 }
 
 
-
-
 /* V7.8 — clean KIWI Study Plan brand mark */
 .vocabulary-plan-brand-lockup{
   display:flex!important;
@@ -3321,8 +3270,6 @@ body.vocabulary-word-lassoing *{
 .vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar{width:6px}
 .vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar-track{background:transparent}
 .vocabulary-day-card .vocabulary-session-list::-webkit-scrollbar-thumb{border-radius:999px;background:#e6a0b1}
-
-
 
 
 /* V8.5 — Word Bank global lasso, same interaction model as Word Sets */
@@ -3823,10 +3770,10 @@ body.vocabulary-bank-lassoing{
   border-bottom:1px solid rgba(220,208,202,.62);
 }
 .vocabulary-calendar-word-group>summary{
-  display:flex;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 30px 12px;
   align-items:center;
-  justify-content:space-between;
-  gap:12px;
+  column-gap:12px;
   min-height:48px;
   padding:12px 0;
   list-style:none;
@@ -3836,6 +3783,7 @@ body.vocabulary-bank-lassoing{
 .vocabulary-calendar-word-group>summary::-webkit-details-marker{display:none}
 .vocabulary-calendar-word-group>summary>div{
   display:flex;
+  min-width:0;
   align-items:center;
   gap:8px;
 }
@@ -3845,16 +3793,19 @@ body.vocabulary-bank-lassoing{
   font-weight:850;
 }
 .vocabulary-calendar-group-meta{
-  display:flex;
-  align-items:center;
-  gap:8px;
+  display:grid;
+  width:30px;
+  min-width:30px;
+  place-items:center;
+  justify-self:end;
 }
 .vocabulary-calendar-group-meta em{
   display:grid;
-  min-width:24px;
-  height:24px;
+  width:30px;
+  min-width:30px;
+  height:30px;
   place-items:center;
-  padding:0 7px;
+  padding:0;
   border-radius:999px;
   background:#fff;
   color:#718198;
@@ -3868,7 +3819,8 @@ body.vocabulary-bank-lassoing{
   width:10px;
   height:10px;
   flex:0 0 10px;
-  margin-left:2px;
+  margin:0;
+  justify-self:end;
   border-right:2px solid #e58aa0;
   border-bottom:2px solid #e58aa0;
   color:transparent;
@@ -3882,9 +3834,7 @@ body.vocabulary-bank-lassoing{
   content:none!important;
 }
 .vocabulary-calendar-word-group[open]>summary>.kiwi-chevron{transform:rotate(225deg)}
-.vocabulary-calendar-group-body{
-  padding:0 0 13px;
-}
+.vocabulary-calendar-group-body{padding:0}
 .vocabulary-calendar-word-list{
   max-height:156px;
   overflow-y:auto;
@@ -3898,12 +3848,12 @@ body.vocabulary-bank-lassoing{
 .vocabulary-calendar-word-list::-webkit-scrollbar-thumb{border-radius:999px;background:#e6a0b1}
 .vocabulary-calendar-group-action{
   display:flex;
+  width:min(calc(100% - 20px),360px);
+  min-height:42px;
+  margin:20px auto;
   align-items:center;
   justify-content:center;
   gap:8px;
-  width:100%;
-  min-height:38px;
-  margin-top:10px;
   border:0;
   border-radius:11px;
   background:linear-gradient(100deg,#e36d88,#d95778);
@@ -3927,40 +3877,15 @@ body.vocabulary-bank-lassoing{
 #vocabularyStartSession.hidden{display:none!important}
 
 
-/* V9.3 — four distinct calendar lifecycle tags */
-.vocabulary-calendar-tag.study{
-  background:#fde8ee!important;
-  color:#c95774!important;
-}
-.vocabulary-calendar-tag.carry{
-  background:#fff1d9!important;
-  color:#a86e19!important;
-}
-.vocabulary-calendar-tag.review{
-  background:#e7f0fb!important;
-  color:#53749a!important;
-}
-.vocabulary-calendar-tag.studied{
-  background:#e7f3ea!important;
-  color:#4d7b5b!important;
-}
-
-
-/* V9.4 — keep calendar legend + day review colors in sync */
-.vocabulary-calendar-legend i.study{background:#e98ba3!important}
-.vocabulary-calendar-legend i.carry{background:#e5ad55!important}
-.vocabulary-calendar-legend i.review{background:#6f94bd!important}
-.vocabulary-calendar-legend i.studied{background:#6fa17c!important}
-.vocabulary-calendar-word-group.review .vocabulary-calendar-word-dot{background:#6f94bd!important}
-.vocabulary-calendar-word.review{
-  border-color:#d8e4f1!important;
-  background:#fbfdff!important;
-}
-.vocabulary-calendar-word-group.studied .vocabulary-calendar-word-dot{background:#6fa17c!important}
-.vocabulary-calendar-word.studied{
-  border-color:#d5e7da!important;
-  background:#fbfdfb!important;
-}
+/* Calendar legend and Today Review lifecycle colors */
+.vocabulary-calendar-legend i.study{background:#e98ba3}
+.vocabulary-calendar-legend i.carry{background:#e5ad55}
+.vocabulary-calendar-legend i.review{background:#6f94bd}
+.vocabulary-calendar-legend i.studied{background:#6fa17c}
+.vocabulary-calendar-word-group.review .vocabulary-calendar-word-dot{background:#6f94bd}
+.vocabulary-calendar-word.review{border-color:#d8e4f1;background:#fbfdff}
+.vocabulary-calendar-word-group.studied .vocabulary-calendar-word-dot{background:#6fa17c}
+.vocabulary-calendar-word.studied{border-color:#d5e7da;background:#fbfdfb}
 
 
 /* V9.5 — rebalance Calendar header, controls, illustration and legend */
@@ -4045,92 +3970,6 @@ body.vocabulary-bank-lassoing{
     justify-content:flex-start;
   }
 }
-
-
-/* V9.6 — calendar tag dots stay perfectly circular */
-#vocabularyCalendarView .vocabulary-calendar-tag::before{
-  content:""!important;
-  display:block!important;
-  width:6px!important;
-  height:6px!important;
-  min-width:6px!important;
-  min-height:6px!important;
-  flex:0 0 6px!important;
-  aspect-ratio:1/1!important;
-  border:0!important;
-  border-radius:50%!important;
-  background:currentColor!important;
-  box-shadow:none!important;
-  transform:none!important;
-  box-sizing:border-box!important;
-}
-
-
-/* V9.7 — explicit calendar dots prevent pseudo-element distortion */
-#vocabularyCalendarView .vocabulary-calendar-tag::before{content:none!important;display:none!important}
-#vocabularyCalendarView .vocabulary-calendar-tag-dot{
-  display:block!important;
-  width:7px!important;
-  height:7px!important;
-  min-width:7px!important;
-  min-height:7px!important;
-  flex:0 0 7px!important;
-  padding:0!important;
-  margin:0!important;
-  overflow:visible!important;
-  color:inherit!important;
-}
-#vocabularyCalendarView .vocabulary-calendar-tag-dot circle{
-  fill:currentColor!important;
-}
-
-
-/* V9.8 — align Today’s Review counts and give action buttons breathing room */
-#vocabularyCalendarView .vocabulary-calendar-word-group>summary{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) 30px 12px!important;
-  align-items:center!important;
-  column-gap:12px!important;
-}
-#vocabularyCalendarView .vocabulary-calendar-word-group>summary>div{
-  min-width:0;
-}
-#vocabularyCalendarView .vocabulary-calendar-group-meta{
-  display:grid!important;
-  width:30px!important;
-  min-width:30px!important;
-  place-items:center!important;
-  justify-self:end!important;
-  margin:0!important;
-}
-#vocabularyCalendarView .vocabulary-calendar-group-meta em{
-  width:30px!important;
-  min-width:30px!important;
-  height:30px!important;
-  padding:0!important;
-  place-items:center!important;
-  box-sizing:border-box!important;
-}
-#vocabularyCalendarView .vocabulary-calendar-word-group>summary>.kiwi-chevron{
-  justify-self:end!important;
-  margin:0!important;
-}
-#vocabularyCalendarView .vocabulary-calendar-group-body{
-  padding:0!important;
-}
-#vocabularyCalendarView .vocabulary-calendar-group-action{
-  display:flex!important;
-  width:min(calc(100% - 20px),360px)!important;
-  min-height:42px!important;
-  margin:20px auto!important;
-  align-items:center!important;
-  justify-content:center!important;
-}
-
-
-
-
-
 
 
 /* Desktop has no utility strip; mobile keeps the navigation bar for the menu button. */
