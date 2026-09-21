@@ -4183,3 +4183,36 @@ body.vocabulary-bank-lassoing{
     transform:translateY(18px);
   }
 }
+
+
+/* V9.12 — one clean Calendar surface: only the outer card owns bottom corners */
+#screenVocabulary .vocabulary-calendar-card{
+  overflow:hidden!important;
+}
+#screenVocabulary .vocabulary-calendar-weekdays{
+  border-radius:13px 13px 0 0!important;
+}
+#screenVocabulary .vocabulary-calendar-grid{
+  border-radius:0!important;
+  overflow:hidden!important;
+}
+#screenVocabulary .vocabulary-calendar-footer{
+  margin:0!important;
+  border-radius:0!important;
+  background:#fffdfb!important;
+}
+
+/* Fit the primary Calendar composition into the opening viewport more naturally. */
+@media(min-width:1061px){
+  #screenVocabulary .vocabulary-calendar-heading{
+    padding-top:4px!important;
+    padding-bottom:16px!important;
+  }
+  #screenVocabulary .vocabulary-calendar-heading .vocabulary-heading-note{
+    transform:none!important;
+    align-self:center!important;
+  }
+  #screenVocabulary .vocabulary-calendar-layout{
+    align-items:start;
+  }
+}
