@@ -470,11 +470,6 @@ function kiwiUpgradeDropdownChevrons(root=document) {
     if(!summary.querySelector(":scope > .kiwi-chevron"))summary.appendChild(kiwiMakeChevron());
   });
 
-  scope.querySelectorAll(".recorder-arrow").forEach(icon=>{
-    icon.classList.add("kiwi-chevron");
-    icon.setAttribute("aria-hidden","true");
-  });
-
   scope.querySelectorAll("[data-kiwi-dropdown],[data-dropdown-trigger],.dropdown-trigger,.select-trigger").forEach(trigger=>{
     if(!trigger.querySelector(".kiwi-chevron"))trigger.appendChild(kiwiMakeChevron());
   });
@@ -529,7 +524,7 @@ const kiwiChevronObserver=new MutationObserver(records=>{
       if(node.nodeType!==1)return;
       kiwiUpgradeDropdownChevrons(node);
       kiwiUpgradeCloseButtons(node);
-      if(node.matches?.("select,details,summary,.recorder-arrow,[data-kiwi-dropdown],[data-dropdown-trigger],.dropdown-trigger,.select-trigger")){
+      if(node.matches?.("select,details,summary,[data-kiwi-dropdown],[data-dropdown-trigger],.dropdown-trigger,.select-trigger")){
         kiwiUpgradeDropdownChevrons(node.parentElement||document);
       }
       if(node.matches?.('button[aria-label*="Đóng" i],button[aria-label*="Close" i],button[data-close-vocabulary-modal],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2')){
