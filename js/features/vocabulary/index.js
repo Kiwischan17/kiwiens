@@ -597,7 +597,7 @@ function initVocabulary(){
   vocabularyElement("#openVocabularyPlan")?.addEventListener("click",vocabularyOpenPlan);vocabularyElement("#closeVocabularyPlan")?.addEventListener("click",vocabularyClosePlan);vocabularyElement("#cancelVocabularyPlan")?.addEventListener("click",vocabularyClosePlan);vocabularyElement("#vocabularyPlanForm")?.addEventListener("submit",vocabularySubmitPlan);vocabularyElement("#vocabularyPlanForm")?.addEventListener("input",vocabularyUpdatePlanSummary);
   vocabularyElement("#vocabularyStartSession")?.addEventListener("click",()=>{if(!vocabularyWords.length){vocabularySwitchView("word-bank");return}vocabularyStartCalendarReview()});
   document.addEventListener("click",event=>{
-    const calendarWord=event.target.closest("[data-calendar-word]");if(calendarWord){vocabularySwitchView("flashcards");vocabularyFlashcardOpenSingleWord(calendarWord.dataset.calendarWord);return}
+    const calendarWord=event.target.closest("[data-calendar-word]");if(calendarWord){const wordId=calendarWord.dataset.calendarWord;vocabularyMarkWordStudied(wordId,new Date());vocabularyRenderCalendar();vocabularySwitchView("flashcards");vocabularyFlashcardOpenSingleWord(wordId);return}
     const calendarDay=event.target.closest("[data-calendar-date]");if(calendarDay){vocabularySelectedDate=vocabularyParseDate(calendarDay.dataset.calendarDate);vocabularyRenderCalendar();return}
     const modeButton=event.target.closest("[data-plan-mode]");if(modeButton){vocabularySetPlanMode(modeButton.dataset.planMode);return}
     const viewButton=event.target.closest("[data-vocabulary-view]");if(viewButton){vocabularySwitchView(viewButton.dataset.vocabularyView);return}
