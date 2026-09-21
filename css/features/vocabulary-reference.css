@@ -4155,3 +4155,13 @@ body.vocabulary-bank-lassoing{
     overflow:visible;
   }
 }
+
+
+/* V9.15 — center Today’s Review action button in its group body */
+#vocabularyCalendarView .vocabulary-calendar-group-action{
+  display:flex!important;
+  width:min(100%,360px)!important;
+  margin:20px auto 6px!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
