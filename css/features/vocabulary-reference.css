@@ -4216,3 +4216,20 @@ body.vocabulary-bank-lassoing{
     align-items:start;
   }
 }
+
+
+/* V9.13 — keep the visible calendar sheet rounded at the bottom */
+#screenVocabulary .vocabulary-calendar-card{
+  border-radius:24px!important;
+  overflow:hidden!important;
+}
+#screenVocabulary .vocabulary-calendar-grid{
+  border-radius:0 0 18px 18px!important;
+  overflow:hidden!important;
+}
+#screenVocabulary .vocabulary-calendar-footer{
+  margin-top:10px!important;
+  padding:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
