@@ -3724,3 +3724,48 @@ body.vocabulary-bank-lassoing{
   flex:0 0 auto!important;
   justify-self:auto!important;
 }
+
+
+/* V4.15 — fit the full Add a New Word form in the modal on desktop */
+#vocabularyAddWordsModal .vocabulary-add-direct-dialog{
+  max-height:calc(100vh - 36px);
+  overflow:hidden;
+}
+#vocabularyAddWordsModal .vocabulary-manual-form{
+  display:block;
+}
+#vocabularyAddWordsModal .vocabulary-manual-form .vocabulary-add-hero{
+  margin-bottom:18px;
+}
+#vocabularyAddWordsModal .vocabulary-manual-form .vocabulary-form{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px 16px;
+}
+#vocabularyAddWordsModal .vocabulary-manual-form .vocabulary-field{
+  min-width:0;
+  gap:6px;
+}
+#vocabularyAddWordsModal .vocabulary-manual-form .vocabulary-field input{
+  min-height:48px;
+  height:48px;
+}
+#vocabularyAddWordsModal .vocabulary-manual-form .vocabulary-auto-topic{
+  grid-column:1/-1;
+}
+#vocabularyAddWordsModal .vocabulary-manual-form .vocabulary-add-footer{
+  margin-top:18px;
+  padding-top:16px;
+}
+@media(max-width:760px){
+  #vocabularyAddWordsModal .vocabulary-add-direct-dialog{
+    max-height:calc(100vh - 22px);
+    overflow:auto;
+  }
+  #vocabularyAddWordsModal .vocabulary-manual-form .vocabulary-form{
+    grid-template-columns:1fr;
+  }
+  #vocabularyAddWordsModal .vocabulary-manual-form .vocabulary-auto-topic{
+    grid-column:auto;
+  }
+}
