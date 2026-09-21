@@ -387,6 +387,7 @@ function vocabularyOpenSetModal(id="",kind="set",parentId=null){
   vocabularyElement("#vocabularySetModalEyebrow").textContent=isFolder?"FOLDER":"WORD SET";
   vocabularyElement("#vocabularySetModalTitle").textContent=set?(isFolder?"Edit Folder":"Edit Word Set"):(isFolder?"Create a Folder":"Create a Word Set");
   vocabularyElement("#vocabularySetSubmit").textContent=set?"Lưu thay đổi":(isFolder?"Tạo Folder":"Tạo Word Set");
+  const cancelButton=vocabularyElement('#vocabularySetModal [data-close-vocabulary-modal="vocabularySetModal"]');if(cancelButton){cancelButton.textContent="Cancel";cancelButton.classList.add("vocabulary-set-cancel")}
   vocabularyElement("#vocabularySetName").value=set?.name||"";
   if(set){const color=document.querySelector('input[name="setColor"][value="'+set.color+'"]');if(color)color.checked=true}
   vocabularyElement("#vocabularySetModal")?.classList.remove("hidden");vocabularyElement("#vocabularySetName")?.focus()
