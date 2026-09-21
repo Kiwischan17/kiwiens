@@ -501,7 +501,34 @@ async function vocabularyAddSelectedFromBank(){const set=vocabularyGetSet(vocabu
 
 async function vocabularyAddManualWord(event){event.preventDefault();const set=vocabularyGetSet(vocabularyOpenSetId);if(!set)return;const word=vocabularyElement("#vocabularyManualWord").value.trim();const ipa=vocabularyElement("#vocabularyManualIpa")?.value.trim()||"";const meaning=vocabularyElement("#vocabularyManualMeaning").value.trim();const example=vocabularyElement("#vocabularyManualExample").value.trim();const topic=set.name;if(!word||!meaning)return;const item={id:createVocabularyWordId(),word,ipa,meaning,example,topic,createdAt:Date.now(),updatedAt:Date.now()};await saveVocabularyWord(item);set.wordIds=[...new Set([...(set.wordIds||[]),item.id])];set.updatedAt=Date.now();await saveVocabularySet(set);vocabularyCloseModal("vocabularyAddWordsModal");event.target.reset();await vocabularyRefresh()}
 
-function vocabularyParseCsv(text){const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(line=>line.trim());if(!lines.length)return[];const delimiter=lines[0].includes("\t")?"\t":lines[0].includes(";")?";":",";const cells=line=>line.split(delimiter).map(cell=>cell.trim().replace(/^"|"$/g,""));const first=cells(lines[0]).map(value=>vocabularyNormalize(value));const hasHeader=first.some(value=>["word","từ","meaning","nghĩa"].includes(value));const rows=hasHeader?lines.slice(1):lines;return rows.map(line=>{const [word,meaning,example="",topic=""]=cells(line);return {word,meaning,example,topic}}).filter(item=>item.word&&item.meaning)}
+function vocabularyParseCsv(text){
+  const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(line=>line.trim());
+  if(!lines.length)return[];
+  const delimiter=lines[0].includes("\t")?"\t":lines[0].includes(";")?";":",";
+  const cells=line=>{
+    const values=[];let current="";let quoted=false;
+    for(let index=0;index<line.length;index++){
+      const char=line[index];
+      if(char==='"'){
+        if(quoted&&line[index+1]==='"'){current+='"';index++}
+        else quoted=!quoted;
+        continue
+      }
+      if(char===delimiter&&!quoted){values.push(current.trim());current="";continue}
+      current+=char
+    }
+    values.push(current.trim());
+    return values
+  };
+  const first=cells(lines[0]).map(value=>vocabularyNormalize(value));
+  const headerLabels=new Set(["word","english word","từ","từ tiếng anh","ipa","pronunciation","meaning","vietnamese meaning","nghĩa","nghĩa tiếng việt","example","example sentence","câu ví dụ","topic","chủ đề"]);
+  const hasHeader=first.some(value=>headerLabels.has(value));
+  const rows=hasHeader?lines.slice(1):lines;
+  return rows.map(line=>{
+    const [word="",ipa="",meaning="",example="",topic=""]=cells(line);
+    return {word:word.trim(),ipa:ipa.trim(),meaning:meaning.trim(),example:example.trim(),topic:topic.trim()}
+  }).filter(item=>item.word&&item.meaning)
+}
 async function vocabularyImportCsv(file){const set=vocabularyGetSet(vocabularyOpenSetId);if(!set||!file)return;const rows=vocabularyParseCsv(await file.text());if(!rows.length){window.alert("Không tìm thấy dữ liệu hợp lệ trong tệp CSV.");return}const ids=[];for(const row of rows){const existing=vocabularyWords.find(item=>vocabularyNormalize(item.word)===vocabularyNormalize(row.word));if(existing){ids.push(existing.id);continue}const item={id:createVocabularyWordId(),...row,createdAt:Date.now(),updatedAt:Date.now()};await saveVocabularyWord(item);ids.push(item.id)}set.wordIds=[...new Set([...(set.wordIds||[]),...ids])];set.updatedAt=Date.now();await saveVocabularySet(set);vocabularyCloseModal("vocabularyAddWordsModal");await vocabularyRefresh()}
 
 async function vocabularyMoveSelectedWords(removeSource=true){const source=vocabularyGetSet(vocabularyOpenSetId);const target=vocabularyGetSet(vocabularyElement("#vocabularyMoveTarget")?.value);if(!source||!target||!vocabularySelectedWordIds.size)return;target.wordIds=[...new Set([...(target.wordIds||[]),...vocabularySelectedWordIds])];target.updatedAt=Date.now();if(removeSource){source.wordIds=(source.wordIds||[]).filter(id=>!vocabularySelectedWordIds.has(id));source.updatedAt=Date.now()}await Promise.all([saveVocabularySet(source),saveVocabularySet(target)]);vocabularySelectedWordIds.clear();await vocabularyRefresh()}
