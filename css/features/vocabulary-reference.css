@@ -1703,7 +1703,7 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-fc-shell{
   position:relative;
   width:min(100%,940px);
-  margin:8px auto 38px;
+  margin:0 auto 38px;
   padding:34px;
   border:1px solid rgba(225,205,197,.82);
   border-radius:30px;
