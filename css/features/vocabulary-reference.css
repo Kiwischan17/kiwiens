@@ -4150,3 +4150,28 @@ body.vocabulary-bank-lassoing{
     border:0!important;
   }
 }
+
+
+/* V9.10 — keep the calendar card bottom corners clean after adding the footer legend */
+#screenVocabulary .vocabulary-calendar-card{
+  overflow:hidden!important;
+  border-radius:24px!important;
+  background:#fffdfb!important;
+}
+#screenVocabulary .vocabulary-calendar-weekdays,
+#screenVocabulary .vocabulary-calendar-grid,
+#screenVocabulary .vocabulary-calendar-footer{
+  background:#fffdfb!important;
+}
+#screenVocabulary .vocabulary-calendar-grid{
+  overflow:hidden!important;
+}
+#screenVocabulary .vocabulary-calendar-footer{
+  padding:10px 16px 16px!important;
+  border-bottom-left-radius:24px!important;
+  border-bottom-right-radius:24px!important;
+}
+#screenVocabulary .vocabulary-calendar-card,
+#screenVocabulary .vocabulary-calendar-card *{
+  box-sizing:border-box;
+}
