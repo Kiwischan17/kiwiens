@@ -642,7 +642,7 @@ function vocabularyHandleContextAction(action){
   if(action==="move"){vocabularyRenderSetContextTargets();vocabularyElement("#vocabularySetContextTargets")?.classList.toggle("hidden");return}
   vocabularyCloseContextMenu();
   if(action==="open")vocabularyOpenSet(id);
-  if(action==="review"){vocabularySwitchView("flashcards");vocabularyOpenFlashcardSetup("word-set",id)}
+  if(action==="review"){vocabularySwitchView("flashcards");vocabularyOpenFlashcardSetup("word-set",id,{returnView:"word-sets"})}
   if(action==="plan")vocabularyOpenPlanForSet(id);
   if(action==="rename")vocabularyOpenSetModal(id);
   if(action==="delete")vocabularyDeleteSets(ids);
