@@ -37,70 +37,255 @@ function vocabularySetTreeWordIds(set){
 function vocabularySetTreeWordCount(set){return vocabularySetTreeWordIds(set).size}
 function vocabularyActivePlans(){return vocabularySets.filter(set=>set.plan?.sessions?.length&&set.plan.status!=="paused")}
 
-function vocabularyWordCompletedForPlan(word,set){
-  const last=vocabularyFlashcardMemory(word).lastReviewed;
-  if(!last)return false;
-  const reviewedAt=new Date(last).getTime();const planStarted=Number(set.plan?.createdAt)||0;
-  return Number.isFinite(reviewedAt)&&reviewedAt>=planStarted;
+function vocabularyPlanWords(set){
+  if(!set)return [];
+  if(set.kind==="folder"){
+    const ids=vocabularySetTreeWordIds(set);
+    return vocabularyWords.filter(word=>ids.has(word.id))
+  }
+  return vocabularySetWords(set)
 }
 
-function vocabularyScheduleWordsForSet(set,date){
-  const key=vocabularyDateKey(date);
-  const sessions=set.plan?.sessions||[];
-  const currentIndex=sessions.findIndex(item=>item.date===key);
-  if(currentIndex<0)return {carryover:[],fresh:[],review:[]};
-  const setWords=vocabularySetWords(set);
-  const dueIds=new Set(vocabularyFlashcardDueWordsForDate(date).map(word=>word.id));
-  const assigned=(index)=>{
-    const offset=sessions.slice(0,index).reduce((sum,item)=>sum+Number(item.count||0),0);
-    return setWords.slice(offset,offset+Number(sessions[index]?.count||0));
-  };
-  const carryover=[];for(let index=0;index<currentIndex;index++){
-    assigned(index).forEach(word=>{
-      if(!vocabularyWordCompletedForPlan(word,set)&&!dueIds.has(word.id)&&!carryover.some(item=>item.id===word.id))carryover.push(word)
+function vocabularyWordPlanAssignments(){
+  const byWord=new Map();
+  vocabularyActivePlans().forEach(set=>{
+    const words=vocabularyPlanWords(set);
+    const sessions=Array.isArray(set.plan?.sessions)?set.plan.sessions:[];
+    let offset=0;
+    sessions.forEach(session=>{
+      const count=Math.max(0,Number(session.count||0));
+      const assigned=words.slice(offset,offset+count);
+      offset+=count;
+      assigned.forEach(word=>{
+        if(!byWord.has(word.id))byWord.set(word.id,{word,plannedDates:new Set(),sourceSetIds:new Set(),sourcesByDate:new Map()});
+        const item=byWord.get(word.id);
+        item.plannedDates.add(session.date);
+        item.sourceSetIds.add(set.id);
+        if(!item.sourcesByDate.has(session.date))item.sourcesByDate.set(session.date,new Set());
+        item.sourcesByDate.get(session.date).add(set.id)
+      })
     })
+  });
+  return byWord
+}
+
+function vocabularyStudyDatesByWord(){
+  const map=new Map();
+  const log=typeof vocabularyDailyStudyLog==="function"?vocabularyDailyStudyLog():{};
+  Object.entries(log).forEach(([date,ids])=>{
+    (Array.isArray(ids)?ids:[]).forEach(id=>{
+      if(!map.has(id))map.set(id,[]);
+      map.get(id).push(date)
+    })
+  });
+  map.forEach(dates=>dates.sort());
+  return map
+}
+
+function vocabularyAddDaysKey(dateKey,days){
+  const date=vocabularyParseDate(dateKey);
+  date.setDate(date.getDate()+Number(days||0));
+  return vocabularyDateKey(date)
+}
+
+const VOCABULARY_WORD_REVIEW_INTERVALS=[1,2,3,7,14,30];
+
+function vocabularyWordLifecycle(word,assignment,todayKey=vocabularyDateKey(new Date()),studyMap=vocabularyStudyDatesByWord()){
+  if(!word||!assignment)return {status:"unscheduled",effectiveDate:null,reviewStep:-1,plannedDates:[],sourceSetIds:new Set()};
+  const plannedDates=[...assignment.plannedDates].filter(Boolean).sort();
+  const sourceSetIds=new Set(assignment.sourceSetIds||[]);
+  if(!plannedDates.length)return {status:"unscheduled",effectiveDate:null,reviewStep:-1,plannedDates,sourceSetIds};
+
+  const firstPlanned=plannedDates[0];
+  const allStudyDates=[...(studyMap.get(word.id)||[])].sort();
+  const lifecycleStudies=allStudyDates.filter(date=>date>=firstPlanned);
+  const firstStudy=lifecycleStudies[0]||null;
+
+  if(!firstStudy){
+    const nextPlanned=plannedDates.find(date=>date>=todayKey);
+    const effectiveDate=nextPlanned||todayKey;
+    return {status:"new",effectiveDate,reviewStep:-1,plannedDates,sourceSetIds,startedAt:null,lastStudied:null}
   }
-  const fresh=assigned(currentIndex).filter(word=>!vocabularyWordCompletedForPlan(word,set)&&!dueIds.has(word.id));
-  const review=setWords.filter(word=>dueIds.has(word.id));
-  return {carryover,fresh,review};
+
+  let completedAt=firstStudy;
+  let searchFrom=1;
+
+  for(let step=0;step<VOCABULARY_WORD_REVIEW_INTERVALS.length;step++){
+    const dueDate=vocabularyAddDaysKey(completedAt,VOCABULARY_WORD_REVIEW_INTERVALS[step]);
+    let completion=null;
+    for(let index=searchFrom;index<lifecycleStudies.length;index++){
+      if(lifecycleStudies[index]>=dueDate){
+        completion=lifecycleStudies[index];
+        searchFrom=index+1;
+        break
+      }
+    }
+    if(completion){
+      completedAt=completion;
+      continue
+    }
+    return {
+      status:"review",
+      effectiveDate:dueDate<todayKey?todayKey:dueDate,
+      reviewStep:step,
+      plannedDates,
+      sourceSetIds,
+      startedAt:firstStudy,
+      lastStudied:completedAt
+    }
+  }
+
+  return {
+    status:"mastered",
+    effectiveDate:null,
+    reviewStep:VOCABULARY_WORD_REVIEW_INTERVALS.length,
+    plannedDates,
+    sourceSetIds,
+    startedAt:firstStudy,
+    lastStudied:completedAt
+  }
+}
+
+function vocabularyWordSchedulerSnapshot(){
+  const assignments=vocabularyWordPlanAssignments();
+  const studies=vocabularyStudyDatesByWord();
+  const todayKey=vocabularyDateKey(new Date());
+  const entries=[];
+  assignments.forEach((assignment,wordId)=>{
+    const word=vocabularyWords.find(item=>item.id===wordId);
+    if(!word)return;
+    entries.push({word,...vocabularyWordLifecycle(word,assignment,todayKey,studies)})
+  });
+  return entries
+}
+
+function vocabularySchedulerEntriesForDate(date,filter=vocabularyCalendarFilter){
+  const key=vocabularyDateKey(date);
+  return vocabularyWordSchedulerSnapshot().filter(entry=>{
+    if(entry.effectiveDate!==key)return false;
+    if(filter&&filter!=="all"&&!entry.sourceSetIds.has(filter))return false;
+    return entry.status==="new"||entry.status==="review"
+  })
+}
+
+function vocabularyStudiedWordsForCalendarDate(date,filter=vocabularyCalendarFilter){
+  const studied=typeof vocabularyStudiedWordsForDate==="function"?vocabularyStudiedWordsForDate(date):[];
+  if(!filter||filter==="all")return studied;
+  const assignments=vocabularyWordPlanAssignments();
+  return studied.filter(word=>assignments.get(word.id)?.sourceSetIds?.has(filter))
 }
 
 vocabularyFlashcardPlannedWordsForDate=function(date){
-  const planned=[];
-  vocabularyActivePlans().forEach(set=>{
-    const words=vocabularyScheduleWordsForSet(set,date);
-    planned.push(...words.carryover,...words.fresh);
-  });
-  return [...new Map(planned.map(word=>[word.id,word])).values()];
-}
-
-vocabularyScheduleFor=function(date){
-  let newWords=0;let reviews=0;
-  vocabularyActivePlans().filter(set=>vocabularyCalendarFilter==="all"||set.id===vocabularyCalendarFilter).forEach(set=>{
-    const words=vocabularyScheduleWordsForSet(set,date);newWords+=words.carryover.length+words.fresh.length;reviews+=words.review.length;
-  });
-  return {newWords,reviews,practice:0};
+  return vocabularySchedulerEntriesForDate(date).filter(entry=>entry.status==="new").map(entry=>entry.word)
 };
 
-function vocabularyScheduleGroups(date){const owners=new Map(),groups=new Map(),plans=vocabularyActivePlans().filter(set=>vocabularyCalendarFilter==="all"||set.id===vocabularyCalendarFilter).sort((a,b)=>Number(a.plan?.createdAt||0)-Number(b.plan?.createdAt||0));plans.forEach(set=>{const words=vocabularyScheduleWordsForSet(set,date),add=(word,type)=>{if(owners.has(word.id))return;owners.set(word.id,set.id);if(!groups.has(set.id))groups.set(set.id,{set,newWords:0,reviews:0,practice:0,carryoverWords:[],freshWords:[],reviewWords:[]});const group=groups.get(set.id);group[type==="review"?"reviews":"newWords"]++;group[type==="review"?"reviewWords":type==="carryover"?"carryoverWords":"freshWords"].push(word)};words.carryover.forEach(word=>add(word,"carryover"));words.fresh.forEach(word=>add(word,"fresh"));words.review.forEach(word=>add(word,"review"))});return [...groups.values()].filter(group=>group.newWords||group.reviews)}
-vocabularyScheduleFor=function(date){return vocabularyScheduleGroups(date).reduce((summary,group)=>({newWords:summary.newWords+group.newWords,reviews:summary.reviews+group.reviews,practice:0}),{newWords:0,reviews:0,practice:0})};
+vocabularyFlashcardDueWordsForDate=function(date){
+  return vocabularySchedulerEntriesForDate(date).filter(entry=>entry.status==="review").map(entry=>entry.word)
+};
+
+vocabularyFlashcardCalendarWords=function(date){
+  const entries=vocabularySchedulerEntriesForDate(date);
+  const fresh=entries.filter(entry=>entry.status==="new").map(entry=>entry.word);
+  const review=entries.filter(entry=>entry.status==="review").map(entry=>entry.word);
+  const studied=vocabularyStudiedWordsForCalendarDate(date);
+  const all=[...new Map([...fresh,...review].map(word=>[word.id,word])).values()];
+  return {fresh,review,studied,all}
+};
+
+vocabularyFlashcardDueWords=function(){
+  return vocabularyFlashcardCalendarWords(new Date()).all
+};
+
+vocabularyScheduleFor=function(date){
+  const entries=vocabularySchedulerEntriesForDate(date);
+  return {
+    newWords:entries.filter(entry=>entry.status==="new").length,
+    reviews:entries.filter(entry=>entry.status==="review").length,
+    practice:0
+  }
+};
+
+vocabularyScheduleGroups=function(date){
+  const entries=vocabularySchedulerEntriesForDate(date);
+  const freshWords=entries.filter(entry=>entry.status==="new").map(entry=>entry.word);
+  const reviewWords=entries.filter(entry=>entry.status==="review").map(entry=>entry.word);
+  return freshWords.length||reviewWords.length?[{
+    set:{id:"word-lifecycle",name:"Word lifecycle",color:"strawberry"},
+    newWords:freshWords.length,
+    reviews:reviewWords.length,
+    practice:0,
+    carryoverWords:[],
+    freshWords,
+    reviewWords
+  }]:[]
+};
+
 vocabularyRenderSelectedDay=function(){
-  const groups=vocabularyScheduleGroups(vocabularySelectedDate);
-  const list=vocabularyElement("#vocabularySessionList");const dateLabel=vocabularyElement("#vocabularySelectedDate");const dayLabel=vocabularyElement("#vocabularySelectedDayLabel");const todayBadge=vocabularyElement("#vocabularyTodayBadge");
+  const list=vocabularyElement("#vocabularySessionList");
+  const dateLabel=vocabularyElement("#vocabularySelectedDate");
+  const dayLabel=vocabularyElement("#vocabularySelectedDayLabel");
+  const todayBadge=vocabularyElement("#vocabularyTodayBadge");
   if(!list||!dateLabel)return;
-  const isToday=vocabularySameDate(vocabularySelectedDate,new Date());dayLabel.textContent=isToday?"TODAY":"DAILY PLAN";dateLabel.textContent=vocabularyFormatDate(vocabularySelectedDate);todayBadge.classList.toggle("hidden",!isToday);
-  const dueIds=new Set(vocabularyFlashcardDueWordsForDate(vocabularySelectedDate).map(word=>word.id));let total=0;
+
+  const isToday=vocabularySameDate(vocabularySelectedDate,new Date());
+  const groups=vocabularyFlashcardCalendarWords(vocabularySelectedDate);
+  dayLabel.textContent=isToday?"TODAY":"DAILY PLAN";
+  dateLabel.textContent=vocabularyFormatDate(vocabularySelectedDate);
+  todayBadge?.classList.toggle("hidden",!isToday);
+
+  const total=groups.fresh.length?Math.max(5,groups.fresh.length):0;
+  const reviewTime=groups.review.length?Math.max(4,Math.ceil(groups.review.length*.7)):0;
+  const totalEl=vocabularyElement("#vocabularyTotalTime");
+  if(totalEl)totalEl.textContent=(total+reviewTime)+" phút";
+
   const renderWords=(title,words,type,emptyCopy)=>'<section class="vocabulary-calendar-word-group '+type+'"><div class="vocabulary-calendar-word-head"><div><span class="vocabulary-calendar-word-dot"></span><strong>'+title+'</strong></div><em>'+words.length+'</em></div>'+(words.length?'<div class="vocabulary-calendar-word-list">'+words.map(word=>'<button type="button" class="vocabulary-calendar-word '+type+'" data-calendar-word="'+word.id+'"><b>'+vocabularyEscape(word.word)+'</b><small>'+vocabularyEscape(word.meaning||"")+'</small><span>›</span></button>').join("")+'</div>':'<p class="vocabulary-calendar-word-empty">'+emptyCopy+'</p>')+'</section>';
-  const html=[];
-  groups.forEach(group=>{
-    const carryover=group.carryoverWords||[];const fresh=group.freshWords||[];const review=group.reviewWords||[];
-    total+=carryover.length?Math.max(5,carryover.length):0;total+=fresh.length?Math.max(5,fresh.length):0;total+=review.length?Math.max(4,Math.ceil(review.length*.7)):0;
-    html.push('<section class="vocabulary-agenda-group"><header><i style="background:'+(vocabularyPastels[group.set.color]||vocabularyPastels.strawberry)+'"></i><b>'+vocabularyEscape(group.set.name)+'</b></header>'+renderWords("Carry-over",carryover,"carryover","No unfinished words from earlier sessions.")+renderWords("New words",fresh,"new","No new words in this session.")+renderWords("Due for review",review,"review","No words are due today.")+'</section>');
-  });
-  vocabularyElement("#vocabularyTotalTime").textContent=total+" phút";
-  list.innerHTML=html.length?html.join(""):'<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>No review scheduled for this day.</strong><span>Add words to a Word Set or create a plan to see them here.</span></div></div>';
-  const start=vocabularyElement("#vocabularyStartSession");if(start){start.disabled=!groups.length;start.innerHTML='<span aria-hidden="true">▶</span> Start review'}
-  const summary=vocabularyElement("#vocabularyCalendarPlanSummary");if(summary){const plans=vocabularyActivePlans();summary.querySelector("strong").textContent=plans.length?"Kế hoạch đang hoạt động":"Chưa có kế hoạch học";vocabularyElement("#vocabularyCalendarPlanCount").textContent=plans.length+" kế hoạch"}
+
+  if(!groups.fresh.length&&!groups.review.length&&!groups.studied.length){
+    list.innerHTML='<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>No words scheduled for this day.</strong><span>A word appears only once in its own learning/review lifecycle.</span></div></div>'
+  }else{
+    list.innerHTML=
+      renderWords("New words",groups.fresh,"new","No new words scheduled.")+
+      renderWords("Due for review",groups.review,"review","No words are due for review.")+
+      renderWords("Studied today",groups.studied,"studied","No words recorded as studied.")
+  }
+
+  const start=vocabularyElement("#vocabularyStartSession");
+  if(start){
+    start.disabled=!groups.all.length;
+    start.innerHTML=groups.all.length?'<span aria-hidden="true">▶</span> Set up review':'No words to review'
+  }
+
+  const summary=vocabularyElement("#vocabularyCalendarPlanSummary");
+  if(summary){
+    const plans=vocabularyActivePlans();
+    summary.querySelector("strong").textContent=plans.length?"Kế hoạch đang hoạt động":"Chưa có kế hoạch học";
+    const count=vocabularyElement("#vocabularyCalendarPlanCount");if(count)count.textContent=plans.length+" kế hoạch"
+  }
+};
+
+vocabularyStartCalendarReview=function(){
+  const key=vocabularyDateKey(vocabularySelectedDate);
+  const words=vocabularyFlashcardCalendarWords(vocabularySelectedDate).all;
+  if(!words.length)return;
+  vocabularySwitchView("flashcards");
+  vocabularyFlashcardSource={type:"calendar",id:key,label:vocabularySameDate(vocabularySelectedDate,new Date())?"Today's Review":"Review · "+vocabularySelectedDate.toLocaleDateString("vi-VN")};
+  vocabularyFlashcardFocus="";
+  vocabularyFlashcardModes=new Set();
+  vocabularyFlashcardMode="";
+  vocabularyFlashcardSize=null;
+  vocabularyFlashcardShow("setup");
+  vocabularyRenderFlashcardSetup()
+};
+
+vocabularyStartTodayReview=function(){
+  const words=vocabularyFlashcardCalendarWords(new Date()).all;
+  if(!words.length){vocabularyRenderFlashcardsHome();return}
+  vocabularyFlashcardSource={type:"calendar",id:vocabularyDateKey(new Date()),label:"Today's Review"};
+  vocabularyFlashcardFocus="all";
+  vocabularyFlashcardModes=new Set(["flip","listen","spell","speak"]);
+  vocabularyFlashcardMode="mixed";
+  vocabularyFlashcardSize=words.length;
+  vocabularyPrepareCards(true,words)
 };
 
 vocabularyUpdateStats=function(){
