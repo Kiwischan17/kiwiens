@@ -384,10 +384,11 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   display:flex;
   justify-content:flex-end;
   align-items:flex-end;
+  width:100%;
   min-height:50px;
   margin:16px auto -2px;
   padding:0;
-  max-width:1400px;
+  max-width:1320px;
   background:transparent;
   box-shadow:none;
   backdrop-filter:none;
