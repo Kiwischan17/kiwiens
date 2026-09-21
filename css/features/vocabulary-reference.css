@@ -3899,3 +3899,20 @@ body.vocabulary-bank-lassoing{
   background:#e7f3ea!important;
   color:#4d7b5b!important;
 }
+
+
+/* V9.4 — keep calendar legend + day review colors in sync */
+.vocabulary-calendar-legend i.study{background:#e98ba3!important}
+.vocabulary-calendar-legend i.carry{background:#e5ad55!important}
+.vocabulary-calendar-legend i.review{background:#6f94bd!important}
+.vocabulary-calendar-legend i.studied{background:#6fa17c!important}
+.vocabulary-calendar-word-group.review .vocabulary-calendar-word-dot{background:#6f94bd!important}
+.vocabulary-calendar-word.review{
+  border-color:#d8e4f1!important;
+  background:#fbfdff!important;
+}
+.vocabulary-calendar-word-group.studied .vocabulary-calendar-word-dot{background:#6fa17c!important}
+.vocabulary-calendar-word.studied{
+  border-color:#d5e7da!important;
+  background:#fbfdfb!important;
+}
