@@ -724,14 +724,16 @@ input[type="number"]:focus {
 .kiwi-chevron{
   position:relative;
   display:inline-block;
-  width:14px;
-  height:14px;
-  flex:0 0 14px;
+  width:10px;
+  height:10px;
+  flex:0 0 10px;
   margin:0;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
   color:var(--kiwi-chevron-color);
   opacity:.9;
   pointer-events:none;
-  transform:rotate(0deg);
+  transform:rotate(45deg);
   transform-origin:50% 50%;
   transition:
     transform var(--kiwi-chevron-motion),
@@ -741,25 +743,7 @@ input[type="number"]:focus {
 
 .kiwi-chevron::before,
 .kiwi-chevron::after{
-  position:absolute;
-  top:6px;
-  width:7px;
-  height:1.5px;
-  border-radius:999px;
-  background:currentColor;
-  content:"";
-}
-
-.kiwi-chevron::before{
-  left:1px;
-  transform:rotate(42deg);
-  transform-origin:right center;
-}
-
-.kiwi-chevron::after{
-  right:1px;
-  transform:rotate(-42deg);
-  transform-origin:left center;
+  content:none!important;
 }
 
 [aria-expanded="true"] > .kiwi-chevron,
@@ -769,7 +753,7 @@ details[open] > summary > .kiwi-chevron,
 .is-open > .kiwi-chevron,
 .dropdown-open > .kiwi-chevron{
   color:var(--kiwi-chevron-active);
-  transform:rotate(180deg);
+  transform:rotate(225deg);
 }
 
 button:hover .kiwi-chevron,
@@ -800,12 +784,12 @@ summary:hover > .kiwi-chevron,
   position:absolute;
   z-index:2;
   top:50%;
-  right:13px;
-  transform:translateY(-50%);
+  right:14px;
+  transform:translateY(-65%) rotate(45deg);
 }
 
 .kiwi-select-shell.is-open > .kiwi-chevron{
-  transform:translateY(-50%) rotate(180deg);
+  transform:translateY(-35%) rotate(225deg);
 }
 
 /* Match the Record & Compare reference exactly. */
@@ -829,15 +813,15 @@ details > summary > .kiwi-chevron{
 
 /* Neutralize old text-icon styling where it used to size the glyph itself. */
 .vocabulary-plan-history-dropdown summary > i.kiwi-chevron{
-  width:14px;
-  height:14px;
+  width:10px;
+  height:10px;
   color:var(--kiwi-chevron-color);
   font-size:0!important;
   font-style:normal;
-  transform:none;
+  transform:rotate(45deg);
 }
 .vocabulary-plan-history-dropdown[open] summary > i.kiwi-chevron{
-  transform:rotate(180deg);
+  transform:rotate(225deg);
 }
 
 
