@@ -3414,12 +3414,9 @@ body.vocabulary-bank-lassoing{
 
 /* V8.6b — Flashcard setup source is display-only */
 .vocabulary-fc-source-card.vocabulary-fc-source-static{
-  display:grid!important;
-  grid-template-columns:auto minmax(0,1fr)!important;
-  align-items:center!important;
-  gap:13px!important;
+  display:block!important;
   min-height:76px;
-  padding:13px 16px!important;
+  padding:0!important;
   border:1px solid #eaded8!important;
   border-radius:18px!important;
   background:linear-gradient(110deg,#fff6f7,#fffdfa)!important;
@@ -3607,13 +3604,18 @@ body.vocabulary-bank-lassoing{
 }
 .vocabulary-fc-source-static-row,
 .vocabulary-fc-source-trigger{
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
   gap:13px;
   width:100%;
   min-height:76px;
   padding:13px 16px;
+}
+.vocabulary-fc-source-static-row{
+  display:flex;
+}
+.vocabulary-fc-source-trigger{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
 }
 .vocabulary-fc-source-trigger{
   border:0;
@@ -3682,7 +3684,13 @@ body.vocabulary-bank-lassoing{
 .vocabulary-fc-source-options>button i{width:20px;color:#dc6682;font-size:13px;font-style:normal;text-align:center}
 .vocabulary-fc-source-trigger>.kiwi-chevron{margin-right:3px}
 .vocabulary-fc-source-trigger[aria-expanded="true"]>.kiwi-chevron{transform:rotate(225deg)}
-.vocabulary-fc-source-static-row .vocabulary-fc-choose-words{justify-self:end}
+.vocabulary-fc-source-static-row .vocabulary-fc-source-copy{
+  flex:1 1 auto;
+}
+.vocabulary-fc-source-static-row .vocabulary-fc-choose-words{
+  flex:0 0 auto;
+  margin-left:auto;
+}
 @media(max-width:680px){
   .vocabulary-fc-source-static-row,.vocabulary-fc-source-trigger{min-height:70px;padding:11px 13px}
   .vocabulary-fc-source-options>button{padding-left:73px}
@@ -3698,24 +3706,6 @@ body.vocabulary-bank-lassoing{
 .vocabulary-fc-mode-grid button.active::after{
   display:none!important;
   content:none!important;
-}
-
-
-/* V9.3 — align Choose words to the far right of Word Bank source card */
-.vocabulary-fc-source-static-row{
-  display:flex!important;
-  align-items:center!important;
-  gap:13px!important;
-  width:100%!important;
-}
-.vocabulary-fc-source-static-row .vocabulary-fc-source-copy{
-  flex:1 1 auto!important;
-  min-width:0!important;
-}
-.vocabulary-fc-source-static-row .vocabulary-fc-choose-words{
-  margin-left:auto!important;
-  flex:0 0 auto!important;
-  justify-self:auto!important;
 }
 
 
