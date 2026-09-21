@@ -958,7 +958,11 @@ function vocabularyBindSetEvents(){
       return
     }
     const bankCard=event.target.closest("[data-bank-word-id]");
-    if(bankCard&&!event.target.closest("button,a,input,select,textarea"))return
+    if(bankCard&&!event.target.closest("button,a,input,select,textarea")){
+      vocabularySwitchView("flashcards");
+      vocabularyFlashcardOpenSingleWord(bankCard.dataset.bankWordId,{sourceType:"word-bank",sourceId:"all",sourceLabel:"Word Bank",returnView:"word-bank"});
+      return
+    }
     if(suppressFolderGridClick&&event.target.closest("#vocabularyFolderGrid")){event.preventDefault();suppressFolderGridClick=false;return}
     if(suppressWordGridClick&&event.target.closest("#vocabularySetWordGrid")){event.preventDefault();suppressWordGridClick=false;return}
     const planHistoryDelete=event.target.closest("[data-plan-history-delete-key]");if(planHistoryDelete){event.preventDefault();event.stopPropagation();vocabularyDeletePlanHistory(planHistoryDelete.dataset.planHistoryDeleteKey);return}
