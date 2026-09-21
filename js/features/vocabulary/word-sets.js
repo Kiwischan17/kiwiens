@@ -247,7 +247,7 @@ vocabularyRenderSelectedDay=function(){
       ? '<div class="vocabulary-calendar-word-list">'+words.map(word=>'<button type="button" class="vocabulary-calendar-word '+type+'" data-calendar-word="'+word.id+'"><b>'+vocabularyEscape(word.word)+'</b><small>'+vocabularyEscape(word.meaning||"")+'</small><span>›</span></button>').join("")+'</div>'
       : '<p class="vocabulary-calendar-word-empty">'+emptyCopy+'</p>';
     const action=words.length?'<button type="button" class="vocabulary-calendar-group-action" data-calendar-start="'+type+'"><span aria-hidden="true">▶</span> '+actionLabel+'</button>':'';
-    return '<details class="vocabulary-calendar-word-group '+type+'" open><summary><div><span class="vocabulary-calendar-word-dot"></span><strong>'+title+'</strong></div><span class="vocabulary-calendar-group-meta"><em>'+words.length+'</em><i aria-hidden="true">⌄</i></span></summary><div class="vocabulary-calendar-group-body">'+wordMarkup+action+'</div></details>'
+    return '<details class="vocabulary-calendar-word-group '+type+'" open><summary><div><span class="vocabulary-calendar-word-dot"></span><strong>'+title+'</strong></div><span class="vocabulary-calendar-group-meta"><em>'+words.length+'</em></span></summary><div class="vocabulary-calendar-group-body">'+wordMarkup+action+'</div></details>'
   };
 
   if(!groups.study.length&&!groups.carry.length&&!groups.review.length&&!groups.studied.length){
