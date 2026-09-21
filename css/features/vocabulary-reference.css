@@ -4112,12 +4112,15 @@ body.vocabulary-bank-lassoing{
   margin:0!important;
 }
 #vocabularyCalendarView .vocabulary-calendar-group-body{
-  padding:0 0 18px!important;
+  padding:0!important;
 }
 #vocabularyCalendarView .vocabulary-calendar-group-action{
-  width:calc(100% - 20px)!important;
+  display:flex!important;
+  width:min(calc(100% - 20px),360px)!important;
   min-height:42px!important;
-  margin:20px auto 2px!important;
+  margin:20px auto!important;
+  align-items:center!important;
+  justify-content:center!important;
 }
 
 
@@ -4142,11 +4145,3 @@ body.vocabulary-bank-lassoing{
 }
 
 
-/* V9.15 — center Today’s Review action button in its group body */
-#vocabularyCalendarView .vocabulary-calendar-group-action{
-  display:flex!important;
-  width:min(100%,360px)!important;
-  margin:20px auto 6px!important;
-  align-items:center!important;
-  justify-content:center!important;
-}
