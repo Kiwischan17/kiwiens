@@ -3998,3 +3998,22 @@ body.vocabulary-bank-lassoing{
     justify-content:flex-start;
   }
 }
+
+
+/* V9.6 — calendar tag dots stay perfectly circular */
+#vocabularyCalendarView .vocabulary-calendar-tag::before{
+  content:""!important;
+  display:block!important;
+  width:6px!important;
+  height:6px!important;
+  min-width:6px!important;
+  min-height:6px!important;
+  flex:0 0 6px!important;
+  aspect-ratio:1/1!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:currentColor!important;
+  box-shadow:none!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
