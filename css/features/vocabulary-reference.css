@@ -3816,13 +3816,13 @@ body.vocabulary-bank-lassoing{
   font-style:normal;
   font-weight:800;
 }
-.vocabulary-calendar-group-meta i{
+.vocabulary-calendar-word-group>summary>.kiwi-chevron{
+  flex:0 0 auto;
+  margin-left:2px;
   color:#e58aa0;
-  font-size:15px;
-  font-style:normal;
   transition:transform .18s ease;
 }
-.vocabulary-calendar-word-group[open] .vocabulary-calendar-group-meta i{transform:rotate(180deg)}
+.vocabulary-calendar-word-group[open]>summary>.kiwi-chevron{transform:rotate(180deg)}
 .vocabulary-calendar-group-body{
   padding:0 0 13px;
 }
