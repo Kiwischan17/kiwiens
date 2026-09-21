@@ -792,14 +792,6 @@ summary:hover > .kiwi-chevron,
   transform:translateY(-35%) rotate(225deg);
 }
 
-/* Match the Record & Compare reference exactly. */
-.recorder-arrow.kiwi-chevron{
-  width:14px!important;
-  height:14px!important;
-  background:none!important;
-  border:0!important;
-}
-
 /* Details/accordion arrows use the same geometry and motion. */
 details > summary{
   list-style:none;
