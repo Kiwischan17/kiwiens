@@ -193,7 +193,7 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
   grid-template-columns:minmax(620px,1.72fr) minmax(330px,.82fr);
   gap:18px;
 }
-.vocabulary-calendar-card {padding:21px 20px 19px;overflow:hidden}
+.vocabulary-calendar-card {padding:21px 20px 19px;overflow:hidden;border-radius:21px}
 .vocabulary-calendar-card::before {display:none}
 .vocabulary-calendar-head {margin-bottom:16px}
 .vocabulary-month-controls {gap:13px}
@@ -217,9 +217,13 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 }
 .vocabulary-calendar-weekdays span {padding:10px 3px;color:#60728e;font-size:9px}
 .vocabulary-calendar-grid {
-  overflow:hidden;border-radius:0 0 13px 13px;
-  box-shadow:inset 0 0 0 1px rgba(22,43,75,.07);
+  overflow:hidden;
+  border-radius:0 0 18px 18px;
+  box-shadow:inset 0 0 0 1px rgba(22,43,75,.08);
 }
+.vocabulary-calendar-grid .vocabulary-calendar-day:nth-child(7n+1){border-left:0}
+.vocabulary-calendar-grid .vocabulary-calendar-day:nth-child(7n){border-right:0}
+.vocabulary-calendar-grid .vocabulary-calendar-day:nth-last-child(-n+7){border-bottom:0}
 .vocabulary-calendar-day {
   min-height:88px;padding:10px;border-color:rgba(22,43,75,.075);
   background:rgba(255,255,255,.56);color:#17355e;
@@ -3986,8 +3990,8 @@ body.vocabulary-bank-lassoing{
 }
 #screenVocabulary .vocabulary-calendar-heading{
   align-items:center;
-  padding-top:10px;
-  padding-bottom:22px;
+  padding-top:4px;
+  padding-bottom:16px;
 }
 #screenVocabulary .vocabulary-calendar-heading>div:first-child{
   align-self:center;
@@ -4019,7 +4023,9 @@ body.vocabulary-bank-lassoing{
   justify-content:flex-end;
   align-items:center;
   min-height:38px;
-  padding-top:10px;
+  margin-top:10px;
+  padding:0;
+  background:transparent;
 }
 #screenVocabulary .vocabulary-calendar-footer .vocabulary-calendar-legend{
   display:flex;
@@ -4152,100 +4158,4 @@ body.vocabulary-bank-lassoing{
 }
 
 
-/* V9.10 — keep the calendar card bottom corners clean after adding the footer legend */
-#screenVocabulary .vocabulary-calendar-card{
-  overflow:hidden!important;
-  border-radius:24px!important;
-  background:#fffdfb!important;
-}
-#screenVocabulary .vocabulary-calendar-weekdays,
-#screenVocabulary .vocabulary-calendar-grid,
-#screenVocabulary .vocabulary-calendar-footer{
-  background:#fffdfb!important;
-}
-#screenVocabulary .vocabulary-calendar-grid{
-  overflow:hidden!important;
-}
-#screenVocabulary .vocabulary-calendar-footer{
-  padding:10px 16px 16px!important;
-  border-bottom-left-radius:24px!important;
-  border-bottom-right-radius:24px!important;
-}
-#screenVocabulary .vocabulary-calendar-card,
-#screenVocabulary .vocabulary-calendar-card *{
-  box-sizing:border-box;
-}
 
-
-/* V9.11 — visually center the Calendar illustration in the white header space */
-@media(min-width:1061px){
-  #screenVocabulary .vocabulary-calendar-heading .vocabulary-heading-note{
-    transform:translateY(18px);
-  }
-}
-
-
-/* V9.12 — one clean Calendar surface: only the outer card owns bottom corners */
-#screenVocabulary .vocabulary-calendar-card{
-  overflow:hidden!important;
-}
-#screenVocabulary .vocabulary-calendar-weekdays{
-  border-radius:13px 13px 0 0!important;
-}
-#screenVocabulary .vocabulary-calendar-grid{
-  border-radius:0!important;
-  overflow:hidden!important;
-}
-#screenVocabulary .vocabulary-calendar-footer{
-  margin:0!important;
-  border-radius:0!important;
-  background:#fffdfb!important;
-}
-
-/* Fit the primary Calendar composition into the opening viewport more naturally. */
-@media(min-width:1061px){
-  #screenVocabulary .vocabulary-calendar-heading{
-    padding-top:4px!important;
-    padding-bottom:16px!important;
-  }
-  #screenVocabulary .vocabulary-calendar-heading .vocabulary-heading-note{
-    transform:none!important;
-    align-self:center!important;
-  }
-  #screenVocabulary .vocabulary-calendar-layout{
-    align-items:start;
-  }
-}
-
-
-/* V9.13 — keep the visible calendar sheet rounded at the bottom */
-#screenVocabulary .vocabulary-calendar-card{
-  border-radius:24px!important;
-  overflow:hidden!important;
-}
-#screenVocabulary .vocabulary-calendar-grid{
-  border-radius:0 0 18px 18px!important;
-  overflow:hidden!important;
-}
-#screenVocabulary .vocabulary-calendar-footer{
-  margin-top:10px!important;
-  padding:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-}
-
-
-/* V9.14 — restore the calendar sheet outline after rounding the bottom corners */
-#screenVocabulary .vocabulary-calendar-weekdays{
-  border:1px solid rgba(22,43,75,.08)!important;
-  border-bottom:0!important;
-}
-#screenVocabulary .vocabulary-calendar-grid{
-  border-left:1px solid rgba(22,43,75,.08)!important;
-  border-right:1px solid rgba(22,43,75,.08)!important;
-  border-bottom:1px solid rgba(22,43,75,.08)!important;
-  border-top:0!important;
-  border-radius:0 0 18px 18px!important;
-  box-shadow:none!important;
-  overflow:hidden!important;
-}
