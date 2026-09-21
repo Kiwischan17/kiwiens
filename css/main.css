@@ -1,6 +1,6 @@
 @import url("./base/foundation.css");
 @import url("./layout/app-shell.css");
-@import url("./base/product-polish.css");
+@import url("./base/product-polish.css?v=20260921-chevron-clean-global-1");
 @import url("./theme/editorial.css");
 @import url("./layout/learning-platform.css");
 @import url("./features/record-compare.css");
