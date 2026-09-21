@@ -3880,3 +3880,22 @@ body.vocabulary-bank-lassoing{
   padding-right:0;
 }
 #vocabularyStartSession.hidden{display:none!important}
+
+
+/* V9.3 — four distinct calendar lifecycle tags */
+.vocabulary-calendar-tag.study{
+  background:#fde8ee!important;
+  color:#c95774!important;
+}
+.vocabulary-calendar-tag.carry{
+  background:#fff1d9!important;
+  color:#a86e19!important;
+}
+.vocabulary-calendar-tag.review{
+  background:#e7f0fb!important;
+  color:#53749a!important;
+}
+.vocabulary-calendar-tag.studied{
+  background:#e7f3ea!important;
+  color:#4d7b5b!important;
+}
