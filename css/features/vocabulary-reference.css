@@ -4233,3 +4233,19 @@ body.vocabulary-bank-lassoing{
   border-radius:0!important;
   background:transparent!important;
 }
+
+
+/* V9.14 — restore the calendar sheet outline after rounding the bottom corners */
+#screenVocabulary .vocabulary-calendar-weekdays{
+  border:1px solid rgba(22,43,75,.08)!important;
+  border-bottom:0!important;
+}
+#screenVocabulary .vocabulary-calendar-grid{
+  border-left:1px solid rgba(22,43,75,.08)!important;
+  border-right:1px solid rgba(22,43,75,.08)!important;
+  border-bottom:1px solid rgba(22,43,75,.08)!important;
+  border-top:0!important;
+  border-radius:0 0 18px 18px!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
