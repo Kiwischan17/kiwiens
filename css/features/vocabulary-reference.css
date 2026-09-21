@@ -4094,3 +4094,43 @@ body.vocabulary-bank-lassoing{
 #vocabularyCalendarView .vocabulary-calendar-tag-dot circle{
   fill:currentColor!important;
 }
+
+
+/* V9.8 — align Today’s Review counts and give action buttons breathing room */
+#vocabularyCalendarView .vocabulary-calendar-word-group>summary{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 30px 12px!important;
+  align-items:center!important;
+  column-gap:12px!important;
+}
+#vocabularyCalendarView .vocabulary-calendar-word-group>summary>div{
+  min-width:0;
+}
+#vocabularyCalendarView .vocabulary-calendar-group-meta{
+  display:grid!important;
+  width:30px!important;
+  min-width:30px!important;
+  place-items:center!important;
+  justify-self:end!important;
+  margin:0!important;
+}
+#vocabularyCalendarView .vocabulary-calendar-group-meta em{
+  width:30px!important;
+  min-width:30px!important;
+  height:30px!important;
+  padding:0!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+}
+#vocabularyCalendarView .vocabulary-calendar-word-group>summary>.kiwi-chevron{
+  justify-self:end!important;
+  margin:0!important;
+}
+#vocabularyCalendarView .vocabulary-calendar-group-body{
+  padding:0 0 18px!important;
+}
+#vocabularyCalendarView .vocabulary-calendar-group-action{
+  width:calc(100% - 20px)!important;
+  min-height:42px!important;
+  margin:20px auto 2px!important;
+}
