@@ -3916,3 +3916,85 @@ body.vocabulary-bank-lassoing{
   border-color:#d5e7da!important;
   background:#fbfdfb!important;
 }
+
+
+/* V9.5 — rebalance Calendar header, controls, illustration and legend */
+#vocabularyCalendarView{
+  padding-top:0;
+}
+#screenVocabulary .vocabulary-topbar{
+  min-height:28px;
+  margin:6px auto 0;
+}
+#screenVocabulary .vocabulary-calendar-heading{
+  align-items:center;
+  padding-top:10px;
+  padding-bottom:22px;
+}
+#screenVocabulary .vocabulary-calendar-heading>div:first-child{
+  align-self:center;
+}
+#screenVocabulary .vocabulary-heading-note{
+  align-self:center;
+  min-height:122px;
+  margin:0;
+}
+#screenVocabulary .vocabulary-calendar-head{
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+#screenVocabulary .vocabulary-calendar-plan-picker{
+  display:block;
+  margin-left:auto;
+}
+#screenVocabulary .vocabulary-calendar-plan-picker .kiwi-select-shell{
+  width:auto;
+  min-width:220px;
+}
+#screenVocabulary .vocabulary-calendar-plan-picker select{
+  min-width:220px;
+  min-height:42px;
+}
+#screenVocabulary .vocabulary-calendar-footer{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  min-height:38px;
+  padding-top:10px;
+}
+#screenVocabulary .vocabulary-calendar-footer .vocabulary-calendar-legend{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0;
+  padding:4px;
+}
+@media(max-width:1060px){
+  #screenVocabulary .vocabulary-calendar-heading{
+    gap:18px;
+  }
+  #screenVocabulary .vocabulary-heading-note{
+    min-height:116px;
+  }
+}
+@media(max-width:620px){
+  #screenVocabulary .vocabulary-calendar-head{
+    align-items:stretch;
+    flex-direction:column;
+  }
+  #screenVocabulary .vocabulary-calendar-plan-picker,
+  #screenVocabulary .vocabulary-calendar-plan-picker .kiwi-select-shell,
+  #screenVocabulary .vocabulary-calendar-plan-picker select{
+    width:100%;
+    min-width:0;
+  }
+  #screenVocabulary .vocabulary-calendar-footer{
+    justify-content:flex-start;
+  }
+  #screenVocabulary .vocabulary-calendar-footer .vocabulary-calendar-legend{
+    justify-content:flex-start;
+  }
+}
