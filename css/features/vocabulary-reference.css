@@ -3817,12 +3817,25 @@ body.vocabulary-bank-lassoing{
   font-weight:800;
 }
 .vocabulary-calendar-word-group>summary>.kiwi-chevron{
-  flex:0 0 auto;
+  position:relative;
+  display:inline-block;
+  width:10px;
+  height:10px;
+  flex:0 0 10px;
   margin-left:2px;
-  color:#e58aa0;
-  transition:transform .18s ease;
+  border-right:2px solid #e58aa0;
+  border-bottom:2px solid #e58aa0;
+  color:transparent;
+  opacity:1;
+  transform:rotate(45deg);
+  transform-origin:50% 50%;
+  transition:transform .18s ease,border-color .18s ease;
 }
-.vocabulary-calendar-word-group[open]>summary>.kiwi-chevron{transform:rotate(180deg)}
+.vocabulary-calendar-word-group>summary>.kiwi-chevron::before,
+.vocabulary-calendar-word-group>summary>.kiwi-chevron::after{
+  content:none!important;
+}
+.vocabulary-calendar-word-group[open]>summary>.kiwi-chevron{transform:rotate(225deg)}
 .vocabulary-calendar-group-body{
   padding:0 0 13px;
 }
