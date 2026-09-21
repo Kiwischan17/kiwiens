@@ -1000,6 +1000,21 @@ body:has(#screenVocabulary.active) .site-footer span:first-child {
   );
   content:"";
 }
+.vocabulary-day-card::after{
+  position:absolute;
+  z-index:-1;
+  top:-82px;
+  right:-68px;
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 38% 62%,rgba(247,190,201,.2) 0 24%,transparent 25%),
+    radial-gradient(circle at center,transparent 0 52%,rgba(231,135,154,.09) 53% 54%,transparent 55%);
+  content:"";
+  pointer-events:none;
+}
+
 /* One light gradient frame for the review content */
 .vocabulary-review-body{
   border:1px solid rgba(229,160,176,.15);
