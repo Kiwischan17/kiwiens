@@ -10,7 +10,7 @@
 >
 <title>Kiwi's English · Learning Workspace</title>
 
-<link rel="stylesheet" href="/css/main.css?v=20260921-calendar-legend-sync-1">
+<link rel="stylesheet" href="/css/main.css?v=20260921-calendar-layout-balance-1">
 
 </head>
 
@@ -298,7 +298,6 @@
           <header class="vocabulary-topbar">
             <button class="vocabulary-menu-button" id="vocabularyMenuButton" type="button" aria-label="Mở điều hướng" aria-expanded="false">☰</button>
             <div class="vocabulary-breadcrumb"><span>Vocabulary Lab</span><i>/</i><b id="vocabularyCurrentViewLabel">Calendar</b></div>
-            <label class="vocabulary-set-picker"><select id="vocabularyActiveSet"><option value="all">Tất cả kế hoạch</option></select></label>
           </header>
     
           <div class="vocabulary-view active" id="vocabularyCalendarView" data-vocabulary-panel="calendar">
@@ -315,10 +314,13 @@
               <section class="vocabulary-calendar-card" aria-label="Lịch học từ vựng">
                 <div class="vocabulary-calendar-head">
                   <div class="vocabulary-month-controls"><button type="button" id="vocabularyPreviousMonth" aria-label="Tháng trước">‹</button><h2 id="vocabularyCalendarMonth"></h2><button type="button" id="vocabularyNextMonth" aria-label="Tháng sau">›</button></div>
-                  <div class="vocabulary-calendar-legend"><span><i class="study"></i>Study</span><span><i class="carry"></i>Carry</span><span><i class="review"></i>Review</span><span><i class="studied"></i>Studied</span></div>
+                  <label class="vocabulary-set-picker vocabulary-calendar-plan-picker"><select id="vocabularyActiveSet"><option value="all">Tất cả kế hoạch</option></select></label>
                 </div>
                 <div class="vocabulary-calendar-weekdays"><span>Thứ Hai</span><span>Thứ Ba</span><span>Thứ Tư</span><span>Thứ Năm</span><span>Thứ Sáu</span><span>Thứ Bảy</span><span>Chủ Nhật</span></div>
                 <div class="vocabulary-calendar-grid" id="vocabularyCalendarGrid"></div>
+                <div class="vocabulary-calendar-footer">
+                  <div class="vocabulary-calendar-legend"><span><i class="study"></i>Study</span><span><i class="carry"></i>Carry</span><span><i class="review"></i>Review</span><span><i class="studied"></i>Studied</span></div>
+                </div>
               </section>
     
               <div class="vocabulary-calendar-rail">
