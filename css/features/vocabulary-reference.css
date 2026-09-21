@@ -4080,19 +4080,17 @@ body.vocabulary-bank-lassoing{
 /* V9.7 — explicit calendar dots prevent pseudo-element distortion */
 #vocabularyCalendarView .vocabulary-calendar-tag::before{content:none!important;display:none!important}
 #vocabularyCalendarView .vocabulary-calendar-tag-dot{
-  display:inline-block!important;
-  width:6px!important;
-  height:6px!important;
-  min-width:6px!important;
-  min-height:6px!important;
-  flex:0 0 6px!important;
+  display:block!important;
+  width:7px!important;
+  height:7px!important;
+  min-width:7px!important;
+  min-height:7px!important;
+  flex:0 0 7px!important;
   padding:0!important;
   margin:0!important;
-  border:0!important;
-  border-radius:50%!important;
-  background:currentColor!important;
-  box-shadow:none!important;
-  transform:none!important;
-  box-sizing:border-box!important;
-  line-height:0!important;
+  overflow:visible!important;
+  color:inherit!important;
+}
+#vocabularyCalendarView .vocabulary-calendar-tag-dot circle{
+  fill:currentColor!important;
 }
