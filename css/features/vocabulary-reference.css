@@ -3688,7 +3688,7 @@ body.vocabulary-bank-lassoing{
 .vocabulary-fc-source-options>button small{margin:0;color:#8390a2;font-size:10px}
 .vocabulary-fc-source-options>button i{width:20px;color:#dc6682;font-size:13px;font-style:normal;text-align:center}
 .vocabulary-fc-source-trigger>.kiwi-chevron{margin-right:3px}
-.vocabulary-fc-source-trigger[aria-expanded="true"]>.kiwi-chevron{transform:rotate(180deg)}
+.vocabulary-fc-source-trigger[aria-expanded="true"]>.kiwi-chevron{transform:rotate(225deg)}
 .vocabulary-fc-source-static-row .vocabulary-fc-choose-words{justify-self:end}
 @media(max-width:680px){
   .vocabulary-fc-source-static-row,.vocabulary-fc-source-trigger{min-height:70px;padding:11px 13px}
