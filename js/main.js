@@ -495,21 +495,28 @@ kiwiUpgradeDropdownChevrons();
 /* Global KIWI close buttons --------------------------------------------- */
 function kiwiUpgradeCloseButtons(root=document) {
   const scope=root?.querySelectorAll ? root : document;
+  const selector='button[aria-label*="Đóng" i],button[aria-label*="Close" i],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2,.vocabulary-add-direct-close';
   const buttons=new Set([
-    ...scope.querySelectorAll('button[aria-label*="Đóng" i],button[aria-label*="Close" i],button[data-close-vocabulary-modal],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2'),
-    ...(scope.matches?.('button[aria-label*="Đóng" i],button[aria-label*="Close" i],button[data-close-vocabulary-modal],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2')?[scope]:[])
+    ...scope.querySelectorAll(selector),
+    ...(scope.matches?.(selector)?[scope]:[])
   ]);
 
   scope.querySelectorAll("button").forEach(button=>{
     const text=(button.textContent||"").trim();
-    if(["×","✕","✖","X"].includes(text))buttons.add(button);
+    if(["×","✕","✖","X"].includes(text) && !button.matches("[data-close-vocabulary-modal]:not(.vocabulary-add-direct-close)"))buttons.add(button);
   });
 
   buttons.forEach(button=>{
-    if(button.classList.contains("kiwi-close-button"))return;
+    if(button.matches("[data-close-vocabulary-modal]:not(.vocabulary-add-direct-close)"))return;
     button.classList.add("kiwi-close-button");
     button.textContent="×";
     if(!button.getAttribute("aria-label"))button.setAttribute("aria-label","Close");
+  });
+
+  scope.querySelectorAll('button[data-close-vocabulary-modal]:not(.vocabulary-add-direct-close)').forEach(button=>{
+    button.classList.remove("kiwi-close-button");
+    if(["×","✕","✖","X"].includes((button.textContent||"").trim()))button.textContent="Cancel";
+    if((button.getAttribute("aria-label")||"").toLowerCase()==="close")button.removeAttribute("aria-label");
   });
 }
 
