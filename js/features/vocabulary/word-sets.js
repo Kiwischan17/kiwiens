@@ -184,12 +184,15 @@ vocabularyFlashcardDueWordsForDate=function(date){
 };
 
 vocabularyFlashcardCalendarWords=function(date){
+  const key=vocabularyDateKey(date);
   const entries=vocabularySchedulerEntriesForDate(date);
-  const fresh=entries.filter(entry=>entry.status==="new").map(entry=>entry.word);
+  const newEntries=entries.filter(entry=>entry.status==="new");
+  const study=newEntries.filter(entry=>(entry.plannedDates||[]).includes(key)).map(entry=>entry.word);
+  const carry=newEntries.filter(entry=>!(entry.plannedDates||[]).includes(key)).map(entry=>entry.word);
   const review=entries.filter(entry=>entry.status==="review").map(entry=>entry.word);
   const studied=vocabularyStudiedWordsForCalendarDate(date);
-  const all=[...new Map([...fresh,...review].map(word=>[word.id,word])).values()];
-  return {fresh,review,studied,all}
+  const all=[...new Map([...study,...carry,...review].map(word=>[word.id,word])).values()];
+  return {fresh:study,study,carry,review,studied,all}
 };
 
 vocabularyFlashcardDueWords=function(){
@@ -233,27 +236,32 @@ vocabularyRenderSelectedDay=function(){
   dateLabel.textContent=vocabularyFormatDate(vocabularySelectedDate);
   todayBadge?.classList.toggle("hidden",!isToday);
 
-  const total=groups.fresh.length?Math.max(5,groups.fresh.length):0;
+  const studyTime=groups.study.length?Math.max(5,groups.study.length):0;
+  const carryTime=groups.carry.length?Math.max(3,groups.carry.length):0;
   const reviewTime=groups.review.length?Math.max(4,Math.ceil(groups.review.length*.7)):0;
   const totalEl=vocabularyElement("#vocabularyTotalTime");
-  if(totalEl)totalEl.textContent=(total+reviewTime)+" phút";
+  if(totalEl)totalEl.textContent=(studyTime+carryTime+reviewTime)+" phút";
 
-  const renderWords=(title,words,type,emptyCopy)=>'<section class="vocabulary-calendar-word-group '+type+'"><div class="vocabulary-calendar-word-head"><div><span class="vocabulary-calendar-word-dot"></span><strong>'+title+'</strong></div><em>'+words.length+'</em></div>'+(words.length?'<div class="vocabulary-calendar-word-list">'+words.map(word=>'<button type="button" class="vocabulary-calendar-word '+type+'" data-calendar-word="'+word.id+'"><b>'+vocabularyEscape(word.word)+'</b><small>'+vocabularyEscape(word.meaning||"")+'</small><span>›</span></button>').join("")+'</div>':'<p class="vocabulary-calendar-word-empty">'+emptyCopy+'</p>')+'</section>';
+  const renderWords=(title,words,type,emptyCopy,actionLabel)=>{
+    const wordMarkup=words.length
+      ? '<div class="vocabulary-calendar-word-list">'+words.map(word=>'<button type="button" class="vocabulary-calendar-word '+type+'" data-calendar-word="'+word.id+'"><b>'+vocabularyEscape(word.word)+'</b><small>'+vocabularyEscape(word.meaning||"")+'</small><span>›</span></button>').join("")+'</div>'
+      : '<p class="vocabulary-calendar-word-empty">'+emptyCopy+'</p>';
+    const action=words.length?'<button type="button" class="vocabulary-calendar-group-action" data-calendar-start="'+type+'"><span aria-hidden="true">▶</span> '+actionLabel+'</button>':'';
+    return '<details class="vocabulary-calendar-word-group '+type+'" open><summary><div><span class="vocabulary-calendar-word-dot"></span><strong>'+title+'</strong></div><span class="vocabulary-calendar-group-meta"><em>'+words.length+'</em><i aria-hidden="true">⌄</i></span></summary><div class="vocabulary-calendar-group-body">'+wordMarkup+action+'</div></details>'
+  };
 
-  if(!groups.fresh.length&&!groups.review.length&&!groups.studied.length){
+  if(!groups.study.length&&!groups.carry.length&&!groups.review.length&&!groups.studied.length){
     list.innerHTML='<div class="vocabulary-session-empty"><span class="vocabulary-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/></svg></span><div><strong>No words scheduled for this day.</strong><span>A word appears only once in its own learning/review lifecycle.</span></div></div>'
   }else{
     list.innerHTML=
-      renderWords("New words",groups.fresh,"new","No new words scheduled.")+
-      renderWords("Due for review",groups.review,"review","No words are due for review.")+
-      renderWords("Studied today",groups.studied,"studied","No words recorded as studied.")
+      renderWords("Study",groups.study,"study","No new words scheduled.","Start study")+
+      renderWords("Carry",groups.carry,"carry","No carried words for this day.","Start carry")+
+      renderWords("Due for review",groups.review,"review","No words are due for review.","Start review")+
+      renderWords("Studied today",groups.studied,"studied","No words recorded as studied.","Review studied")
   }
 
   const start=vocabularyElement("#vocabularyStartSession");
-  if(start){
-    start.disabled=!groups.all.length;
-    start.innerHTML=groups.all.length?'<span aria-hidden="true">▶</span> Set up review':'No words to review'
-  }
+  if(start){start.classList.add("hidden");start.disabled=true}
 
   const summary=vocabularyElement("#vocabularyCalendarPlanSummary");
   if(summary){
@@ -263,12 +271,15 @@ vocabularyRenderSelectedDay=function(){
   }
 };
 
-vocabularyStartCalendarReview=function(){
+vocabularyStartCalendarGroup=function(type="review"){
   const key=vocabularyDateKey(vocabularySelectedDate);
-  const words=vocabularyFlashcardCalendarWords(vocabularySelectedDate).all;
+  const groups=vocabularyFlashcardCalendarWords(vocabularySelectedDate);
+  const words=type==="study"?groups.study:type==="carry"?groups.carry:type==="studied"?groups.studied:groups.review;
   if(!words.length)return;
+  const labels={study:"Study",carry:"Carry",review:"Review",studied:"Studied"};
   vocabularySwitchView("flashcards");
-  vocabularyFlashcardSource={type:"calendar",id:key,label:vocabularySameDate(vocabularySelectedDate,new Date())?"Today's Review":"Review · "+vocabularySelectedDate.toLocaleDateString("vi-VN")};
+  vocabularyFlashcardReturnView="calendar";
+  vocabularyFlashcardSource={type:"calendar",id:key,label:(labels[type]||"Review")+" · "+vocabularySelectedDate.toLocaleDateString("vi-VN"),wordIds:words.map(word=>word.id)};
   vocabularyFlashcardFocus="";
   vocabularyFlashcardModes=new Set();
   vocabularyFlashcardMode="";
@@ -276,6 +287,7 @@ vocabularyStartCalendarReview=function(){
   vocabularyFlashcardShow("setup");
   vocabularyRenderFlashcardSetup()
 };
+vocabularyStartCalendarReview=function(){vocabularyStartCalendarGroup("review")};
 
 vocabularyStartTodayReview=function(){
   const words=vocabularyFlashcardCalendarWords(new Date()).all;
