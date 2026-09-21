@@ -71,7 +71,7 @@ function vocabularyScheduleFor(date){
 function vocabularyFilteredWords(){
   const query=vocabularyNormalize(vocabularyElement("#vocabularySearch")?.value);
   const topic=vocabularyElement("#vocabularyTopicFilter")?.value||"all";
-  return vocabularyWords.filter(item=>{const matchesTopic=topic==="all"||item.topic===topic;const searchable=[item.word,item.meaning,item.example,item.topic].map(vocabularyNormalize).join(" ");return matchesTopic&&(!query||searchable.includes(query))});
+  return vocabularyWords.filter(item=>{const matchesTopic=topic==="all"||item.topic===topic;const searchable=[item.word,item.ipa,item.meaning,item.example,item.topic].map(vocabularyNormalize).join(" ");return matchesTopic&&(!query||searchable.includes(query))});
 }
 
 function vocabularyUpdateStats(){
@@ -100,14 +100,14 @@ function vocabularyRenderWordBank(){
 }
 
 function vocabularyResetForm(){vocabularyElement("#vocabularyForm")?.reset();vocabularyEditingId="";const submit=vocabularyElement("#vocabularySubmit");if(submit)submit.textContent="Thêm vào Word Bank";vocabularyElement("#vocabularyCancelEdit")?.classList.add("hidden")}
-function vocabularyEditWord(id){const item=vocabularyWords.find(word=>word.id===id);if(!item)return;vocabularyEditingId=id;vocabularyElement("#vocabularyWord").value=item.word||"";vocabularyElement("#vocabularyMeaning").value=item.meaning||"";vocabularyElement("#vocabularyExample").value=item.example||"";vocabularyElement("#vocabularyTopic").value=item.topic||"";vocabularyElement("#vocabularySubmit").textContent="Lưu thay đổi";vocabularyElement("#vocabularyCancelEdit").classList.remove("hidden");vocabularyElement("#vocabularyWord").focus()}
+function vocabularyEditWord(id){const item=vocabularyWords.find(word=>word.id===id);if(!item)return;vocabularyEditingId=id;vocabularyElement("#vocabularyWord").value=item.word||"";const ipaInput=vocabularyElement("#vocabularyIpa");if(ipaInput)ipaInput.value=item.ipa||"";vocabularyElement("#vocabularyMeaning").value=item.meaning||"";vocabularyElement("#vocabularyExample").value=item.example||"";vocabularyElement("#vocabularyTopic").value=item.topic||"";vocabularyElement("#vocabularySubmit").textContent="Lưu thay đổi";vocabularyElement("#vocabularyCancelEdit").classList.remove("hidden");vocabularyElement("#vocabularyWord").focus()}
 
 async function vocabularySubmitWord(event){
   event.preventDefault();
-  const word=vocabularyElement("#vocabularyWord").value.trim();const meaning=vocabularyElement("#vocabularyMeaning").value.trim();const example=vocabularyElement("#vocabularyExample").value.trim();const topic=vocabularyElement("#vocabularyTopic").value.trim();
+  const word=vocabularyElement("#vocabularyWord").value.trim();const ipa=vocabularyElement("#vocabularyIpa")?.value.trim()||"";const meaning=vocabularyElement("#vocabularyMeaning").value.trim();const example=vocabularyElement("#vocabularyExample").value.trim();const topic=vocabularyElement("#vocabularyTopic").value.trim();
   if(!word||!meaning){vocabularyShowMessage("Vui lòng nhập từ và nghĩa trước khi lưu.");return}
   const existing=vocabularyWords.find(item=>item.id===vocabularyEditingId);
-  const item={id:existing?.id||createVocabularyWordId(),word,meaning,example,topic,createdAt:existing?.createdAt||Date.now(),updatedAt:Date.now()};
+  const item={id:existing?.id||createVocabularyWordId(),word,ipa,meaning,example,topic,createdAt:existing?.createdAt||Date.now(),updatedAt:Date.now()};
   try{await saveVocabularyWord(item);await vocabularyRefresh();vocabularyResetForm();vocabularyShowMessage(existing?"Đã cập nhật từ vựng.":"Đã thêm từ vào Word Bank.",true)}catch(error){console.error("Could not save vocabulary word:",error);vocabularyShowMessage("Không thể lưu từ vựng. Vui lòng thử lại.")}
 }
 
