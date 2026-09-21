@@ -4175,3 +4175,11 @@ body.vocabulary-bank-lassoing{
 #screenVocabulary .vocabulary-calendar-card *{
   box-sizing:border-box;
 }
+
+
+/* V9.11 — visually center the Calendar illustration in the white header space */
+@media(min-width:1061px){
+  #screenVocabulary .vocabulary-calendar-heading .vocabulary-heading-note{
+    transform:translateY(18px);
+  }
+}
