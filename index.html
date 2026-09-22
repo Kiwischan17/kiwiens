@@ -10,7 +10,7 @@
 >
 <title>Kiwi's English · Learning Workspace</title>
 
-<link rel="stylesheet" href="/css/main.css?v=20260921-flashcards-gap-clean-1">
+<link rel="stylesheet" href="/css/main.css?v=20260922-dictation-1">
 
 </head>
 
@@ -933,12 +933,13 @@
             <span class="card-arrow">→</span>
           </button>
 
-          <div class="choice-card disabled">
-            <span class="coming-soon">Coming soon</span>
+          <button class="choice-card featured" type="button" data-route="listening">
+            <span class="availability">Available now</span>
             <span class="choice-art"><svg viewBox="0 0 160 96"><use href="#art-listening"></use></svg></span>
             <h3>Listening</h3>
             <p>Nghe theo Part, bắt từ khóa và luyện chép chính tả.</p>
-          </div>
+            <span class="card-arrow">→</span>
+          </button>
 
           <div class="choice-card disabled">
             <span class="coming-soon">Coming soon</span>
@@ -947,6 +948,142 @@
             <p>Ngữ pháp, từ vựng và chiến thuật đọc nhanh.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="app-screen" id="screenListening">
+      <div class="landing-wrap">
+        <button class="back-button" type="button" data-route="skills">
+          ← Quay lại TOEIC
+        </button>
+
+        <div class="path-line">
+          <button type="button" data-route="exams">TOEIC</button>
+          <span>›</span><b>Listening</b>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">LISTENING PRACTICE</div>
+            <h1>Hôm nay luyện gì?</h1>
+            <p class="sub">Nghe chủ động, bắt âm và kiểm tra chính xác những gì mình nghe được.</p>
+          </div>
+        </div>
+
+        <div class="choice-grid">
+          <button class="choice-card featured" type="button" data-route="dictation">
+            <span class="availability">Available now</span>
+            <span class="choice-art"><svg viewBox="0 0 160 96"><use href="#art-listening"></use></svg></span>
+            <h3>Dictation</h3>
+            <p>Nghe từng câu, chép lại và xem chính xác mình bỏ lỡ âm nào.</p>
+            <span class="card-arrow">→</span>
+          </button>
+
+          <div class="choice-card disabled">
+            <span class="coming-soon">Coming soon</span>
+            <span class="choice-art"><svg viewBox="0 0 160 96"><use href="#art-questions"></use></svg></span>
+            <h3>Keyword Catch</h3>
+            <p>Luyện bắt thông tin quan trọng mà không cần nghe rõ từng từ.</p>
+          </div>
+
+          <div class="choice-card disabled">
+            <span class="coming-soon">Coming soon</span>
+            <span class="choice-art"><svg viewBox="0 0 160 96"><use href="#art-general"></use></svg></span>
+            <h3>TOEIC Listening Sets</h3>
+            <p>Luyện theo Part với nhịp độ và cấu trúc gần bài thi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-screen" id="screenDictation">
+      <div class="dictation-wrap">
+        <div class="path-line">
+          <button type="button" data-route="exams">TOEIC</button>
+          <span>›</span>
+          <button type="button" data-route="listening">Listening</button>
+          <span>›</span><b>Dictation</b>
+        </div>
+
+        <header class="dictation-hero">
+          <div>
+            <span class="dictation-chip">✦ TOEIC Listening</span>
+            <h1>Dictation Studio</h1>
+            <p>Nghe từng câu, gõ lại những gì em nghe được, rồi so từng từ để biết chính xác mình đang bị hụt ở đâu.</p>
+          </div>
+          <button class="btn" type="button" data-route="listening">← Listening Lab</button>
+        </header>
+
+        <section class="dictation-panel dictation-setup" id="dictationSetup">
+          <div class="dictation-editor">
+            <span class="dictation-section-label">01 · Source</span>
+            <h2>Chuẩn bị đoạn nghe</h2>
+            <p>Dán một đoạn tiếng Anh. ENS sẽ tự tách câu và đọc từng câu bằng giọng trình duyệt để em chép chính tả.</p>
+            <textarea id="dictationSourceText" spellcheck="false" placeholder="Paste an English passage here…"></textarea>
+            <div class="dictation-actions">
+              <div class="dictation-actions-left">
+                <button class="dictation-button" id="dictationLoadSample" type="button">Use sample</button>
+              </div>
+              <button class="dictation-button primary" id="dictationStart" type="button">Start dictation →</button>
+            </div>
+            <p class="dictation-message" id="dictationMessage" aria-live="polite"></p>
+          </div>
+
+          <aside class="dictation-side">
+            <span class="dictation-section-label">HOW IT WORKS</span>
+            <h3>One sentence at a time</h3>
+            <p>Transcript luôn được ẩn cho tới khi em submit câu trả lời.</p>
+            <div class="dictation-notes">
+              <div class="dictation-note"><b>1</b><span>Nghe câu hiện tại và replay bao nhiêu lần tùy ý.</span></div>
+              <div class="dictation-note"><b>2</b><span>Gõ lại câu em nghe được, không cần quá lo dấu câu.</span></div>
+              <div class="dictation-note"><b>3</b><span>ENS chấm độ giống và highlight từ đúng, sai, thiếu hoặc thừa.</span></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="dictation-panel dictation-session hidden" id="dictationSession">
+          <div class="dictation-session-head">
+            <span id="dictationProgress">Sentence 1 of 1</span>
+            <label class="dictation-rate">Speed
+              <select id="dictationRate">
+                <option value="0.7">0.70×</option>
+                <option value="0.8">0.80×</option>
+                <option value="0.9" selected>0.90×</option>
+                <option value="1">1.00×</option>
+              </select>
+            </label>
+          </div>
+          <div class="dictation-progress-track"><i id="dictationProgressBar"></i></div>
+
+          <div class="dictation-listen-card">
+            <button class="dictation-play" id="dictationPlay" type="button" aria-label="Play current sentence">▶</button>
+            <h2>Listen carefully</h2>
+            <p>Replay freely. The transcript stays hidden until you check.</p>
+          </div>
+
+          <div class="dictation-answer-area">
+            <label for="dictationAnswer">What did you hear?</label>
+            <textarea id="dictationAnswer" spellcheck="false" autocomplete="off" placeholder="Type the sentence here…"></textarea>
+            <div class="dictation-answer-actions">
+              <button class="dictation-button primary" id="dictationCheck" type="button">Check answer</button>
+              <button class="dictation-button primary hidden" id="dictationNext" type="button">Next sentence →</button>
+            </div>
+          </div>
+
+          <div class="dictation-feedback hidden" id="dictationFeedback"></div>
+        </section>
+
+        <section class="dictation-panel dictation-summary hidden" id="dictationSummary">
+          <div class="dictation-summary-top">
+            <span>SESSION COMPLETE</span>
+            <strong id="dictationFinalScore">0%</strong>
+            <p id="dictationFinalCopy">0 sentences completed</p>
+          </div>
+          <div class="dictation-summary-list" id="dictationSummaryList"></div>
+          <div class="dictation-summary-actions">
+            <button class="dictation-button primary" id="dictationRestart" type="button">Practice another passage</button>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -1669,7 +1806,7 @@
 <script src="/js/features/read-aloud/shadowing.js"></script>
 <script src="/js/features/vocabulary/storage.js?v=20260920-sets-context-2"></script>
 <script src="/js/features/vocabulary/index.js?v=20260921-recipe-context-delete-1"></script>
-<script src="/js/features/vocabulary/word-sets.js?v=20260921-single-active-plan-delete-1"></script>
+<script src="/js/features/vocabulary/word-sets.js?v=20260921-single-active-plan-delete-1"></script>\n<script src="/js/features/dictation/index.js?v=20260922-dictation-1"></script>
 <script src="/js/main.js?v=20260921-record-arrow-restore-1"></script>
 
 </body>
