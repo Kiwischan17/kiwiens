@@ -5,6 +5,8 @@ const appRoutes = {
   exams:"screenExams",
   skills:"screenSkills",
   speaking:"screenSpeaking",
+  listening:"screenListening",
+  dictation:"screenDictation",
   practice:"screenPractice",
   practiceLab:"screenPracticeLab",
   vocabulary:"screenVocabulary",
@@ -16,6 +18,8 @@ const routeTitles = {
   exams:"Khóa học · Kiwi's English",
   skills:"TOEIC · Kiwi's English",
   speaking:"TOEIC Speaking · Kiwi's English",
+  listening:"TOEIC Listening · Kiwi's English",
+  dictation:"Dictation Studio · Kiwi's English",
   practice:"Read Aloud Studio · Kiwi's English",
   practiceLab:"Practice Lab · Kiwi's English",
   vocabulary:"Vocabulary Lab · Kiwi's English",
@@ -27,6 +31,8 @@ const routeGroups = {
   exams:"exams",
   skills:"exams",
   speaking:"exams",
+  listening:"exams",
+  dictation:"exams",
   practice:"practiceLab",
   practiceLab:"practiceLab",
   vocabulary:"practiceLab",
@@ -76,6 +82,10 @@ function showScreen(route, updateHistory = true) {
     $("#screenPractice").classList.contains("active") &&
     route !== "practice";
 
+  const leavingDictation =
+    $("#screenDictation")?.classList.contains("active") &&
+    route !== "dictation";
+
   if (leavingPractice) {
     stopPlayback();
 
@@ -84,6 +94,10 @@ function showScreen(route, updateHistory = true) {
     }
 
     setRecordPanelOpen(false);
+  }
+
+  if (leavingDictation && typeof dictationStopAudio === "function") {
+    dictationStopAudio();
   }
 
   document
@@ -110,6 +124,10 @@ function showScreen(route, updateHistory = true) {
     showMySpaceOverview();
     renderMySpaceRecordings();
     renderAudioLibrary();
+  }
+
+  if (route === "dictation" && typeof initDictation === "function") {
+    initDictation();
   }
 
   if (
