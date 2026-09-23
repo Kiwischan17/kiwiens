@@ -432,7 +432,6 @@ function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   const ids=vocabularyContextSetIds();
   const multiple=ids.length>1;const current=vocabularyGetSet(id);const folderOnly=current?.kind==="folder"&&!(current.wordIds||[]).length;
   document.querySelectorAll("#vocabularySetContextMenu [data-single-set-action]").forEach(button=>button.classList.toggle("hidden",multiple));
-  document.querySelectorAll("#vocabularySetContextMenu [data-folder-set-action]").forEach(button=>button.classList.toggle("hidden",multiple||current?.kind!=="folder"));
   document.querySelectorAll('#vocabularySetContextMenu [data-set-menu-action="review"],#vocabularySetContextMenu [data-set-menu-action="plan"]').forEach(button=>button.classList.toggle("hidden",folderOnly||multiple));
   const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+ids.length+" mục":(folderOnly?"Xóa Folder":"Xóa Word Set");
   vocabularyPositionContextMenu(vocabularyElement("#vocabularySetContextMenu"),x,y)
