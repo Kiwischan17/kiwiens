@@ -423,22 +423,24 @@ function vocabularyPositionContextMenu(menu,x,y){
   menu.style.top=Math.max(gap,Math.min(y,window.innerHeight-bounds.height-gap))+"px";
 }
 
+function vocabularyContextSetIds(){
+  if(vocabularyContextSetId&&vocabularySelectedSetIds.has(vocabularyContextSetId))return [...vocabularySelectedSetIds];
+  return vocabularyContextSetId?[vocabularyContextSetId]:[]
+}
 function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   vocabularyContextSetId=id;vocabularyCloseWordContextMenu();
-  if(!preserveSelection&&!vocabularySelectedSetIds.has(id)){
-    vocabularySelectedSetIds.clear();vocabularySelectedSetIds.add(id);
-    vocabularyOpenSetId?vocabularyRenderSetDetail(vocabularyOpenSetId):vocabularyRenderFolders()
-  }
-  const multiple=vocabularySelectedSetIds.size>1;const current=vocabularyGetSet(id);const folderOnly=current?.kind==="folder"&&!(current.wordIds||[]).length;
+  const ids=vocabularyContextSetIds();
+  const multiple=ids.length>1;const current=vocabularyGetSet(id);const folderOnly=current?.kind==="folder"&&!(current.wordIds||[]).length;
   document.querySelectorAll("#vocabularySetContextMenu [data-single-set-action]").forEach(button=>button.classList.toggle("hidden",multiple));
+  document.querySelectorAll("#vocabularySetContextMenu [data-folder-set-action]").forEach(button=>button.classList.toggle("hidden",multiple||current?.kind!=="folder"));
   document.querySelectorAll('#vocabularySetContextMenu [data-set-menu-action="review"],#vocabularySetContextMenu [data-set-menu-action="plan"]').forEach(button=>button.classList.toggle("hidden",folderOnly||multiple));
-  const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+vocabularySelectedSetIds.size+" mục":(folderOnly?"Xóa Folder":"Xóa Word Set");
+  const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+ids.length+" mục":(folderOnly?"Xóa Folder":"Xóa Word Set");
   vocabularyPositionContextMenu(vocabularyElement("#vocabularySetContextMenu"),x,y)
 }
 function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden");vocabularyElement("#vocabularySetContextTargets")?.classList.add("hidden")}
 function vocabularyRenderSetContextTargets(){
   const box=vocabularyElement("#vocabularySetContextTargets");if(!box)return;
-  const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[vocabularyContextSetId];
+  const ids=vocabularyContextSetIds();
   const invalid=new Set(ids);ids.forEach(id=>vocabularySetDescendantIds(id).forEach(child=>invalid.add(child)));
   const options=vocabularySets.filter(set=>!invalid.has(set.id));
   box.innerHTML='<button type="button" data-set-move-target="">Word Sets</button>'+options.map(set=>'<button type="button" data-set-move-target="'+set.id+'">'+vocabularyEscape(set.name)+'</button>').join("");
@@ -641,13 +643,14 @@ function vocabularyUsePlanHistory(key){
   vocabularyUpdatePlanSummary();
 }
 function vocabularyHandleContextAction(action){
-  const id=vocabularyContextSetId;const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[id];
+  const id=vocabularyContextSetId;const ids=vocabularyContextSetIds();
   if(action==="move"){vocabularyRenderSetContextTargets();vocabularyElement("#vocabularySetContextTargets")?.classList.toggle("hidden");return}
   vocabularyCloseContextMenu();
   if(action==="open")vocabularyOpenSet(id);
   if(action==="review"){vocabularySwitchView("flashcards");vocabularyOpenFlashcardSetup("word-set",id,{returnView:"word-sets"})}
   if(action==="plan")vocabularyOpenPlanForSet(id);
   if(action==="rename")vocabularyOpenSetModal(id);
+  if(action==="color")vocabularyCycleSetColor([id]);
   if(action==="delete")vocabularyDeleteSets(ids);
   if(action==="clear"){vocabularySelectedSetIds.clear();vocabularyRenderFolders();if(vocabularyOpenSetId)vocabularyRenderSetDetail(vocabularyOpenSetId)}
 }
@@ -981,7 +984,7 @@ function vocabularyBindSetEvents(){
     }
     const fabAction=event.target.closest("[data-vocabulary-fab-action]");if(fabAction){event.stopPropagation();vocabularyHandleFabAction(fabAction.dataset.vocabularyFabAction);return}
     const createKind=event.target.closest("[data-set-create-kind]");if(createKind){event.stopPropagation();vocabularyToggleSetAddFab(false);vocabularyOpenSetModal("",createKind.dataset.setCreateKind,vocabularyOpenSetId||null);return}
-    const setMoveTarget=event.target.closest("[data-set-move-target]");if(setMoveTarget){event.stopPropagation();const ids=vocabularySelectedSetIds.size?[...vocabularySelectedSetIds]:[vocabularyContextSetId];vocabularyMoveSets(ids,setMoveTarget.dataset.setMoveTarget||null);return}
+    const setMoveTarget=event.target.closest("[data-set-move-target]");if(setMoveTarget){event.stopPropagation();const ids=vocabularyContextSetIds();vocabularyMoveSets(ids,setMoveTarget.dataset.setMoveTarget||null);return}
     const breadcrumb=event.target.closest("[data-set-breadcrumb]");if(breadcrumb){vocabularyOpenSet(breadcrumb.dataset.setBreadcrumb);return}
     if(event.target.closest("[data-set-breadcrumb-root]")){vocabularyCloseSet();return}
     if(!event.target.closest("#vocabularyAddFab"))vocabularyToggleAddFab(false);
@@ -1013,7 +1016,7 @@ function vocabularyBindSetEvents(){
   document.addEventListener("contextmenu",event=>{
     const bankWord=event.target.closest("[data-bank-word-id]");if(bankWord&&vocabularyElement("#vocabularyWordBankView")?.classList.contains("active")){event.preventDefault();const id=bankWord.dataset.bankWordId;if(!vocabularySelectedBankWordIds.has(id)){vocabularySelectedBankWordIds.clear();vocabularySelectedBankWordIds.add(id);vocabularyRenderWordBank()}vocabularyOpenBankContextMenu(event.clientX,event.clientY);return}
     const word=event.target.closest("[data-word-id]");if(word){event.preventDefault();vocabularyOpenWordContextMenu(word.dataset.wordId,event.clientX,event.clientY,vocabularySelectedWordIds.has(word.dataset.wordId));return}
-    const folder=event.target.closest("[data-set-id]");if(!folder)return;event.preventDefault();vocabularyOpenContextMenu(folder.dataset.setId,event.clientX,event.clientY,false)
+    const folder=event.target.closest("[data-set-id]");if(!folder)return;event.preventDefault();vocabularyOpenContextMenu(folder.dataset.setId,event.clientX,event.clientY,true)
   });
   let vocabularyDraggedSetId="";
   document.addEventListener("dragstart",event=>{
