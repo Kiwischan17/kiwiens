@@ -327,7 +327,13 @@ function vocabularyPrepareCards(shuffle=false,words=null){
 }
 function vocabularyCurrentWord(){const id=vocabularyFlashcardSession[vocabularyCurrentCard]?.id||vocabularyCardOrder[vocabularyCurrentCard];return vocabularyWords.find(item=>item.id===id)}
 function vocabularyCurrentFlashcardMode(){return vocabularyFlashcardSession[vocabularyCurrentCard]?.mode||vocabularyFlashcardMode}
-function vocabularySetFlashcardAnswered(answered=true){vocabularyFlashcardAnswered=answered;vocabularyElement("#vocabularyFlashcardRatings")?.classList.toggle("hidden",!answered)}
+function vocabularySetFlashcardAnswered(answered=true){
+  vocabularyFlashcardAnswered=answered;
+  const ratings=vocabularyElement("#vocabularyFlashcardRatings");
+  if(!ratings)return;
+  ratings.classList.remove("hidden");
+  ratings.classList.toggle("is-visible",answered)
+}
 function vocabularyFitFlashcardBack(){
   const back=vocabularyElement("#vocabularyFlashcardStage .vocabulary-flashcard-side.back");
   const content=back?.querySelector(".vocabulary-fc-back-content");
@@ -720,11 +726,17 @@ function initVocabulary(){
       if(flipCard.classList.contains("is-flipping"))return;
       vocabularyCardFlipped=!vocabularyCardFlipped;
       flipCard.classList.add("is-flipping");
-      requestAnimationFrame(()=>flipCard.classList.toggle("flipped",vocabularyCardFlipped));
+      requestAnimationFrame(()=>requestAnimationFrame(()=>flipCard.classList.toggle("flipped",vocabularyCardFlipped)));
       flipCard.setAttribute("aria-pressed",String(vocabularyCardFlipped));
       if(vocabularyCardFlipped)vocabularyFlashcardAnswered=true;
-      vocabularySetFlashcardAnswered(vocabularyFlashcardAnswered);
-      window.setTimeout(()=>flipCard.classList.remove("is-flipping"),520);
+      window.setTimeout(()=>vocabularySetFlashcardAnswered(vocabularyFlashcardAnswered),360);
+      const finishFlip=event=>{
+        if(event.target!==flipCard.querySelector(".back")&&event.target!==flipCard.querySelector(".front"))return;
+        flipCard.classList.remove("is-flipping");
+        flipCard.removeEventListener("transitionend",finishFlip)
+      };
+      flipCard.addEventListener("transitionend",finishFlip);
+      window.setTimeout(()=>{flipCard.classList.remove("is-flipping");flipCard.removeEventListener("transitionend",finishFlip)},720);
       return
     }
     const cardAction=event.target.closest("[data-vocabulary-card-action]");if(!cardAction)return;const action=cardAction.dataset.vocabularyCardAction;if(action==="previous")vocabularyMoveCard(-1);if(action==="next")vocabularyMoveCard(1);if(action==="shuffle")vocabularyPrepareCards(true);if(action==="speak"){const item=vocabularyCurrentWord();if(item)vocabularySpeak(item.word)}
