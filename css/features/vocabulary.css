@@ -456,6 +456,13 @@ body:has(#screenVocabulary.active) .site-footer span:first-child {
 
 .vocabulary-context-menu {padding:8px;border:1px solid rgba(214,201,194,.64);border-radius:15px;background:rgba(255,253,250,.96);box-shadow:var(--vl-shadow-float);backdrop-filter:blur(18px)}
 .vocabulary-context-menu button {min-height:38px;border-radius:9px;font-size:10px}.vocabulary-context-menu button:hover {background:#f8ebe9}
+.vocabulary-set-color-palette{display:grid;grid-template-columns:repeat(4,30px);gap:8px;padding:9px 7px 10px;border-top:1px solid rgba(214,201,194,.5);border-bottom:1px solid rgba(214,201,194,.5);margin:4px 0}
+.vocabulary-set-color-palette.hidden{display:none}
+.vocabulary-set-color-palette button{display:grid!important;width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;place-items:center;border:0!important;border-radius:9px!important;background:transparent!important}
+.vocabulary-set-color-palette button:hover{background:rgba(241,231,227,.8)!important}
+.vocabulary-set-color-palette button.active{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--vl-ink)}
+.vocabulary-set-color-palette span{display:block;width:22px;height:22px;border:1px solid rgba(39,51,70,.08);border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.vocabulary-set-color-palette .strawberry{background:#f2b7c2}.vocabulary-set-color-palette .peach{background:#f4c3aa}.vocabulary-set-color-palette .butter{background:#f2dda0}.vocabulary-set-color-palette .pistachio{background:#bdd6a5}.vocabulary-set-color-palette .mint{background:#aedad0}.vocabulary-set-color-palette .sky{background:#a9cfe2}.vocabulary-set-color-palette .lavender{background:#c9b6e6}.vocabulary-set-color-palette .cotton{background:#e9b9d7}
 
 .vocabulary-flashcard-view {grid-template-columns:minmax(0,1fr) 280px;gap:20px}.vocabulary-flashcard-panel {background:linear-gradient(145deg,rgba(255,253,250,.96),rgba(247,238,233,.76))}
 .vocabulary-flashcard-stage {min-height:410px;padding:28px;border-radius:20px;background:radial-gradient(circle at 50% 40%,rgba(250,224,229,.68),transparent 52%),linear-gradient(145deg,#f8f1eb,#fbf7f3)}
