@@ -363,7 +363,7 @@ function vocabularyRenderFlashcard(){
     const hasRecording=vocabularyFlashcardRecordingUrl&&vocabularyFlashcardRecordingWordId===item.id;
     stage.innerHTML='<div class="vocabulary-fc-card vocabulary-fc-speak"><span class="vocabulary-fc-card-label">SPEAK</span><h2>'+word+'</h2>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<p>'+example+'</p><button class="vocabulary-fc-mini-audio" type="button" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'<span>Hear model</span></button><button class="vocabulary-fc-mic'+(vocabularyFlashcardIsRecording?' recording':'')+'" type="button" data-fc-speak>'+vocabularyFlashcardIcon("mic")+'</button><span class="vocabulary-fc-mic-copy">'+(vocabularyFlashcardIsRecording?'Recording… tap to stop':(hasRecording?'Record again':'Tap to speak'))+'</span><div class="vocabulary-fc-recording '+(hasRecording?'':'hidden')+'" data-fc-recording-panel>'+(hasRecording?'<audio controls preload="metadata" src="'+vocabularyEscape(vocabularyFlashcardRecordingUrl)+'"></audio><div class="vocabulary-fc-recording-actions"><button type="button" data-fc-record-again>Record again</button><button type="button" data-fc-record-delete>Delete</button></div>':'')+'</div><div class="vocabulary-fc-feedback" data-fc-feedback></div></div>';return
   }
-  stage.innerHTML='<button class="vocabulary-fc-card vocabulary-fc-flip-card '+(vocabularyCardFlipped?"flipped":"")+'" type="button" data-vocabulary-flip aria-pressed="'+String(vocabularyCardFlipped)+'"><span class="vocabulary-flashcard-side front"><small>'+vocabularyEscape(item.topic||"ACTIVE RECALL")+'</small><strong>'+word+'</strong>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<span class="vocabulary-fc-card-sound" role="button" tabindex="0" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'</span><em>Tap to reveal</em></span><span class="vocabulary-flashcard-side back"><span class="vocabulary-fc-back-content"><small>'+word+'</small><strong>'+meaning+'</strong><p>'+example+'</p><em>How well did you remember it?</em></span></span></button>';
+  stage.innerHTML='<button class="vocabulary-fc-card vocabulary-fc-flip-card '+(vocabularyCardFlipped?"flipped":"")+'" type="button" data-vocabulary-flip aria-pressed="'+String(vocabularyCardFlipped)+'"><span class="vocabulary-fc-flip-inner"><span class="vocabulary-flashcard-side front"><small>'+vocabularyEscape(item.topic||"ACTIVE RECALL")+'</small><strong>'+word+'</strong>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<span class="vocabulary-fc-card-sound" role="button" tabindex="0" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'</span><em>Tap to reveal</em></span><span class="vocabulary-flashcard-side back"><span class="vocabulary-fc-back-content"><small>'+word+'</small><strong>'+meaning+'</strong><p>'+example+'</p><em>How well did you remember it?</em></span></span></span></button>';
   vocabularyFitFlashcardBack()
 }
 async function vocabularyRateFlashcard(rating){
@@ -723,20 +723,13 @@ function initVocabulary(){
     if(event.target.closest("[data-fc-record-delete]")){vocabularyDeleteFlashcardRecording();return}
     if(event.target.closest("[data-fc-speak]")){vocabularyTrySpeaking(false);return}
     const flipCard=event.target.closest("[data-vocabulary-flip]");if(flipCard){
-      if(flipCard.classList.contains("is-flipping"))return;
       vocabularyCardFlipped=!vocabularyCardFlipped;
-      flipCard.classList.add("is-flipping");
-      requestAnimationFrame(()=>requestAnimationFrame(()=>flipCard.classList.toggle("flipped",vocabularyCardFlipped)));
+      flipCard.classList.toggle("flipped",vocabularyCardFlipped);
       flipCard.setAttribute("aria-pressed",String(vocabularyCardFlipped));
-      if(vocabularyCardFlipped)vocabularyFlashcardAnswered=true;
-      window.setTimeout(()=>vocabularySetFlashcardAnswered(vocabularyFlashcardAnswered),360);
-      const finishFlip=event=>{
-        if(event.target!==flipCard.querySelector(".back")&&event.target!==flipCard.querySelector(".front"))return;
-        flipCard.classList.remove("is-flipping");
-        flipCard.removeEventListener("transitionend",finishFlip)
-      };
-      flipCard.addEventListener("transitionend",finishFlip);
-      window.setTimeout(()=>{flipCard.classList.remove("is-flipping");flipCard.removeEventListener("transitionend",finishFlip)},720);
+      if(vocabularyCardFlipped){
+        vocabularyFlashcardAnswered=true;
+        window.setTimeout(()=>vocabularySetFlashcardAnswered(true),240)
+      }
       return
     }
     const cardAction=event.target.closest("[data-vocabulary-card-action]");if(!cardAction)return;const action=cardAction.dataset.vocabularyCardAction;if(action==="previous")vocabularyMoveCard(-1);if(action==="next")vocabularyMoveCard(1);if(action==="shuffle")vocabularyPrepareCards(true);if(action==="speak"){const item=vocabularyCurrentWord();if(item)vocabularySpeak(item.word)}
