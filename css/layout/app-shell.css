@@ -89,21 +89,30 @@
 }
 
 .app-main {
-  min-height:calc(100vh - 72px);
+  min-height:calc(100dvh - 72px);
+  background:inherit;
 }
 
 .app-screen {
   display:none;
-  animation:screenIn .3s ease both;
+  width:100%;
+  min-width:0;
+  background:inherit;
+  overflow-x:clip;
+  animation:screenIn .22s ease both;
 }
 
 .app-screen.active {
   display:block;
+  min-height:calc(100dvh - 72px);
 }
 
+/* Keep screen transitions paint-safe: transforms on full-screen containers can
+   create sub-pixel seams around rounded children and turn fixed descendants
+   into section-relative elements. Opacity-only avoids those layout holes. */
 @keyframes screenIn {
-  from { opacity:0; transform:translateY(8px); }
-  to { opacity:1; transform:translateY(0); }
+  from { opacity:0; }
+  to { opacity:1; }
 }
 
 .landing-wrap {

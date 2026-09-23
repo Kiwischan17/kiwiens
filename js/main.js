@@ -424,7 +424,113 @@ refreshAiUsage();
 
 $("#text").value = sample;
 analyze();
+initVocabulary();
+
 showScreen(
   window.location.hash.slice(1) || "home",
   false
 );
+
+
+/* Global KIWI dropdown chevrons ------------------------------------------ */
+function kiwiMakeChevron() {
+  const icon=document.createElement("span");
+  icon.className="kiwi-chevron";
+  icon.setAttribute("aria-hidden","true");
+  return icon;
+}
+
+function kiwiUpgradeDropdownChevrons(root=document) {
+  const scope=root?.querySelectorAll ? root : document;
+
+  scope.querySelectorAll("select").forEach(select=>{
+    if(select.closest(".kiwi-select-shell"))return;
+    const shell=document.createElement("span");
+    shell.className="kiwi-select-shell";
+    select.parentNode.insertBefore(shell,select);
+    shell.appendChild(select);
+    select.classList.add("kiwi-native-select");
+    shell.appendChild(kiwiMakeChevron());
+    select.addEventListener("focus",()=>shell.classList.add("is-open"));
+    select.addEventListener("blur",()=>shell.classList.remove("is-open"));
+    select.addEventListener("change",()=>shell.classList.remove("is-open"));
+  });
+
+  scope.querySelectorAll("details > summary").forEach(summary=>{
+    const oldIcon=[...summary.children].find(node=>
+      node.matches?.("i,.chevron,.caret,.arrow") &&
+      /^[⌄▼▾∨vV]?\s*$/.test((node.textContent||"").trim())
+    );
+    if(oldIcon){
+      oldIcon.textContent="";
+      oldIcon.classList.add("kiwi-chevron");
+      oldIcon.setAttribute("aria-hidden","true");
+      return;
+    }
+    if(!summary.querySelector(":scope > .kiwi-chevron"))summary.appendChild(kiwiMakeChevron());
+  });
+
+  scope.querySelectorAll("[data-kiwi-dropdown],[data-dropdown-trigger],.dropdown-trigger,.select-trigger").forEach(trigger=>{
+    if(!trigger.querySelector(".kiwi-chevron"))trigger.appendChild(kiwiMakeChevron());
+  });
+
+  scope.querySelectorAll("button,span,i").forEach(node=>{
+    if(node.classList.contains("kiwi-chevron"))return;
+    const text=(node.textContent||"").trim();
+    if(!["⌄","▼","▾","∨"].includes(text))return;
+    if(node.children.length)return;
+    node.textContent="";
+    node.classList.add("kiwi-chevron");
+    node.setAttribute("aria-hidden","true");
+  });
+}
+
+kiwiUpgradeDropdownChevrons();
+
+/* Global KIWI close buttons --------------------------------------------- */
+function kiwiUpgradeCloseButtons(root=document) {
+  const scope=root?.querySelectorAll ? root : document;
+  const selector='button[aria-label*="Đóng" i],button[aria-label*="Close" i],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2,.vocabulary-add-direct-close';
+  const buttons=new Set([
+    ...scope.querySelectorAll(selector),
+    ...(scope.matches?.(selector)?[scope]:[])
+  ]);
+
+  scope.querySelectorAll("button").forEach(button=>{
+    const text=(button.textContent||"").trim();
+    if(["×","✕","✖","X"].includes(text) && !button.matches("[data-close-vocabulary-modal]:not(.vocabulary-add-direct-close)"))buttons.add(button);
+  });
+
+  buttons.forEach(button=>{
+    if(button.matches("[data-close-vocabulary-modal]:not(.vocabulary-add-direct-close)"))return;
+    button.classList.add("kiwi-close-button");
+    button.textContent="×";
+    if(!button.getAttribute("aria-label"))button.setAttribute("aria-label","Close");
+  });
+
+  scope.querySelectorAll('button[data-close-vocabulary-modal]:not(.vocabulary-add-direct-close)').forEach(button=>{
+    button.classList.remove("kiwi-close-button");
+    if(["×","✕","✖","X"].includes((button.textContent||"").trim()))button.textContent="Cancel";
+    if((button.getAttribute("aria-label")||"").toLowerCase()==="close")button.removeAttribute("aria-label");
+  });
+}
+
+kiwiUpgradeCloseButtons();
+
+
+const kiwiChevronObserver=new MutationObserver(records=>{
+  for(const record of records){
+    record.addedNodes.forEach(node=>{
+      if(node.nodeType!==1)return;
+      kiwiUpgradeDropdownChevrons(node);
+      kiwiUpgradeCloseButtons(node);
+      if(node.matches?.("select,details,summary,[data-kiwi-dropdown],[data-dropdown-trigger],.dropdown-trigger,.select-trigger")){
+        kiwiUpgradeDropdownChevrons(node.parentElement||document);
+      }
+      if(node.matches?.('button[aria-label*="Đóng" i],button[aria-label*="Close" i],button[data-close-vocabulary-modal],.audio-editor-close,.vocabulary-fc-close,.vocabulary-plan-close-v2')){
+        kiwiUpgradeCloseButtons(node.parentElement||document);
+      }
+    });
+  }
+});
+kiwiChevronObserver.observe(document.body,{childList:true,subtree:true});

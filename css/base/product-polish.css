@@ -614,12 +614,15 @@ input[type="number"]:focus {
 
 .site-footer {
   display:flex;
+  width:100%;
+  max-width:none;
   justify-content:space-between;
+  align-items:center;
   gap:16px;
-  max-width:1200px;
-  margin:0 auto;
-  padding:24px;
+  margin:0;
+  padding:18px max(24px,calc((100vw - 1200px)/2 + 24px));
   border-top:1px solid #e7e2dd;
+  background:rgba(255,253,250,.72);
   color:#9297a3;
   font-size:10px;
   font-weight:700;
@@ -709,3 +712,167 @@ input[type="number"]:focus {
   }
 }
 
+
+
+/* Global KIWI dropdown chevron system */
+:root{
+  --kiwi-chevron-color:#7b8494;
+  --kiwi-chevron-active:#4e5f78;
+  --kiwi-chevron-motion:220ms cubic-bezier(.22,1,.36,1);
+}
+
+.kiwi-chevron{
+  position:relative;
+  display:inline-block;
+  width:10px;
+  height:10px;
+  flex:0 0 10px;
+  margin:0;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  color:var(--kiwi-chevron-color);
+  opacity:.9;
+  pointer-events:none;
+  transform:rotate(45deg);
+  transform-origin:50% 50%;
+  transition:
+    transform var(--kiwi-chevron-motion),
+    color .18s ease,
+    opacity .18s ease;
+}
+
+.kiwi-chevron::before,
+.kiwi-chevron::after{
+  content:none!important;
+}
+
+[aria-expanded="true"] > .kiwi-chevron,
+[aria-expanded="true"] .kiwi-chevron,
+details[open] > summary > .kiwi-chevron,
+.kiwi-select-shell.is-open > .kiwi-chevron,
+.is-open > .kiwi-chevron,
+.dropdown-open > .kiwi-chevron{
+  color:var(--kiwi-chevron-active);
+  transform:rotate(225deg);
+}
+
+button:hover .kiwi-chevron,
+summary:hover > .kiwi-chevron,
+.kiwi-select-shell:hover > .kiwi-chevron{
+  color:var(--kiwi-chevron-active);
+  opacity:1;
+}
+
+/* Native selects keep their behavior but use the same KIWI arrow. */
+.kiwi-select-shell{
+  position:relative;
+  display:inline-block;
+  width:100%;
+  min-width:0;
+}
+
+.kiwi-select-shell > select.kiwi-native-select{
+  width:100%;
+  padding-right:38px!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  -moz-appearance:none!important;
+  background-image:none!important;
+}
+
+.kiwi-select-shell > .kiwi-chevron{
+  position:absolute;
+  z-index:2;
+  top:50%;
+  right:14px;
+  transform:translateY(-65%) rotate(45deg);
+}
+
+.kiwi-select-shell.is-open > .kiwi-chevron{
+  transform:translateY(-35%) rotate(225deg);
+}
+
+/* Details/accordion arrows use the same geometry and motion. */
+details > summary{
+  list-style:none;
+}
+details > summary::-webkit-details-marker{
+  display:none;
+}
+details > summary > .kiwi-chevron{
+  margin-left:auto;
+}
+
+/* Neutralize old text-icon styling where it used to size the glyph itself. */
+.vocabulary-plan-history-dropdown summary > i.kiwi-chevron{
+  width:10px;
+  height:10px;
+  color:var(--kiwi-chevron-color);
+  font-size:0!important;
+  font-style:normal;
+  transform:rotate(45deg);
+}
+.vocabulary-plan-history-dropdown[open] summary > i.kiwi-chevron{
+  transform:rotate(225deg);
+}
+
+
+/* Global KIWI close-button system — matches the New Word reference */
+button.kiwi-close-button,
+.kiwi-close-button{
+  display:grid!important;
+  place-items:center!important;
+  width:28px!important;
+  height:28px!important;
+  min-width:28px!important;
+  min-height:28px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#7f90a8!important;
+  box-shadow:none!important;
+  font-family:Arial,sans-serif!important;
+  font-size:17px!important;
+  font-weight:400!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  text-indent:0!important;
+  cursor:pointer!important;
+  opacity:.92;
+  transform:none!important;
+  transition:
+    color .16s ease,
+    background .16s ease,
+    opacity .16s ease!important;
+}
+
+button.kiwi-close-button:hover,
+.kiwi-close-button:hover{
+  background:rgba(126,145,169,.08)!important;
+  color:#526983!important;
+  opacity:1;
+  transform:none!important;
+  box-shadow:none!important;
+}
+
+button.kiwi-close-button:active,
+.kiwi-close-button:active{
+  background:rgba(126,145,169,.13)!important;
+  transform:scale(.94)!important;
+}
+
+button.kiwi-close-button:focus-visible,
+.kiwi-close-button:focus-visible{
+  outline:2px solid rgba(126,145,169,.22)!important;
+  outline-offset:2px!important;
+  box-shadow:none!important;
+}
+
+/* Kill legacy circle/SVG close treatments once the global close style is applied. */
+.kiwi-close-button svg,
+.kiwi-close-button::before,
+.kiwi-close-button::after{
+  display:none!important;
+  content:none!important;
+}

@@ -10,7 +10,7 @@
 >
 <title>Kiwi's English · Learning Workspace</title>
 
-<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/main.css?v=20260922-dictation-1">
 
 </head>
 
@@ -212,7 +212,7 @@
             <div class="hub-kicker">PRACTICE YOUR WAY</div>
             <h1>Practice Lab</h1>
             <p class="sub">
-              Chọn một kỹ năng để luyện độc lập, không cần đi theo cả khóa học.
+               Những bước chân đầu tiên trên hành trình vạn dặm.
             </p>
           </div>
           <button class="btn" type="button" data-route="exams">
@@ -273,47 +273,455 @@
     </section>
 
     <section class="app-screen" id="screenVocabulary">
-      <div class="platform-hub">
-        <button class="back-button" type="button" data-route="practiceLab">
-          ← Quay lại Practice Lab
-        </button>
-        <div class="hub-head">
-          <div>
-            <div class="hub-kicker">BUILD YOUR WORD BANK</div>
-            <h1>Vocabulary Lab</h1>
-            <p class="sub">
-              Cấu trúc nền cho khu vực học từ vựng và ôn tập cá nhân sau này.
-            </p>
+      <div class="vocabulary-lab-shell">
+        <aside class="vocabulary-sidebar" aria-label="Điều hướng Vocabulary Lab">
+          <div class="vocabulary-sidebar-head">
+            <button class="vocabulary-home-link" type="button" data-route="practiceLab" aria-label="Quay lại Practice Lab">←</button>
+            <div><span>KIWI'S ENGLISH</span><strong>Vocabulary Lab</strong></div>
           </div>
-          <span class="hub-status">Preview</span>
-        </div>
-
-        <div class="vocabulary-layout">
-          <article class="soft-panel">
-            <h2>Explore topics</h2>
-            <p>Các bộ từ sẽ được mở rộng độc lập mà không ảnh hưởng phần TOEIC.</p>
-            <div class="topic-list">
-              <div class="topic-row"><div><b>Business & Office</b><span>Giao tiếp và công việc</span></div><i>Coming soon</i></div>
-              <div class="topic-row"><div><b>Travel & Transport</b><span>Du lịch và di chuyển</span></div><i>Coming soon</i></div>
-              <div class="topic-row"><div><b>Daily Conversation</b><span>Từ vựng giao tiếp hằng ngày</span></div><i>Coming soon</i></div>
-              <div class="topic-row"><div><b>TOEIC Essentials</b><span>Từ khóa thường gặp trong bài thi</span></div><i>Coming soon</i></div>
+    
+          <nav class="vocabulary-navigation">
+            <button class="vocabulary-nav-item active" type="button" data-vocabulary-view="calendar"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v3m12-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></span><b>Calendar</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="word-bank"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6m4-4.5c.8-.7 3.5-.8 3.5 1.2V19m0-4.5c-4.6-1-5 4.5-1.5 4.5 1 0 1.7-.5 2-1.1"/></svg></span><b>Word Bank</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="word-sets"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.7 2H21v8.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 18.3V5.7A1.7 1.7 0 0 1 4.7 4h4.8l1.7 2H19"/></svg></span><b>Word Sets</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="flashcards"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12m-10-6h3m-3 4h3"/></svg></span><b>Flashcards</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="practice"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg></span><b>Practice</b></button>
+            <button class="vocabulary-nav-item" type="button" data-vocabulary-view="progress"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m5 10V5m5 14v-7m5 7V3"/></svg></span><b>Progress</b></button>
+          </nav>
+    
+          <div class="vocabulary-sidebar-art" aria-hidden="true">
+            <img src="/assets/vocabulary-sidebar-art.svg" alt="">
+          </div>
+        </aside>
+    
+        <main class="vocabulary-content">
+          <header class="vocabulary-topbar">
+            <button class="vocabulary-menu-button" id="vocabularyMenuButton" type="button" aria-label="Mở điều hướng" aria-expanded="false">☰</button>
+            <div class="vocabulary-breadcrumb"><span>Vocabulary Lab</span><i>/</i><b id="vocabularyCurrentViewLabel">Calendar</b></div>
+          </header>
+    
+          <div class="vocabulary-view active" id="vocabularyCalendarView" data-vocabulary-panel="calendar">
+            <div class="vocabulary-page-heading vocabulary-calendar-heading">
+              <div><span class="vocabulary-eyebrow">LEARNING PLAN</span><h1>Learning Calendar</h1><p>Chủ động phân bổ từ mới và duy trì lịch ôn tập thích ứng theo tiến độ ghi nhớ.</p></div>
+              <aside class="vocabulary-heading-note" aria-hidden="true">
+                <p>A more confident you,<br><em>one word at a time.</em></p>
+                <div class="vocabulary-book-stack"><i></i><i></i><i></i></div>
+                <span class="vocabulary-leaf"></span>
+              </aside>
             </div>
-          </article>
+    
+            <div class="vocabulary-calendar-layout">
+              <section class="vocabulary-calendar-card" aria-label="Lịch học từ vựng">
+                <div class="vocabulary-calendar-head">
+                  <div class="vocabulary-month-controls"><button type="button" id="vocabularyPreviousMonth" aria-label="Tháng trước">‹</button><h2 id="vocabularyCalendarMonth"></h2><button type="button" id="vocabularyNextMonth" aria-label="Tháng sau">›</button></div>
+                  <label class="vocabulary-set-picker vocabulary-calendar-plan-picker"><select id="vocabularyActiveSet"><option value="all">Tất cả kế hoạch</option></select></label>
+                </div>
+                <div class="vocabulary-calendar-weekdays"><span>Thứ Hai</span><span>Thứ Ba</span><span>Thứ Tư</span><span>Thứ Năm</span><span>Thứ Sáu</span><span>Thứ Bảy</span><span>Chủ Nhật</span></div>
+                <div class="vocabulary-calendar-grid" id="vocabularyCalendarGrid"></div>
+                <div class="vocabulary-calendar-footer">
+                  <div class="vocabulary-calendar-legend"><span><i class="study"></i>Study</span><span><i class="carry"></i>Carry</span><span><i class="review"></i>Review</span><span><i class="studied"></i>Studied</span></div>
+                </div>
+              </section>
+    
+              <div class="vocabulary-calendar-rail">
+                <aside class="vocabulary-day-card">
+                  <div class="vocabulary-day-heading">
+                    <div>
+                      <span class="hidden" id="vocabularySelectedDayLabel">Hôm nay</span>
+                      <h2>Today’s Review</h2>
+                      <p id="vocabularySelectedDate"></p>
+                    </div>
+                    <span class="vocabulary-today-badge vocabulary-streak-badge" id="vocabularyTodayBadge"><i>🔥</i><span><b>Keep it up!</b><small>1 ngày liên tiếp</small></span></span>
+                  </div>
+                  <div class="vocabulary-review-body">
+                    <div class="vocabulary-session-meta"><span>Tổng thời gian: <b id="vocabularyTotalTime">0 phút</b></span></div>
+                    <div class="vocabulary-session-list" id="vocabularySessionList"></div>
+                    <button class="vocabulary-start-session" id="vocabularyStartSession" type="button"><span aria-hidden="true">▶</span> Start review</button>
+                  </div>
+                  <div class="vocabulary-set-progress" id="vocabularyCalendarPlanSummary"><div><strong>Kế hoạch đang hoạt động</strong><span id="vocabularyCalendarPlanCount">0 kế hoạch</span></div><p>Lịch học sẽ xuất hiện sau khi thiết lập kế hoạch trong Word Set.</p></div>
+                </aside>
 
-          <article class="soft-panel">
-            <h2>Review workspace</h2>
-            <p>Flashcards, spelling và quiz sẽ dùng chung bộ từ đã lưu.</p>
-            <div class="empty-study-state">
-              <div>
-                <strong>Word bank is ready to grow</strong>
-                <p>Sau này, từ được lưu trong các bài học sẽ tự xuất hiện tại My Vocabulary.</p>
-                <button class="btn primary" type="button" data-route="practice">
-                  Luyện Read Aloud trước
-                </button>
+                <section class="vocabulary-week-overview vocabulary-weekly-progress">
+                  <div class="vocabulary-weekly-head">
+                    <h2 id="vocabularyWeekTitle">Weekly Progress</h2>
+                    <button class="vocabulary-weekly-detail" type="button" data-vocabulary-view="progress">Xem chi tiết <span>→</span></button>
+                  </div>
+                  <div class="vocabulary-weekly-body">
+                    <div class="vocabulary-week-ring" aria-label="Tiến độ tuần">
+                      <svg viewBox="0 0 54 54" aria-hidden="true"><circle class="ring-bg" cx="27" cy="27" r="22"></circle><circle class="ring-progress" id="vocabularyWeekRingProgress" cx="27" cy="27" r="22"></circle></svg>
+                      <strong id="vocabularyWeekProgressCount">0/7</strong>
+                      <span>ngày</span>
+                    </div>
+                    <div class="vocabulary-weekly-copy">
+                      <strong id="vocabularyWeekProgressMessage">Bắt đầu nhịp học tuần này</strong>
+                      <p id="vocabularyWeekProgressCaption">Hãy duy trì thói quen ôn tập mỗi ngày để ghi nhớ từ vựng lâu hơn.</p>
+                    </div>
+                  </div>
+                  <div class="vocabulary-week-bars" id="vocabularyWeekBars"></div>
+                </section>
               </div>
             </div>
-          </article>
+          </div>
+    
+          <div class="vocabulary-view" id="vocabularyWordBankView" data-vocabulary-panel="word-bank">
+            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PERSONAL DICTIONARY</span><h1>Word Bank</h1><p>Lưu từ vựng cùng nghĩa, ngữ cảnh và chủ đề để hỗ trợ quá trình ghi nhớ dài hạn.</p></div></div>
+            <div class="vocabulary-word-bank">
+              <article class="vocabulary-panel vocabulary-form-panel">
+                <div class="vocabulary-panel-heading"><h2>Add a New Word</h2><p>Từ và nghĩa là hai thông tin bắt buộc.</p></div>
+                <form class="vocabulary-form" id="vocabularyForm">
+                  <label class="vocabulary-field"><span>Từ tiếng Anh *</span><input id="vocabularyWord" type="text" autocomplete="off" placeholder="Ví dụ: accomplish" required></label>
+                  <label class="vocabulary-field"><span>IPA</span><input id="vocabularyIpa" type="text" autocomplete="off" placeholder="Ví dụ: /əˈkʌm.plɪʃ/"></label>
+                  <label class="vocabulary-field"><span>Nghĩa tiếng Việt *</span><input id="vocabularyMeaning" type="text" autocomplete="off" placeholder="Ví dụ: hoàn thành" required></label>
+                  <label class="vocabulary-field"><span>Câu ví dụ</span><input id="vocabularyExample" type="text" autocomplete="off" placeholder="We accomplished our goal."></label>
+                  <label class="vocabulary-field"><span>Chủ đề</span><input id="vocabularyTopic" type="text" autocomplete="off" placeholder="Ví dụ: Business"></label>
+                  <div class="vocabulary-form-actions"><button class="btn accent" id="vocabularySubmit" type="submit">Thêm vào Word Bank</button><button class="btn hidden" id="vocabularyCancelEdit" type="button">Hủy chỉnh sửa</button></div>
+                  <p class="vocabulary-message" id="vocabularyMessage" aria-live="polite"></p>
+                </form>
+              </article>
+              <article class="vocabulary-panel vocabulary-list-panel">
+                <div class="vocabulary-toolbar"><input id="vocabularySearch" type="search" placeholder="Tìm theo từ, nghĩa hoặc ví dụ…" aria-label="Tìm trong Word Bank"><select id="vocabularyTopicFilter" aria-label="Lọc theo chủ đề"><option value="all">Tất cả chủ đề</option></select><button class="vocabulary-review-topic hidden" id="vocabularyReviewTopic" type="button">Review topic →</button></div>
+                <div class="vocabulary-word-list" id="vocabularyWordList"></div>
+              </article>
+            </div>
+          </div>
+    
+          <div class="vocabulary-view" id="vocabularyWordSetsView" data-vocabulary-panel="word-sets">
+            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">COLLECTIONS</span><h1>Word Sets</h1><p>Tổ chức từ vựng theo bài học, chủ đề hoặc mục tiêu học tập.</p></div></div>
+            <div class="vocabulary-folder-grid" id="vocabularyFolderGrid" aria-label="Danh sách Word Sets"></div>
+
+            <div class="vocabulary-set-add-fab vocabulary-add-fab" id="vocabularySetAddFab">
+              <div class="vocabulary-add-fab-menu hidden" id="vocabularySetAddFabMenu" role="menu" aria-label="Tạo Word Set">
+                <button type="button" data-set-create-kind="set"><span class="vocabulary-simple-folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.6 1.8h7.4a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2z"/></svg></span><b>New Word Set</b></button>
+              </div>
+              <button class="vocabulary-add-fab-button" id="openCreateVocabularySet" type="button" aria-label="Tạo mới" aria-expanded="false">＋</button>
+            </div>
+
+            <section class="vocabulary-set-detail hidden" id="vocabularySetDetail">
+              <div class="vocabulary-set-detail-head">
+                <button class="vocabulary-detail-back" id="closeVocabularySetDetail" type="button">← Back</button>
+                <nav class="vocabulary-set-breadcrumb" id="vocabularySetBreadcrumb" aria-label="Word Set path"></nav>
+                <div class="vocabulary-set-drop-rail hidden" id="vocabularySetDropRail" aria-label="Chọn nơi thả"></div>
+                <div class="vocabulary-set-title-row"><span class="vocabulary-folder-mark" id="vocabularySetDetailMark"></span><div><span id="vocabularySetDetailType">WORD SET</span><h2 id="vocabularySetDetailName"></h2><p id="vocabularySetDetailMeta"></p></div></div>
+                <div class="vocabulary-drop-targets" id="vocabularySetDropTargets"></div>
+              </div>
+              <div class="vocabulary-child-folder-grid" id="vocabularyChildFolderGrid"></div>
+              <div class="vocabulary-set-word-grid" id="vocabularySetWordGrid"></div>
+
+              <div class="vocabulary-add-fab" id="vocabularyAddFab">
+                <div class="vocabulary-add-fab-menu hidden" id="vocabularyAddFabMenu" role="menu" aria-label="Thêm nội dung">
+                  <button type="button" data-vocabulary-fab-action="csv" title="Thứ tự cột: Word, IPA, Meaning, Example, Topic"><span>⇧</span><b>Import CSV</b></button>
+                  <button type="button" data-vocabulary-fab-action="bank"><span>Aa</span><b>From Word Bank</b></button>
+                  <button type="button" data-vocabulary-fab-action="manual"><span>＋</span><b>Add manually</b></button>
+                  <button type="button" data-vocabulary-fab-action="set"><span class="vocabulary-simple-folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.6 1.8h7.4a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2z"/></svg></span><b>New Word Set</b></button>
+                </div>
+                <button class="vocabulary-add-fab-button" id="openAddWordsMenu" type="button" aria-label="Thêm từ" aria-expanded="false">＋</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="vocabulary-view" id="vocabularyFlashcardsView" data-vocabulary-panel="flashcards">
+            <div class="vocabulary-page-heading compact vocabulary-flashcards-heading"><div><span class="vocabulary-eyebrow">ACTIVE RECALL</span><h1>Flashcards</h1><p>A calm, adaptive space for turning recognition into active recall.</p></div></div>
+
+            <section class="vocabulary-fc-shell" id="vocabularyFlashcardsHome">
+              <header class="vocabulary-fc-home-hero">
+                <div class="vocabulary-fc-home-brand" aria-label="KIWI">K</div>
+                <div class="vocabulary-fc-home-copy"><span class="vocabulary-fc-kicker">FLASHCARDS</span><h2 id="vocabularyFlashcardsGreeting">Good evening 🌙</h2><p>A little practice today?</p></div>
+                <span class="vocabulary-fc-home-note" aria-hidden="true">Small steps<br>become steady progress.</span>
+              </header>
+
+              <article class="vocabulary-fc-today">
+                <div class="vocabulary-fc-today-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="7" width="22" height="20" rx="5" stroke="currentColor" stroke-width="1.8"/><path d="M10 4v6M22 4v6M5 13h22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m11 20 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div><span>TODAY'S REVIEW</span><h3 id="vocabularyTodayReviewStatus"><b id="vocabularyTodayReviewCount">0</b> words are ready</h3></div>
+                <button type="button" data-fc-start-today>Start Review <span>→</span></button>
+              </article>
+
+              <div class="vocabulary-fc-section-head"><div><h3>Study your way</h3><p>Choose where you want to practice from.</p></div></div>
+              <div class="vocabulary-fc-source-grid">
+                <button type="button" data-fc-source="word-set"><span><svg viewBox="0 0 32 32" fill="none"><path d="M4 10a4 4 0 0 1 4-4h6l3 3h7a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10Z" fill="#F8DDE5" stroke="#C95D79" stroke-width="1.6"/><path d="M5 13h22" stroke="#C95D79" stroke-width="1.6"/></svg></span><strong>Word Set</strong><small>Study from your own sets</small><i>›</i></button>
+                <button type="button" data-fc-source="topic"><span><svg viewBox="0 0 32 32" fill="none"><path d="M16 27V15M16 20c-6 0-10-4-10-10 6 0 10 4 10 10Zm0-5c0-6 4-10 10-10 0 6-4 10-10 10Z" fill="#DDEBDA" stroke="#72906B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Topic</strong><small>Explore words by topic</small><i>›</i></button>
+                <button type="button" data-fc-source="word-bank"><span><svg viewBox="0 0 32 32" fill="none"><rect x="8" y="5" width="18" height="22" rx="4" fill="#E6EEF7" stroke="#58779A" stroke-width="1.6"/><path d="M8 9H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12" stroke="#8AA0BA" stroke-width="1.6"/><path d="M13 12h8M13 17h8M13 22h5" stroke="#58779A" stroke-width="1.6" stroke-linecap="round"/></svg></span><strong>Word Bank</strong><small>Practice any saved words</small><i>›</i></button>
+              </div>
+
+              <div class="vocabulary-fc-section-head vocabulary-fc-recipe-head"><div><h3>Practice recipes</h3><p>Save a routine and begin in one tap.</p></div><button type="button" data-fc-open-setup>New recipe +</button></div>
+              <div class="vocabulary-fc-recipes" id="vocabularyFlashcardRecipes"></div>
+            </section>
+
+            <section class="vocabulary-fc-shell hidden" id="vocabularyFlashcardsSetup">
+              <div class="vocabulary-fc-setup-head">
+                <button class="vocabulary-fc-back" type="button" data-fc-home aria-label="Back"><span>←</span></button>
+                <div><span class="vocabulary-fc-kicker">SET UP SESSION</span><h2>Build your practice session</h2></div>
+              </div>
+
+              <article class="vocabulary-fc-source-card vocabulary-fc-source-static" id="vocabularyFlashcardSourceCard"></article>
+
+              <section class="vocabulary-recipe-builder hidden" id="vocabularyRecipeBuilder">
+                <div class="vocabulary-recipe-fields">
+                  <label><span>Recipe name</span><input id="vocabularyRecipeName" type="text" maxlength="48" placeholder="e.g. Morning review"></label>
+                  <fieldset class="vocabulary-recipe-colors">
+                    <legend>Tag color</legend>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="strawberry" checked><span class="strawberry" title="Strawberry"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="peach"><span class="peach" title="Peach"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="butter"><span class="butter" title="Butter"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="mint"><span class="mint" title="Mint"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="sky"><span class="sky" title="Sky"></span></label>
+                    <label><input type="radio" name="vocabularyRecipeColor" value="lavender"><span class="lavender" title="Lavender"></span></label>
+                  </fieldset>
+                </div>
+                <div class="vocabulary-recipe-word-picker hidden" id="vocabularyRecipeWordPicker">
+                  <div class="vocabulary-recipe-word-picker-head"><div><strong>Choose your words</strong><small>Drag anywhere on this setup screen to select. Click a selected card to remove only that word.</small></div><button type="button" id="vocabularyRecipeClearWords">Clear</button></div>
+                  <div class="vocabulary-recipe-word-grid" id="vocabularyRecipeWordGrid"></div>
+                </div>
+              </section>
+
+              <div class="vocabulary-fc-config-block">
+                <div class="vocabulary-fc-config-title"><h3>Focus</h3><p>Which words need your attention?</p></div>
+                <div class="vocabulary-fc-choice-grid vocabulary-fc-focus-grid" id="vocabularyFlashcardFocusChoices"></div>
+              </div>
+
+              <div class="vocabulary-fc-config-block">
+                <div class="vocabulary-fc-config-title"><h3>Practice mode</h3><p>Choose one or combine several. Mixed selects all four.</p></div>
+                <div class="vocabulary-fc-choice-grid vocabulary-fc-mode-grid">
+                  <button type="button" data-fc-mode="flip"><span><svg viewBox="0 0 28 28" fill="none"><path d="M6 7h13a3 3 0 0 1 3 3v12H9a3 3 0 0 1-3-3V7Z" stroke="currentColor" stroke-width="1.7"/><path d="M10 4h12a2 2 0 0 1 2 2v12M11 12h6M11 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><b>Flip</b></button>
+                  <button type="button" data-fc-mode="listen"><span><svg viewBox="0 0 28 28" fill="none"><path d="M5 11h5l6-5v16l-6-5H5v-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 10a6 6 0 0 1 0 8M23 7a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Listen</b></button>
+                  <button type="button" data-fc-mode="spell"><span><svg viewBox="0 0 28 28" fill="none"><path d="m6 21 6-15 6 15M8 16h8M19 19h4M21 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Spell</b></button>
+                  <button type="button" data-fc-mode="speak"><span><svg viewBox="0 0 28 28" fill="none"><rect x="10" y="4" width="8" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 14a7.5 7.5 0 0 0 15 0M14 21.5V25M10 25h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Speak</b></button>
+                  <button type="button" data-fc-mode="mixed"><span><svg viewBox="0 0 28 28" fill="none"><path d="M5 8h3c6 0 6 12 12 12h3M20 5l3 3-3 3M5 20h3c2.4 0 3.8-1.9 5.2-4.2M17 10.2C18.4 8.9 19.8 8 22 8h1M20 17l3 3-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Mixed</b></button>
+                </div>
+              </div>
+
+              <div class="vocabulary-fc-config-block">
+                <div class="vocabulary-fc-config-title"><h3>Session size</h3><p>How many words feel right today?</p></div>
+                <div class="vocabulary-fc-size-grid">
+                  <button type="button" data-fc-size="5">5</button><button type="button" data-fc-size="10">10</button>
+                  <button type="button" data-fc-size="20">20</button><button type="button" data-fc-size="all">All</button>
+                </div>
+              </div>
+
+              <div class="vocabulary-fc-setup-actions">
+                <button class="vocabulary-fc-save-recipe" type="button" data-fc-save-recipe>Save as recipe</button>
+                <button class="vocabulary-fc-primary" type="button" data-fc-start>Start Session <span>→</span></button>
+              </div>
+            </section>
+
+            <section class="vocabulary-fc-shell hidden" id="vocabularyFlashcardsSession">
+              <div class="vocabulary-fc-session-top">
+                <button class="vocabulary-fc-close" type="button" data-fc-exit aria-label="Exit session">×</button>
+                <div class="vocabulary-fc-session-progress"><strong id="vocabularyCardCounter">0 / 0</strong><div><i id="vocabularyFlashcardProgress"></i></div></div>
+                <span class="vocabulary-fc-mode-pill" id="vocabularyFlashcardModeLabel">Flip</span>
+              </div>
+              <div class="vocabulary-fc-task" id="vocabularyFlashcardStage"></div>
+              <div class="vocabulary-fc-ratings hidden" id="vocabularyFlashcardRatings">
+                <button type="button" data-fc-rating="again"><span><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#FBE0E6" stroke="#C34E6C" stroke-width="1.5"/><circle cx="12" cy="14" r="1.2" fill="#C34E6C"/><circle cx="20" cy="14" r="1.2" fill="#C34E6C"/><path d="M11.5 21c1.2-2 2.8-3 4.5-3s3.3 1 4.5 3" stroke="#C34E6C" stroke-width="1.5" stroke-linecap="round"/></svg></span><b>Again</b><small>soon</small></button>
+                <button type="button" data-fc-rating="hard"><span><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#FFF0D9" stroke="#C78632" stroke-width="1.5"/><circle cx="12" cy="14" r="1.2" fill="#C78632"/><circle cx="20" cy="14" r="1.2" fill="#C78632"/><path d="M12 20h8" stroke="#C78632" stroke-width="1.5" stroke-linecap="round"/></svg></span><b>Hard</b><small>1 day</small></button>
+                <button type="button" data-fc-rating="good"><span><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#DCEEDD" stroke="#4C8A60" stroke-width="1.5"/><circle cx="12" cy="14" r="1.2" fill="#4C8A60"/><circle cx="20" cy="14" r="1.2" fill="#4C8A60"/><path d="M11.5 18.5c1.2 2 2.8 3 4.5 3s3.3-1 4.5-3" stroke="#4C8A60" stroke-width="1.5" stroke-linecap="round"/></svg></span><b>Good</b><small>steady</small></button>
+                <button type="button" data-fc-rating="easy"><span><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#DCEEDD" stroke="#4C8A60" stroke-width="1.5"/><circle cx="12" cy="14" r="1.2" fill="#4C8A60"/><circle cx="20" cy="14" r="1.2" fill="#4C8A60"/><path d="M11.5 18.5c1.2 2 2.8 3 4.5 3s3.3-1 4.5-3" stroke="#4C8A60" stroke-width="1.5" stroke-linecap="round"/></svg></span><b>Easy</b><small>later</small></button>
+              </div>
+            </section>
+
+            <section class="vocabulary-fc-shell hidden" id="vocabularyFlashcardsComplete">
+              <div class="vocabulary-fc-complete-art" aria-hidden="true"><svg viewBox="0 0 180 120" fill="none"><path d="M90 104V55M90 79c-20 0-33-13-33-34 20 0 33 13 33 34Zm0-18c0-21 13-34 33-34 0 21-13 34-33 34Z" fill="#E1ECD9" stroke="#76936D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m31 28 4 7 8 1-6 5 2 8-8-4-7 4 2-8-6-5 8-1 3-7ZM145 51l3 5 6 1-5 4 2 6-6-3-5 3 1-6-4-4 6-1 2-5Z" fill="#F29AB2"/><circle cx="49" cy="17" r="4" fill="#F2C46D"/><circle cx="137" cy="20" r="4" fill="#8DB8C4"/><path d="m59 43 7-7M123 39l7-8M40 71l-9 2M145 78l9 3" stroke="#E87A98" stroke-width="3" stroke-linecap="round"/></svg></div>
+              <span class="vocabulary-fc-kicker">SESSION COMPLETE</span>
+              <h2>Beautiful work.</h2>
+              <p id="vocabularyFlashcardCompleteCopy">You practiced 0 words.</p>
+              <div class="vocabulary-fc-results">
+                <article><span><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#DCEEDD" stroke="#4C8A60" stroke-width="1.5"/><circle cx="12" cy="14" r="1.2" fill="#4C8A60"/><circle cx="20" cy="14" r="1.2" fill="#4C8A60"/><path d="M11.5 18.5c1.2 2 2.8 3 4.5 3s3.3-1 4.5-3" stroke="#4C8A60" stroke-width="1.5" stroke-linecap="round"/></svg></span><strong id="vocabularyResultGood">0</strong><small>remembered well</small></article>
+                <article><span><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#FFF0D9" stroke="#C78632" stroke-width="1.5"/><circle cx="12" cy="14" r="1.2" fill="#C78632"/><circle cx="20" cy="14" r="1.2" fill="#C78632"/><path d="M12 20h8" stroke="#C78632" stroke-width="1.5" stroke-linecap="round"/></svg></span><strong id="vocabularyResultHard">0</strong><small>difficult</small></article>
+                <article><span><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#FBE0E6" stroke="#C34E6C" stroke-width="1.5"/><circle cx="12" cy="14" r="1.2" fill="#C34E6C"/><circle cx="20" cy="14" r="1.2" fill="#C34E6C"/><path d="M11.5 21c1.2-2 2.8-3 4.5-3s3.3 1 4.5 3" stroke="#C34E6C" stroke-width="1.5" stroke-linecap="round"/></svg></span><strong id="vocabularyResultAgain">0</strong><small>needs another round</small></article>
+              </div>
+              <button class="vocabulary-fc-primary" type="button" data-fc-review-difficult>Review difficult words <span>→</span></button>
+              <button class="vocabulary-fc-done" type="button" data-fc-home>Done</button>
+              <blockquote>“Progress looks good on you.”</blockquote>
+            </section>
+          </div>
+
+          <div class="vocabulary-view" id="vocabularyPracticeView" data-vocabulary-panel="practice">
+            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PRACTICE</span><h1>Practice</h1><p>Phát triển khả năng vận dụng từ vựng chính xác trong nói và viết.</p></div></div>
+            <div class="vocabulary-practice-grid vocabulary-practice-grid--single">
+              <button type="button" data-vocabulary-view="flashcards"><span>01</span><h2>Flashcards</h2><p>Gợi nhớ từ và nghĩa theo cả hai chiều.</p><i>Học ngay →</i></button>
+            </div>
+          </div>
+    
+          <div class="vocabulary-view" id="vocabularyProgressView" data-vocabulary-panel="progress">
+            <div class="vocabulary-page-heading compact"><div><span class="vocabulary-eyebrow">PROGRESS</span><h1>Learning Progress</h1><p>Theo dõi tiến độ học, khối lượng ôn tập và mức độ duy trì theo thời gian.</p></div></div>
+            <div class="vocabulary-progress-grid"><article><span>Tổng số từ</span><strong id="vocabularyProgressWords">0</strong><p>Đã lưu trong Word Bank</p></article><article><span>Đã học</span><strong id="vocabularyProgressLearned">0</strong><p>Trong Word Set hiện tại</p></article><article><span>Đến hạn ôn</span><strong id="vocabularyProgressDue">0</strong><p>Dựa trên lịch ôn tập</p></article></div>
+          </div>
+        </main>
+      </div>
+    
+      <div class="vocabulary-modal-overlay hidden" id="vocabularySetModal" role="dialog" aria-modal="true" aria-labelledby="vocabularySetModalTitle">
+        <form class="vocabulary-compact-dialog" id="vocabularySetForm">
+          <div class="vocabulary-plan-head"><div><span class="vocabulary-eyebrow" id="vocabularySetModalEyebrow">WORD SET</span><h2 id="vocabularySetModalTitle">Create a Word Set</h2></div></div>
+          <label class="vocabulary-dialog-field"><input id="vocabularySetName" type="text" maxlength="60" placeholder="Ví dụ: Academic Writing" aria-label="Tên Word Set" required></label>
+          <fieldset class="vocabulary-color-picker"><legend>Màu folder</legend><label><input type="radio" name="setColor" value="strawberry" checked><span class="strawberry"></span></label><label><input type="radio" name="setColor" value="peach"><span class="peach"></span></label><label><input type="radio" name="setColor" value="butter"><span class="butter"></span></label><label><input type="radio" name="setColor" value="pistachio"><span class="pistachio"></span></label><label><input type="radio" name="setColor" value="mint"><span class="mint"></span></label><label><input type="radio" name="setColor" value="sky"><span class="sky"></span></label><label><input type="radio" name="setColor" value="lavender"><span class="lavender"></span></label><label><input type="radio" name="setColor" value="cotton"><span class="cotton"></span></label></fieldset>
+          <div class="vocabulary-plan-actions"><button class="btn vocabulary-set-cancel" type="button" data-close-vocabulary-modal="vocabularySetModal">Cancel</button><button class="vocabulary-start-session" id="vocabularySetSubmit" type="submit">Tạo Word Set</button></div>
+        </form>
+      </div>
+
+      <input class="hidden" id="vocabularyCsvInput" type="file" accept=".csv,text/csv" aria-hidden="true">
+
+      <div class="vocabulary-modal-overlay hidden" id="vocabularyAddWordsModal" role="dialog" aria-modal="true">
+        <div class="vocabulary-compact-dialog vocabulary-add-dialog vocabulary-add-direct-dialog">
+          <button class="vocabulary-add-direct-close" type="button" data-close-vocabulary-modal="vocabularyAddWordsModal" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+
+          <div class="vocabulary-add-panel vocabulary-bank-picker hidden" id="vocabularyBankPicker">
+            <header class="vocabulary-add-hero"><div><h2>From Word Bank</h2><p>Chọn những từ muốn thêm vào Word Set này.</p></div></header>
+            <input id="vocabularyBankPickerSearch" type="search" placeholder="Tìm theo từ, nghĩa hoặc chủ đề…" aria-label="Tìm trong Word Bank">
+            <div class="vocabulary-bank-picker-list" id="vocabularyBankPickerList"></div>
+            <footer class="vocabulary-add-footer"><strong class="vocabulary-add-count" id="vocabularyBankSelectedCount">0 words selected</strong><div><button class="vocabulary-start-session" id="vocabularyAddSelectedWords" type="button">Add Selected Words</button></div></footer>
+          </div>
+
+          <form class="vocabulary-add-panel vocabulary-manual-form hidden" id="vocabularyManualWordForm">
+            <header class="vocabulary-add-hero"><div><h2>Add a New Word</h2><p>Lưu một từ mới vào Word Bank và Word Set này.</p></div></header>
+            <div class="vocabulary-form">
+              <label class="vocabulary-field"><span><b>English word *</b><small>Nhập từ bằng tiếng Anh.</small></span><input id="vocabularyManualWord" type="text" autocomplete="off" placeholder="e.g. accomplish" required></label>
+              <label class="vocabulary-field"><span><b>IPA</b><small>Nhập phiên âm IPA nếu có.</small></span><input id="vocabularyManualIpa" type="text" autocomplete="off" placeholder="e.g. /əˈkʌm.plɪʃ/"></label>
+              <label class="vocabulary-field"><span><b>Vietnamese meaning *</b><small>Nhập nghĩa bằng tiếng Việt.</small></span><input id="vocabularyManualMeaning" type="text" autocomplete="off" placeholder="e.g. hoàn thành" required></label>
+              <label class="vocabulary-field"><span><b>Example sentence</b><small>Cho từ vào một câu thực tế.</small></span><input id="vocabularyManualExample" type="text" autocomplete="off" placeholder="We accomplished our goal."></label>
+              <label class="vocabulary-field vocabulary-auto-topic"><span><b>Topic</b><small>Tự động theo Word Set hiện tại.</small></span><input id="vocabularyManualTopic" type="text" readonly aria-readonly="true"></label>
+            </div>
+            <footer class="vocabulary-add-footer"><span aria-hidden="true"></span><div><button class="vocabulary-start-session" type="submit">Add to Word Set</button></div></footer>
+          </form>
         </div>
+      </div>
+
+      <div class="vocabulary-context-menu hidden" id="vocabularySetContextMenu" role="menu">
+        <button type="button" data-set-menu-action="open" data-single-set-action>Mở Word Set</button>
+        <button type="button" data-set-menu-action="review" data-single-set-action>Review</button>
+        <button type="button" data-set-menu-action="plan" data-single-set-action>Thiết lập kế hoạch</button>
+        <button type="button" data-set-menu-action="rename" data-single-set-action>Đổi tên</button>
+        <button type="button" data-set-menu-action="move">Di chuyển</button>
+        <div class="vocabulary-set-context-targets hidden" id="vocabularySetContextTargets"></div>
+        <button type="button" data-set-menu-action="delete" class="danger" id="vocabularySetContextDelete">Xóa Word Set</button>
+        <button type="button" data-set-menu-action="clear">Bỏ chọn</button>
+      </div>
+
+      <div class="vocabulary-context-menu hidden" id="vocabularyWordContextMenu" role="menu">
+        <button type="button" data-word-menu-action="move">Di chuyển</button>
+        <div class="vocabulary-word-context-targets hidden" id="vocabularyWordContextTargets"></div>
+        <button type="button" data-word-menu-action="bank" data-single-word-action>Mở trong Word Bank</button>
+        <button type="button" data-word-menu-action="remove" class="danger" id="vocabularyWordContextRemove">Xóa khỏi bộ</button>
+        <button type="button" data-word-menu-action="clear">Bỏ chọn</button>
+      </div>
+
+      <div class="vocabulary-context-menu hidden" id="vocabularyRecipeContextMenu" role="menu">
+        <button type="button" class="danger" data-fc-recipe-delete>Delete recipe</button>
+      </div>
+
+      <div class="vocabulary-plan-overlay hidden" id="vocabularyPlanOverlay" role="dialog" aria-modal="true" aria-labelledby="vocabularyPlanTitle">
+        <form class="vocabulary-plan-dialog vocabulary-plan-dialog--v2" id="vocabularyPlanForm">
+          <button class="vocabulary-plan-close-v2" type="button" id="closeVocabularyPlan" aria-label="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+
+          <header class="vocabulary-plan-hero-v2">
+            <div class="vocabulary-plan-hero-copy">
+              <span class="vocabulary-plan-kicker">STUDY PLAN</span>
+              <h2 id="vocabularyPlanTitle">Create a study rhythm that feels right</h2>
+              <p>Choose your pace, schedule, and words per session. Reviews will adapt as you progress.</p>
+            </div>
+            <div class="vocabulary-plan-brand vocabulary-plan-brand-lockup" aria-hidden="true">
+              <span class="vocabulary-plan-logo-mark" aria-hidden="true">
+                  <span class="vocabulary-plan-logo-border">
+                    <span class="vocabulary-plan-logo-letter">K</span>
+                  </span>
+                </span>
+              <span class="brand-copy vocabulary-plan-brand-copy">
+                KIWI'S ENGLISH
+                <small>MY COZY ENGLISH SPACE</small>
+              </span>
+            </div>
+          </header>
+
+          <div class="vocabulary-plan-options vocabulary-plan-options--v2">
+            <button class="active" type="button" data-plan-mode="pace">
+              <span class="vocabulary-plan-mode-icon-v2">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21c-1.2-4.1-7.2-5.2-7.2-10.6c0-3.1 2.1-5.5 5.3-5.5c1.1 0 2 .3 2.9 1c.9-.7 1.9-1 3-1c3.1 0 5.2 2.4 5.2 5.5C21.2 15.8 15.2 16.9 14 21h-2Z"/></svg>
+              </span>
+              <span><strong>Learn at your pace</strong><small>Choose how many new words to learn each session</small></span>
+            </button>
+            <button type="button" data-plan-mode="deadline">
+              <span class="vocabulary-plan-mode-icon-v2 outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7 3.8v3.3M17 3.8v3.3M3.5 10.2h17"/></svg>
+              </span>
+              <span><strong>Set a deadline</strong><small>Pick a finish date and let the schedule adapt for you</small></span>
+            </button>
+          </div>
+
+          <section class="vocabulary-plan-section-v2">
+            <div class="vocabulary-plan-section-title-v2">
+              <span>1</span>
+              <h3>Study schedule</h3>
+            </div>
+            <div class="vocabulary-plan-schedule-v2">
+              <label class="vocabulary-plan-date-block-v2">
+                <b>Start date</b>
+                <span class="vocabulary-plan-date-wrap-v2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7 3.8v3.3M17 3.8v3.3M3.5 10.2h17"/></svg>
+                  <input id="vocabularyPlanStart" type="date" required>
+                </span>
+              </label>
+
+              <label class="vocabulary-plan-date-block-v2 hidden" id="vocabularyDeadlineField">
+                <b>Finish by</b>
+                <span class="vocabulary-plan-date-wrap-v2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7 3.8v3.3M17 3.8v3.3M3.5 10.2h17"/></svg>
+                  <input id="vocabularyPlanDeadline" type="date">
+                </span>
+              </label>
+
+              <fieldset class="vocabulary-plan-days">
+                <legend>Study days</legend>
+                <label><input type="checkbox" value="1" checked><span>Mon</span></label>
+                <label><input type="checkbox" value="2" checked><span>Tue</span></label>
+                <label><input type="checkbox" value="3" checked><span>Wed</span></label>
+                <label><input type="checkbox" value="4" checked><span>Thu</span></label>
+                <label><input type="checkbox" value="5" checked><span>Fri</span></label>
+                <label><input type="checkbox" value="6"><span>Sat</span></label>
+                <label><input type="checkbox" value="0"><span>Sun</span></label>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="vocabulary-plan-section-v2" id="vocabularyPaceField">
+            <div class="vocabulary-plan-section-title-v2 has-copy">
+              <span>2</span>
+              <div><h3>Words per session</h3><p>Choose a gentle pace you can return to consistently.</p></div>
+            </div>
+            <div class="vocabulary-plan-target-v2">
+              <div class="vocabulary-plan-stepper-v2">
+                <button type="button" data-plan-step="-1" aria-label="Giảm số từ">−</button>
+                <input id="vocabularyPlanPace" type="number" min="1" max="100" value="8" aria-label="Số từ mới mỗi buổi">
+                <button type="button" data-plan-step="1" aria-label="Tăng số từ">＋</button>
+                <b>new words / session</b>
+              </div>
+              <aside class="vocabulary-plan-tip-v2 vocabulary-plan-tip-typographic" aria-label="Study encouragement">
+                <span class="vocabulary-plan-tip-kicker">keep going</span>
+                <p class="vocabulary-plan-tip-quote">Little steps,<br><em>every day</em><br>big progress.</p>
+                <small>Keep it gentle. Keep it yours.</small>
+              </aside>
+            </div>
+          </section>
+
+          <section class="vocabulary-plan-history" id="vocabularyPlanHistory" aria-live="polite"></section>
+
+          <div class="vocabulary-plan-preview vocabulary-plan-preview--v2">
+            <span class="vocabulary-plan-preview-icon-v2">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="10" width="4.3" height="10" rx="2.1" fill="currentColor"/><rect x="9.1" y="4" width="4.3" height="16" rx="2.1" fill="currentColor"/><rect x="16.2" y="7" width="4.3" height="13" rx="2.1" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <b>Plan preview</b>
+              <strong id="vocabularyPlanSummary">T2 – T6 · 8 từ mới mỗi buổi</strong>
+              <p>Estimated completion: <span id="vocabularyPlanSummaryDate">—</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 10.4v5.5" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg>
+              </p>
+            </div>
+          </div>
+
+          <div class="vocabulary-plan-actions vocabulary-plan-actions--v2">
+            <button class="btn" type="button" id="cancelVocabularyPlan">Cancel</button>
+            <button class="vocabulary-start-session" type="submit">Create plan</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -525,12 +933,13 @@
             <span class="card-arrow">→</span>
           </button>
 
-          <div class="choice-card disabled">
-            <span class="coming-soon">Coming soon</span>
+          <button class="choice-card featured" type="button" data-route="listening">
+            <span class="availability">Available now</span>
             <span class="choice-art"><svg viewBox="0 0 160 96"><use href="#art-listening"></use></svg></span>
             <h3>Listening</h3>
             <p>Nghe theo Part, bắt từ khóa và luyện chép chính tả.</p>
-          </div>
+            <span class="card-arrow">→</span>
+          </button>
 
           <div class="choice-card disabled">
             <span class="coming-soon">Coming soon</span>
@@ -539,6 +948,142 @@
             <p>Ngữ pháp, từ vựng và chiến thuật đọc nhanh.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="app-screen" id="screenListening">
+      <div class="landing-wrap">
+        <button class="back-button" type="button" data-route="skills">
+          ← Quay lại TOEIC
+        </button>
+
+        <div class="path-line">
+          <button type="button" data-route="exams">TOEIC</button>
+          <span>›</span><b>Listening</b>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">LISTENING PRACTICE</div>
+            <h1>Hôm nay luyện gì?</h1>
+            <p class="sub">Nghe chủ động, bắt âm và kiểm tra chính xác những gì mình nghe được.</p>
+          </div>
+        </div>
+
+        <div class="choice-grid">
+          <button class="choice-card featured" type="button" data-route="dictation">
+            <span class="availability">Available now</span>
+            <span class="choice-art"><svg viewBox="0 0 160 96"><use href="#art-listening"></use></svg></span>
+            <h3>Dictation</h3>
+            <p>Nghe từng câu, chép lại và xem chính xác mình bỏ lỡ âm nào.</p>
+            <span class="card-arrow">→</span>
+          </button>
+
+          <div class="choice-card disabled">
+            <span class="coming-soon">Coming soon</span>
+            <span class="choice-art"><svg viewBox="0 0 160 96"><use href="#art-questions"></use></svg></span>
+            <h3>Keyword Catch</h3>
+            <p>Luyện bắt thông tin quan trọng mà không cần nghe rõ từng từ.</p>
+          </div>
+
+          <div class="choice-card disabled">
+            <span class="coming-soon">Coming soon</span>
+            <span class="choice-art"><svg viewBox="0 0 160 96"><use href="#art-general"></use></svg></span>
+            <h3>TOEIC Listening Sets</h3>
+            <p>Luyện theo Part với nhịp độ và cấu trúc gần bài thi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-screen" id="screenDictation">
+      <div class="dictation-wrap">
+        <div class="path-line">
+          <button type="button" data-route="exams">TOEIC</button>
+          <span>›</span>
+          <button type="button" data-route="listening">Listening</button>
+          <span>›</span><b>Dictation</b>
+        </div>
+
+        <header class="dictation-hero">
+          <div>
+            <span class="dictation-chip">✦ TOEIC Listening</span>
+            <h1>Dictation Studio</h1>
+            <p>Nghe từng câu, gõ lại những gì em nghe được, rồi so từng từ để biết chính xác mình đang bị hụt ở đâu.</p>
+          </div>
+          <button class="btn" type="button" data-route="listening">← Listening Lab</button>
+        </header>
+
+        <section class="dictation-panel dictation-setup" id="dictationSetup">
+          <div class="dictation-editor">
+            <span class="dictation-section-label">01 · Source</span>
+            <h2>Chuẩn bị đoạn nghe</h2>
+            <p>Dán một đoạn tiếng Anh. ENS sẽ tự tách câu và đọc từng câu bằng giọng trình duyệt để em chép chính tả.</p>
+            <textarea id="dictationSourceText" spellcheck="false" placeholder="Paste an English passage here…"></textarea>
+            <div class="dictation-actions">
+              <div class="dictation-actions-left">
+                <button class="dictation-button" id="dictationLoadSample" type="button">Use sample</button>
+              </div>
+              <button class="dictation-button primary" id="dictationStart" type="button">Start dictation →</button>
+            </div>
+            <p class="dictation-message" id="dictationMessage" aria-live="polite"></p>
+          </div>
+
+          <aside class="dictation-side">
+            <span class="dictation-section-label">HOW IT WORKS</span>
+            <h3>One sentence at a time</h3>
+            <p>Transcript luôn được ẩn cho tới khi em submit câu trả lời.</p>
+            <div class="dictation-notes">
+              <div class="dictation-note"><b>1</b><span>Nghe câu hiện tại và replay bao nhiêu lần tùy ý.</span></div>
+              <div class="dictation-note"><b>2</b><span>Gõ lại câu em nghe được, không cần quá lo dấu câu.</span></div>
+              <div class="dictation-note"><b>3</b><span>ENS chấm độ giống và highlight từ đúng, sai, thiếu hoặc thừa.</span></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="dictation-panel dictation-session hidden" id="dictationSession">
+          <div class="dictation-session-head">
+            <span id="dictationProgress">Sentence 1 of 1</span>
+            <label class="dictation-rate">Speed
+              <select id="dictationRate">
+                <option value="0.7">0.70×</option>
+                <option value="0.8">0.80×</option>
+                <option value="0.9" selected>0.90×</option>
+                <option value="1">1.00×</option>
+              </select>
+            </label>
+          </div>
+          <div class="dictation-progress-track"><i id="dictationProgressBar"></i></div>
+
+          <div class="dictation-listen-card">
+            <button class="dictation-play" id="dictationPlay" type="button" aria-label="Play current sentence">▶</button>
+            <h2>Listen carefully</h2>
+            <p>Replay freely. The transcript stays hidden until you check.</p>
+          </div>
+
+          <div class="dictation-answer-area">
+            <label for="dictationAnswer">What did you hear?</label>
+            <textarea id="dictationAnswer" spellcheck="false" autocomplete="off" placeholder="Type the sentence here…"></textarea>
+            <div class="dictation-answer-actions">
+              <button class="dictation-button primary" id="dictationCheck" type="button">Check answer</button>
+              <button class="dictation-button primary hidden" id="dictationNext" type="button">Next sentence →</button>
+            </div>
+          </div>
+
+          <div class="dictation-feedback hidden" id="dictationFeedback"></div>
+        </section>
+
+        <section class="dictation-panel dictation-summary hidden" id="dictationSummary">
+          <div class="dictation-summary-top">
+            <span>SESSION COMPLETE</span>
+            <strong id="dictationFinalScore">0%</strong>
+            <p id="dictationFinalCopy">0 sentences completed</p>
+          </div>
+          <div class="dictation-summary-list" id="dictationSummaryList"></div>
+          <div class="dictation-summary-actions">
+            <button class="dictation-button primary" id="dictationRestart" type="button">Practice another passage</button>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -1259,7 +1804,11 @@
 <script src="/js/services/speech.js"></script>
 <script src="/js/services/ai-voice.js"></script>
 <script src="/js/features/read-aloud/shadowing.js"></script>
-<script src="/js/main.js"></script>
+<script src="/js/features/vocabulary/storage.js?v=20260920-sets-context-2"></script>
+<script src="/js/features/vocabulary/index.js?v=20260921-recipe-context-delete-1"></script>
+<script src="/js/features/vocabulary/word-sets.js?v=20260921-single-active-plan-delete-1"></script>
+<script src="/js/features/dictation/index.js?v=20260922-dictation-1"></script>
+<script src="/js/main.js?v=20260921-record-arrow-restore-1"></script>
 
 </body>
 </html>
