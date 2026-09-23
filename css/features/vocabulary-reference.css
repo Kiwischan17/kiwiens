@@ -2073,6 +2073,28 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-flashcard-side.back{transform:rotateY(180deg);background:linear-gradient(145deg,#fff7f9,#fffdf9)}
 .vocabulary-fc-flip-card.flipped .front{transform:rotateY(-180deg)}.vocabulary-fc-flip-card.flipped .back{transform:rotateY(0)}
 .vocabulary-flashcard-side small{color:#c25170;font-size:10px;font-weight:900;letter-spacing:.16em}.vocabulary-flashcard-side strong{margin:18px 0 7px;color:var(--fc-navy);font-family:var(--vl-display,Georgia,serif);font-size:clamp(38px,6vw,58px)}.vocabulary-flashcard-side.back strong{font-size:clamp(30px,5vw,45px)}.vocabulary-flashcard-side p{max-width:430px;margin:12px auto;color:#657895;font-size:16px;line-height:1.55}.vocabulary-flashcard-side em{margin-top:22px;color:#9c8790;font-size:12px;font-style:normal}
+.vocabulary-fc-back-content{
+  display:flex;
+  width:100%;
+  max-width:100%;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transform:scale(var(--fc-back-scale,1));
+  transform-origin:center center;
+  will-change:transform;
+}
+.vocabulary-fc-back-content strong{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+  line-height:1.14;
+}
+.vocabulary-fc-back-content p{
+  max-width:min(430px,100%);
+  overflow-wrap:anywhere;
+}
+.vocabulary-fc-back-content em{flex:0 0 auto}
 .vocabulary-fc-card-sound{display:grid;place-items:center;width:40px;height:40px;margin-top:16px;border-radius:50%;color:#596f91;background:#f1f5fa}.vocabulary-fc-card-sound svg{display:block;width:20px;height:20px}
 .vocabulary-fc-ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .vocabulary-fc-ratings button{
