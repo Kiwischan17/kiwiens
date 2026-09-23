@@ -3407,8 +3407,8 @@ body.vocabulary-bank-lassoing{
 }
 
 /* tiny physical lift like Quizlet */
-.vocabulary-fc-flip-card:not(.flipped):hover .front,
-.vocabulary-fc-flip-card.flipped:hover .back{
+.vocabulary-fc-flip-card:not(.is-flipping):not(.flipped):hover .front,
+.vocabulary-fc-flip-card:not(.is-flipping).flipped:hover .back{
   transform:translateY(-2px) scale(1.006) rotateY(0deg);
   box-shadow:
     0 22px 44px rgba(36,47,65,.11),
@@ -3423,7 +3423,7 @@ body.vocabulary-bank-lassoing{
 }
 
 /* preserve direction while hovered after flip */
-.vocabulary-fc-flip-card.flipped:hover .front{
+.vocabulary-fc-flip-card:not(.is-flipping).flipped:hover .front{
   transform:rotateY(-180deg);
 }
 
