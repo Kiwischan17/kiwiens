@@ -435,7 +435,7 @@ function vocabularyOpenContextMenu(id,x,y,preserveSelection=false){
   const deleteLabel=vocabularyElement("#vocabularySetContextDelete");if(deleteLabel)deleteLabel.textContent=multiple?"Xóa "+ids.length+" mục":(folderOnly?"Xóa Folder":"Xóa Word Set");
   vocabularyPositionContextMenu(vocabularyElement("#vocabularySetContextMenu"),x,y)
 }
-function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden");vocabularyElement("#vocabularySetContextTargets")?.classList.add("hidden")}
+function vocabularyCloseContextMenu(){vocabularyElement("#vocabularySetContextMenu")?.classList.add("hidden");vocabularyElement("#vocabularySetContextTargets")?.classList.add("hidden");vocabularyElement("#vocabularySetColorPalette")?.classList.add("hidden")}
 function vocabularyRenderSetContextTargets(){
   const box=vocabularyElement("#vocabularySetContextTargets");if(!box)return;
   const ids=vocabularyContextSetIds();
@@ -642,13 +642,22 @@ function vocabularyUsePlanHistory(key){
 }
 function vocabularyHandleContextAction(action){
   const id=vocabularyContextSetId;const ids=vocabularyContextSetIds();
-  if(action==="move"){vocabularyRenderSetContextTargets();vocabularyElement("#vocabularySetContextTargets")?.classList.toggle("hidden");return}
+  if(action==="move"){vocabularyElement("#vocabularySetColorPalette")?.classList.add("hidden");vocabularyRenderSetContextTargets();vocabularyElement("#vocabularySetContextTargets")?.classList.toggle("hidden");return}
+  if(action==="color"){
+    vocabularyElement("#vocabularySetContextTargets")?.classList.add("hidden");
+    const palette=vocabularyElement("#vocabularySetColorPalette");
+    if(palette){
+      const current=vocabularyGetSet(id)?.color||"strawberry";
+      palette.querySelectorAll("[data-set-color]").forEach(button=>button.classList.toggle("active",button.dataset.setColor===current));
+      palette.classList.toggle("hidden")
+    }
+    return
+  }
   vocabularyCloseContextMenu();
   if(action==="open")vocabularyOpenSet(id);
   if(action==="review"){vocabularySwitchView("flashcards");vocabularyOpenFlashcardSetup("word-set",id,{returnView:"word-sets"})}
   if(action==="plan")vocabularyOpenPlanForSet(id);
   if(action==="rename")vocabularyOpenSetModal(id);
-  if(action==="color")vocabularyCycleSetColor([id]);
   if(action==="delete")vocabularyDeleteSets(ids);
   if(action==="clear"){vocabularySelectedSetIds.clear();vocabularyRenderFolders();if(vocabularyOpenSetId)vocabularyRenderSetDetail(vocabularyOpenSetId)}
 }
@@ -983,6 +992,7 @@ function vocabularyBindSetEvents(){
     const fabAction=event.target.closest("[data-vocabulary-fab-action]");if(fabAction){event.stopPropagation();vocabularyHandleFabAction(fabAction.dataset.vocabularyFabAction);return}
     const createKind=event.target.closest("[data-set-create-kind]");if(createKind){event.stopPropagation();vocabularyToggleSetAddFab(false);vocabularyOpenSetModal("",createKind.dataset.setCreateKind,vocabularyOpenSetId||null);return}
     const setMoveTarget=event.target.closest("[data-set-move-target]");if(setMoveTarget){event.stopPropagation();const ids=vocabularyContextSetIds();vocabularyMoveSets(ids,setMoveTarget.dataset.setMoveTarget||null);return}
+    const setColor=event.target.closest("[data-set-color]");if(setColor){event.stopPropagation();const set=vocabularyGetSet(vocabularyContextSetId);if(!set)return;set.color=setColor.dataset.setColor;set.updatedAt=Date.now();saveVocabularySet(set).then(()=>{vocabularyCloseContextMenu();vocabularyRefresh()});return}
     const breadcrumb=event.target.closest("[data-set-breadcrumb]");if(breadcrumb){vocabularyOpenSet(breadcrumb.dataset.setBreadcrumb);return}
     if(event.target.closest("[data-set-breadcrumb-root]")){vocabularyCloseSet();return}
     if(!event.target.closest("#vocabularyAddFab"))vocabularyToggleAddFab(false);
