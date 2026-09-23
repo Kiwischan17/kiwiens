@@ -2057,6 +2057,21 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-fc-feedback{min-height:25px;margin-top:17px;color:#79889d;font-weight:700}.vocabulary-fc-feedback.good{color:#43805a}.vocabulary-fc-feedback.needs-work{color:#bd5068}
 .vocabulary-fc-ipa{display:block;color:#7988a0;font-size:17px}
 .vocabulary-fc-mic-copy{display:block;margin-top:9px;color:#75849a;font-size:13px}
+.vocabulary-fc-flip-card{position:relative;padding:0;perspective:1000px;transform-style:preserve-3d;cursor:pointer}
+.vocabulary-flashcard-side{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+  border-radius:inherit;
+  backface-visibility:hidden;
+  transition:transform .48s cubic-bezier(.2,.75,.25,1);
+}
+.vocabulary-flashcard-side.back{transform:rotateY(180deg);background:linear-gradient(145deg,#fff7f9,#fffdf9)}
+.vocabulary-fc-flip-card.flipped .front{transform:rotateY(-180deg)}.vocabulary-fc-flip-card.flipped .back{transform:rotateY(0)}
 .vocabulary-flashcard-side small{color:#c25170;font-size:10px;font-weight:900;letter-spacing:.16em}.vocabulary-flashcard-side strong{margin:18px 0 7px;color:var(--fc-navy);font-family:var(--vl-display,Georgia,serif);font-size:clamp(38px,6vw,58px)}.vocabulary-flashcard-side.back strong{font-size:clamp(30px,5vw,45px)}.vocabulary-flashcard-side p{max-width:430px;margin:12px auto;color:#657895;font-size:16px;line-height:1.55}.vocabulary-flashcard-side em{margin-top:22px;color:#9c8790;font-size:12px;font-style:normal}
 .vocabulary-fc-back-content{
   display:flex;
@@ -2082,21 +2097,6 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-fc-back-content em{flex:0 0 auto}
 .vocabulary-fc-card-sound{display:grid;place-items:center;width:40px;height:40px;margin-top:16px;border-radius:50%;color:#596f91;background:#f1f5fa}.vocabulary-fc-card-sound svg{display:block;width:20px;height:20px}
 .vocabulary-fc-ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.vocabulary-fc-ratings{
-  min-height:69px;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transform:translateY(5px);
-  transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;
-}
-.vocabulary-fc-ratings.is-visible{
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-  transform:translateY(0);
-  transition:opacity .2s ease,transform .2s ease,visibility 0s;
-}
 .vocabulary-fc-ratings button{
   display:grid;
   grid-template-columns:auto 1fr;
@@ -3344,42 +3344,26 @@ body.vocabulary-bank-lassoing{
 .vocabulary-bank-context-menu button:first-child{color:#c34e69}
 
 
-/* Flashcards — single-rotator 3D flip */
+/* V8.8 — Quizlet-like whole-card flip */
 .vocabulary-fc-flip-card{
-  position:relative;
-  padding:0;
-  border:0;
-  background:transparent;
-  box-shadow:none;
-  perspective:1200px;
+  position:relative!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  perspective:1400px!important;
+  overflow:visible!important;
   cursor:pointer;
-  transform:translateZ(0);
-  transition:transform .18s ease;
 }
 
-.vocabulary-fc-flip-card:hover{transform:translateY(-2px)}
-.vocabulary-fc-flip-card:active{transform:translateY(0)}
-
-.vocabulary-fc-flip-card::before{display:none;content:none}
-
-.vocabulary-fc-flip-inner{
-  position:absolute;
-  inset:0;
-  display:block;
-  transform:rotateY(0deg);
-  transform-style:preserve-3d;
-  transform-origin:center center;
-  will-change:transform;
-  transition:transform .52s cubic-bezier(.2,.7,.2,1);
-}
-
-.vocabulary-fc-flip-card.flipped .vocabulary-fc-flip-inner{
-  transform:rotateY(180deg);
+.vocabulary-fc-flip-card::before{
+  display:none!important;
+  content:none!important;
 }
 
 .vocabulary-fc-flip-card .vocabulary-flashcard-side{
-  position:absolute;
-  inset:0;
+  position:absolute!important;
+  inset:0!important;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -3388,22 +3372,62 @@ body.vocabulary-bank-lassoing{
   border:1px solid #eaded8;
   border-radius:22px;
   background:#fff;
-  box-shadow:0 16px 36px rgba(36,47,65,.08),0 3px 9px rgba(36,47,65,.035);
+  box-shadow:
+    0 16px 36px rgba(36,47,65,.08),
+    0 3px 9px rgba(36,47,65,.035);
+  transform-style:preserve-3d;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
-  transform-style:preserve-3d;
-  transition:none;
+  transform-origin:center center;
+  will-change:transform,box-shadow;
+  transition:
+    transform .48s cubic-bezier(.2,.65,.2,1),
+    box-shadow .48s ease;
 }
 
-.vocabulary-fc-flip-card .front{transform:rotateY(0deg)}
+.vocabulary-fc-flip-card .front{
+  transform:rotateY(0deg);
+  z-index:2;
+}
+
 .vocabulary-fc-flip-card .back{
   transform:rotateY(180deg);
+  z-index:1;
   background:linear-gradient(145deg,#fffafb,#fffdf9);
 }
 
+.vocabulary-fc-flip-card.flipped .front{
+  transform:rotateY(-180deg);
+  z-index:1;
+}
+
+.vocabulary-fc-flip-card.flipped .back{
+  transform:rotateY(0deg);
+  z-index:2;
+}
+
+/* tiny physical lift like Quizlet */
+.vocabulary-fc-flip-card:not(.is-flipping):not(.flipped):hover .front,
+.vocabulary-fc-flip-card:not(.is-flipping).flipped:hover .back{
+  box-shadow:
+    0 22px 44px rgba(36,47,65,.11),
+    0 5px 12px rgba(36,47,65,.04);
+}
+
+.vocabulary-fc-flip-card.is-flipping .front,
+.vocabulary-fc-flip-card.is-flipping .back{
+  box-shadow:
+    0 24px 52px rgba(36,47,65,.14),
+    0 8px 18px rgba(36,47,65,.05);
+}
+
+/* preserve direction while hovered after flip */
+
+
 @media(prefers-reduced-motion:reduce){
-  .vocabulary-fc-flip-inner{transition:none}
-  .vocabulary-fc-flip-card{transition:none}
+  .vocabulary-fc-flip-card .vocabulary-flashcard-side{
+    transition:none!important;
+  }
 }
 
 
