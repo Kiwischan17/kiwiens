@@ -328,6 +328,21 @@ function vocabularyPrepareCards(shuffle=false,words=null){
 function vocabularyCurrentWord(){const id=vocabularyFlashcardSession[vocabularyCurrentCard]?.id||vocabularyCardOrder[vocabularyCurrentCard];return vocabularyWords.find(item=>item.id===id)}
 function vocabularyCurrentFlashcardMode(){return vocabularyFlashcardSession[vocabularyCurrentCard]?.mode||vocabularyFlashcardMode}
 function vocabularySetFlashcardAnswered(answered=true){vocabularyFlashcardAnswered=answered;vocabularyElement("#vocabularyFlashcardRatings")?.classList.toggle("hidden",!answered)}
+function vocabularyFitFlashcardBack(){
+  const back=vocabularyElement("#vocabularyFlashcardStage .vocabulary-flashcard-side.back");
+  const content=back?.querySelector(".vocabulary-fc-back-content");
+  if(!back||!content)return;
+  content.style.setProperty("--fc-back-scale","1");
+  requestAnimationFrame(()=>{
+    const styles=getComputedStyle(back);
+    const availableHeight=Math.max(1,back.clientHeight-parseFloat(styles.paddingTop||0)-parseFloat(styles.paddingBottom||0)-8);
+    const availableWidth=Math.max(1,back.clientWidth-parseFloat(styles.paddingLeft||0)-parseFloat(styles.paddingRight||0)-8);
+    const neededHeight=Math.max(1,content.scrollHeight);
+    const neededWidth=Math.max(1,content.scrollWidth);
+    const scale=Math.min(1,availableHeight/neededHeight,availableWidth/neededWidth);
+    content.style.setProperty("--fc-back-scale",String(Math.max(.38,scale)));
+  })
+}
 function vocabularyRenderFlashcard(){
   const stage=vocabularyElement("#vocabularyFlashcardStage");const counter=vocabularyElement("#vocabularyCardCounter");const progress=vocabularyElement("#vocabularyFlashcardProgress");const modeLabel=vocabularyElement("#vocabularyFlashcardModeLabel");if(!stage||!counter)return;
   const item=vocabularyCurrentWord();if(!item){vocabularyRenderFlashcardsHome();return}
@@ -342,7 +357,8 @@ function vocabularyRenderFlashcard(){
     const hasRecording=vocabularyFlashcardRecordingUrl&&vocabularyFlashcardRecordingWordId===item.id;
     stage.innerHTML='<div class="vocabulary-fc-card vocabulary-fc-speak"><span class="vocabulary-fc-card-label">SPEAK</span><h2>'+word+'</h2>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<p>'+example+'</p><button class="vocabulary-fc-mini-audio" type="button" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'<span>Hear model</span></button><button class="vocabulary-fc-mic'+(vocabularyFlashcardIsRecording?' recording':'')+'" type="button" data-fc-speak>'+vocabularyFlashcardIcon("mic")+'</button><span class="vocabulary-fc-mic-copy">'+(vocabularyFlashcardIsRecording?'Recording… tap to stop':(hasRecording?'Record again':'Tap to speak'))+'</span><div class="vocabulary-fc-recording '+(hasRecording?'':'hidden')+'" data-fc-recording-panel>'+(hasRecording?'<audio controls preload="metadata" src="'+vocabularyEscape(vocabularyFlashcardRecordingUrl)+'"></audio><div class="vocabulary-fc-recording-actions"><button type="button" data-fc-record-again>Record again</button><button type="button" data-fc-record-delete>Delete</button></div>':'')+'</div><div class="vocabulary-fc-feedback" data-fc-feedback></div></div>';return
   }
-  stage.innerHTML='<button class="vocabulary-fc-card vocabulary-fc-flip-card '+(vocabularyCardFlipped?"flipped":"")+'" type="button" data-vocabulary-flip aria-pressed="'+String(vocabularyCardFlipped)+'"><span class="vocabulary-flashcard-side front"><small>'+vocabularyEscape(item.topic||"ACTIVE RECALL")+'</small><strong>'+word+'</strong>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<span class="vocabulary-fc-card-sound" role="button" tabindex="0" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'</span><em>Tap to reveal</em></span><span class="vocabulary-flashcard-side back"><small>'+word+'</small><strong>'+meaning+'</strong><p>'+example+'</p><em>How well did you remember it?</em></span></button>'
+  stage.innerHTML='<button class="vocabulary-fc-card vocabulary-fc-flip-card '+(vocabularyCardFlipped?"flipped":"")+'" type="button" data-vocabulary-flip aria-pressed="'+String(vocabularyCardFlipped)+'"><span class="vocabulary-flashcard-side front"><small>'+vocabularyEscape(item.topic||"ACTIVE RECALL")+'</small><strong>'+word+'</strong>'+(ipa?'<span class="vocabulary-fc-ipa">'+ipa+'</span>':'')+'<span class="vocabulary-fc-card-sound" role="button" tabindex="0" data-fc-listen>'+vocabularyFlashcardIcon("audio")+'</span><em>Tap to reveal</em></span><span class="vocabulary-flashcard-side back"><span class="vocabulary-fc-back-content"><small>'+word+'</small><strong>'+meaning+'</strong><p>'+example+'</p><em>How well did you remember it?</em></span></span></button>';
+  vocabularyFitFlashcardBack()
 }
 async function vocabularyRateFlashcard(rating){
   if(!vocabularyFlashcardAnswered)return;
