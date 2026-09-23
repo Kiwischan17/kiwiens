@@ -2097,6 +2097,21 @@ body:has(#screenVocabulary.app-screen.active) .site-footer span:first-child {
 .vocabulary-fc-back-content em{flex:0 0 auto}
 .vocabulary-fc-card-sound{display:grid;place-items:center;width:40px;height:40px;margin-top:16px;border-radius:50%;color:#596f91;background:#f1f5fa}.vocabulary-fc-card-sound svg{display:block;width:20px;height:20px}
 .vocabulary-fc-ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vocabulary-fc-ratings{
+  min-height:69px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(5px);
+  transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;
+}
+.vocabulary-fc-ratings.is-visible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(0);
+  transition:opacity .2s ease,transform .2s ease,visibility 0s;
+}
 .vocabulary-fc-ratings button{
   display:grid;
   grid-template-columns:auto 1fr;
@@ -3381,8 +3396,8 @@ body.vocabulary-bank-lassoing{
   transform-origin:center center;
   will-change:transform,box-shadow;
   transition:
-    transform .48s cubic-bezier(.2,.65,.2,1),
-    box-shadow .48s ease;
+    transform .58s cubic-bezier(.22,.72,.22,1),
+    box-shadow .34s ease;
 }
 
 .vocabulary-fc-flip-card .front{
