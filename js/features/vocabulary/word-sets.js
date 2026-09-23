@@ -325,8 +325,7 @@ vocabularyRefresh=async function(){
 };
 
 function vocabularyFolderMarkup(set,index=0){
-  const directCount=vocabularySetWords(set).length;
-  const count=set.kind==="folder"?vocabularySetTreeWordCount(set):directCount;
+  const count=vocabularySetTreeWordCount(set);
   const childCount=vocabularySetChildren(set.id).length;
   const plan=Boolean(set.plan?.sessions?.length);
   const learned=Math.min(count,Number(set.plan?.learned||0));
@@ -371,7 +370,7 @@ function vocabularyRenderSetDetail(id){
   const children=vocabularySetChildren(id);
   vocabularyElement("#vocabularySetDetailName").textContent=set.name;
   vocabularyElement("#vocabularySetDetailType").textContent=set.kind==="folder"?"FOLDER":"WORD SET";
-  vocabularyElement("#vocabularySetDetailMeta").textContent=set.kind==="folder"?(vocabularySetTreeWordCount(set)+" từ · "+children.length+" mục bên trong"):(vocabularySetWords(set).length+" từ · "+(set.plan?.sessions?.length?"Đã thiết lập kế hoạch":"Chưa có kế hoạch học"));
+  vocabularyElement("#vocabularySetDetailMeta").textContent=set.kind==="folder"?(vocabularySetTreeWordCount(set)+" từ · "+children.length+" mục bên trong"):(vocabularySetTreeWordCount(set)+" từ · "+(set.plan?.sessions?.length?"Đã thiết lập kế hoạch":"Chưa có kế hoạch học"));
   vocabularyElement("#vocabularySetDetailMark").style.background=vocabularyPastels[set.color]||vocabularyPastels.strawberry;
   const crumb=vocabularyElement("#vocabularySetBreadcrumb");
   if(crumb){
